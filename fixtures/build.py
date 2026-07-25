@@ -122,7 +122,12 @@ def build_contacts():
             channel, ladder_reason = resolve_channel(p, payload["type"])
             fmt_sent = need_fmt if released else "standard_print"
             lang_sent = need_lang if released else "en-GB"
-            format_matched = bool(rec) and released and fmt_sent == need_fmt
+            # bool() around `released` matters. It is a list, and Python's `and`
+            # returns the last operand — so an empty list yields [] rather than
+            # False, which serialises as [] in JSON and reads as *truthy* in
+            # JavaScript. The result was a 100% format-match rate: the exact
+            # flattering number this product exists to criticise.
+            format_matched = bool(rec) and bool(released) and fmt_sent == need_fmt
             lang_matched = bool(rec) and lang_sent == need_lang
 
             if released:
