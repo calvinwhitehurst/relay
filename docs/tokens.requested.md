@@ -31,3 +31,25 @@ is how a product ends up with six words for one thing.
 
 Nothing else. Anything the ladder or correction console turns out to need will
 be added here rather than invented in a component.
+
+## Ladder exclusion reasons
+
+New strings — the export's status map covers delivery, gate, record, confidence,
+band, correction, suppression and illustrative, but not the reasons a channel
+ladder rules a rung out. These are shown next to a greyed rung on screen 6.
+
+| Reason | Proposed word |
+| --- | --- |
+| `not_permitted` | Not permitted on this record |
+| `consent_withdrawn` | You asked us not to use this |
+| `consent_expired` | Consent has expired |
+| `quiet_hours` | Outside the hours you agreed |
+| `capability_missing` | This channel cannot carry this message |
+| `blocked_by_language_class` | Blocked — video cannot be used for hands-on interpreting |
+| `requires_sight` | Blocked — this cannot be read without sight |
+| `requires_hearing` | Blocked — this cannot be heard |
+| `requires_channel_class_change` | Re-rendering cannot fix this |
+
+The last three matter most. They are the difference between "we did not send
+this" and "this could never have worked", and a patient-facing surface should
+never make a sensory boundary read like a service failure.

@@ -19,7 +19,8 @@
     "fixtures": "npm run fixtures:build && npm run fixtures:validate",
     "demo:gate": "tsx scripts/gate-demo.ts",
     "agent:create": "tsx scripts/create-agent.ts",
-    "generate": "npm run generate:types && npm run generate:tokens"
+    "generate": "npm run generate:types && npm run generate:tokens",
+    "demo:ladder": "tsx scripts/ladder-demo.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.3",
