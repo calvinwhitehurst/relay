@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500&amp;family=Atkinson+Hyperlegible:wght@400&amp;family=Noto+Sans:wght@400;500&amp;family=Noto+Sans+Bengali:wght@400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #F5F3E7; color: #1B1B1B; font-family: 'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,sans-serif; font-weight: 400; }
+  * { box-sizing: border-box; }
+  a { color: #1B1B1B; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid #1B1B1B; outline-offset: 2px; }
+  table { border-collapse: collapse; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+</style>
+</helmet>
+
+<a href="#sheet" style="position:absolute;left:16px;top:-100px;z-index:50;background:#FFFFFF;color:#1B1B1B;font-size:17px;padding:12px 16px;border:2px solid #1B1B1B;border-radius:2px;text-decoration:none" style-focus="top:16px">Skip to token sheet</a>
+
+<div style="min-height:100vh;padding:32px 24px 96px;display:flex;flex-direction:column;align-items:center;gap:0">
+
+  <div style="width:100%;max-width:1180px;display:flex;flex-direction:column;gap:48px">
+
+    <header style="display:flex;flex-direction:column;gap:0">
+      <div style="background:#2B300A;border-radius:4px;padding:40px;display:flex;flex-direction:column;gap:32px">
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;justify-content:space-between">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#A5D3EF;letter-spacing:0.02em">relay-design-system v0.1 · reconstructed · 25 July 2026</span>
+          <span style="font-size:16px;font-weight:500;color:#2B300A;background:#CDE23C;border-radius:2px;padding:6px 12px">Synthetic data — illustrative only</span>
+        </div>
+        <h1 style="margin:0;font-size:56px;line-height:1.05;font-weight:500;max-width:20ch;text-wrap:pretty;color:#F5F3E7">The Relay token set, <span style="color:#CDE23C">rendered</span></h1>
+        <p style="margin:0;font-size:21px;line-height:1.5;color:#F5F3E7;max-width:64ch;text-wrap:pretty">Every value below is the value in use, at the size it is used. Contrast figures are measured from the hex pairs on this page, not quoted.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:32px;padding-top:8px;border-top:1px solid #6E7A22">
+          <span style="display:flex;flex-direction:column;gap:4px;padding-top:16px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#A5D3EF">contrast target</span>
+            <span style="font-size:24px;line-height:1.25;font-weight:500;color:#CDE23C">AAA everywhere</span>
+            <span style="font-size:16px;line-height:1.4;color:#F5F3E7;max-width:34ch;text-wrap:pretty">Patient and staff alike. Settles A-06 in favour of one rule instead of two.</span>
+          </span>
+          <span style="display:flex;flex-direction:column;gap:4px;padding-top:16px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#A5D3EF">status colours</span>
+            <span style="font-size:24px;line-height:1.25;font-weight:500;color:#CDE23C">Four, no more</span>
+            <span style="font-size:16px;line-height:1.4;color:#F5F3E7;max-width:34ch;text-wrap:pretty">Colour carries the family. The required word carries the distinction.</span>
+          </span>
+          <span style="display:flex;flex-direction:column;gap:4px;padding-top:16px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#A5D3EF">demo clock</span>
+            <span style="font-size:24px;line-height:1.25;font-weight:500;color:#F9B25E">Live · 09:41</span>
+            <span style="font-size:16px;line-height:1.4;color:#F5F3E7;max-width:34ch;text-wrap:pretty">Dynamic values take the orange, and only ever on this ground.</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <section style="display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h2 style="margin:0;font-size:30px;line-height:1.2;font-weight:500">0 · The brand layer</h2>
+        <p style="margin:0;font-size:19px;line-height:1.55;color:#4A4A4A;max-width:70ch;text-wrap:pretty">Five brand colours that carry identity and never carry state. They live on chrome, mastheads, evidence figures and graphic fills — never on a patient rendition surface, whose fills are the five copy tints, and never on a status pill.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+        <div style="background:#2B300A;border-radius:4px;padding:24px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <span style="font-size:21px;font-weight:500;line-height:1.3;color:#F5F3E7">Ground</span>
+            <span style="font-size:16px;line-height:1.4;color:#A5D3EF;text-wrap:pretty">Mastheads, evidence panels, the demo console. Never behind body copy longer than a paragraph</span>
+          </div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#A5D3EF">--brand-ground<br>#2B300A</span>
+        </div>
+        <div style="background:#2B300A;border-radius:4px;padding:24px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <span style="font-size:21px;font-weight:500;line-height:1.3;color:#CDE23C">Acid</span>
+            <span style="font-size:16px;line-height:1.4;color:#F5F3E7;text-wrap:pretty">9.50:1 on the ground. Headings and figures on dark, and the highlight ground on light</span>
+          </div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#CDE23C">--brand-acid<br>#CDE23C</span>
+        </div>
+        <div style="background:#2B300A;border-radius:4px;padding:24px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <span style="font-size:21px;font-weight:500;line-height:1.3;color:#A5D3EF">Sky</span>
+            <span style="font-size:16px;line-height:1.4;color:#F5F3E7;text-wrap:pretty">8.60:1 on the ground. Metadata on dark, and the quieter of two graphic fills</span>
+          </div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#A5D3EF">--brand-sky<br>#A5D3EF</span>
+        </div>
+        <div style="background:#2B300A;border-radius:4px;padding:24px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <span style="font-size:21px;font-weight:500;line-height:1.3;color:#F9B25E">Dynamic</span>
+            <span style="font-size:16px;line-height:1.4;color:#F5F3E7;text-wrap:pretty">7.55:1 on the ground. Live and changing values only — the demo clock, a countdown mid-tick</span>
+          </div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#F9B25E">--brand-dynamic<br>#F9B25E</span>
+        </div>
+        <div style="background:#FFFFFF;border:1px solid #C9C6BF;border-radius:4px;padding:24px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <span style="font-size:21px;font-weight:500;line-height:1.3">Olive · graphic fill only</span>
+            <div style="display:flex;align-items:flex-end;gap:6px;height:56px">
+              <span style="width:18px;height:60%;background:#A5D3EF"></span>
+              <span style="width:18px;height:100%;background:#6E7A22"></span>
+              <span style="width:18px;height:80%;background:#CDE23C"></span>
+              <span style="width:18px;height:45%;background:#6E7A22"></span>
+              <span style="width:18px;height:70%;background:#A5D3EF"></span>
+            </div>
+            <span style="font-size:16px;line-height:1.4;color:#4A4A4A;text-wrap:pretty">Fails as a text ground against every ink in the set — 4.22:1 at best. It is a fill, never a surface</span>
+          </div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">--brand-olive · #6E7A22<br>--brand-cream · #F5F3E7</span>
+        </div>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid #C9C6BF;border-radius:4px;padding:32px;display:flex;flex-direction:column;gap:24px">
+        <span style="font-size:16px;font-weight:500;color:#4A4A4A">The highlight treatment — how acid is allowed onto a light surface</span>
+        <span style="font-size:30px;line-height:1.35;font-weight:500;max-width:34ch;text-wrap:pretty">Only <span style="background:#CDE23C;padding:0 6px">6%</span> of patients with a recorded need get a letter they can <span style="background:#CDE23C;padding:0 6px">read</span></span>
+        <span style="font-size:19px;line-height:1.55;color:#4A4A4A;max-width:70ch;text-wrap:pretty">Acid measures 1.44:1 as an ink on paper, so it can never be text on a light surface. As a highlight ground behind ink it measures 11.93:1, which is how it earns its place. The emphasis is decorative — a screen reader gets the sentence, and no meaning depends on which words are marked.</span>
+      </div>
+      <div style="background:#FFFFFF;border:2px solid #7C3303;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:12px;max-width:80ch">
+        <span style="font-size:21px;font-weight:500;line-height:1.3;color:#7C3303">Why the dynamic orange is restricted to the dark ground</span>
+        <p style="margin:0;font-size:19px;line-height:1.55;text-wrap:pretty">A deep enough orange to reach AAA on paper measures <span style="font-weight:500">1.25:1 against <span style="font-family:'IBM Plex Mono',monospace;font-size:17px">--state-attention</span></span> — the two are the same colour to a reader, and one of them means "needs review". Rather than lose the orange, it takes a surface rule instead of a shade: dynamic values on the dark ground, status pills on light surfaces, and the two never meet. This is the only token in the set defined by where it appears rather than what it is.</p>
+      </div>
+    </section>
+
+    <section id="sheet" style="display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h2 style="margin:0;font-size:30px;line-height:1.2;font-weight:500">1 · The five copy tints</h2>
+        <p style="margin:0;font-size:19px;line-height:1.55;color:#4A4A4A;max-width:70ch;text-wrap:pretty">Shown at the size they appear as a surface fill, because a tint judged as a chip is not the tint you get. The family name is set in text on every one of them — the tint is the second signal, never the first.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px">
+        <div style="background:#FCFBF8;border:1px solid #C9C6BF;border-radius:4px;padding:24px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <span style="font-size:21px;font-weight:500;line-height:1.3">Print</span>
+            <span style="font-size:16px;line-height:1.4;color:#4A4A4A;text-wrap:pretty">Plain English, translated, large print</span>
+          </div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">--copy-print<br>#FCFBF8</span>
+        </div>
+        <div style="background:#FBF4DC;border:1px solid #C9C6BF;border-radius:4px;padding:24px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <span style="font-size:21px;font-weight:500;line-height:1.3">Easy read</span>
+            <span style="font-size:16px;line-height:1.4;color:#4A4A4A;text-wrap:pretty">Human-approved only. Cannot render a draft</span>
+          </div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">--copy-easy<br>#FBF4DC</span>
+        </div>
+        <div style="background:#F6EBEF;border:1px solid #C9C6BF;border-radius:4px;padding:24px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <span style="font-size:21px;font-weight:500;line-height:1.3">Spoken</span>
+            <span style="font-size:16px;line-height:1.4;color:#4A4A4A;text-wrap:pretty">Audio rendition, voice capture, transcript</span>
+          </div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">--copy-spoken<br>#F6EBEF</span>
+        </div>
+        <div style="background:#E9EFF4;border:1px solid #C9C6BF;border-radius:4px;padding:24px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <span style="font-size:21px;font-weight:500;line-height:1.3">Tactile</span>
+            <span style="font-size:16px;line-height:1.4;color:#4A4A4A;text-wrap:pretty">Braille, hands-on. Has a lock point</span>
+          </div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">--copy-tactile<br>#E9EFF4</span>
+        </div>
+        <div style="background:#E8F1EA;border:1px solid #C9C6BF;border-radius:4px;padding:24px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <span style="font-size:21px;font-weight:500;line-height:1.3">Interpreted</span>
+            <span style="font-size:16px;line-height:1.4;color:#4A4A4A;text-wrap:pretty">Resolves to a registered human, never a document</span>
+          </div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">--copy-interpreted<br>#E8F1EA</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h2 style="margin:0;font-size:30px;line-height:1.2;font-weight:500">2 · Ink, rules, and measured contrast</h2>
+        <p style="margin:0;font-size:19px;line-height:1.55;color:#4A4A4A;max-width:70ch;text-wrap:pretty">Every ink against every surface it can land on. Measured in the browser from the hex values on this page.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px">
+        <div style="background:#FFFFFF;border:1px solid #C9C6BF;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:24px;line-height:1.25;color:#1B1B1B;font-weight:500">Ink</span>
+          <span style="font-size:19px;line-height:1.5;color:#1B1B1B">Body copy, headings, focus ring, heavy rule</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">--ink · #1B1B1B</span>
+        </div>
+        <div style="background:#FFFFFF;border:1px solid #C9C6BF;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:24px;line-height:1.25;color:#4A4A4A;font-weight:500">Secondary ink</span>
+          <span style="font-size:19px;line-height:1.5;color:#4A4A4A">Provenance, staleness, source, version</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">--ink-secondary · #4A4A4A</span>
+        </div>
+        <div style="background:#FFFFFF;border:1px solid #C9C6BF;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:12px">
+          <span style="font-size:19px;line-height:1.5;font-weight:500">Hairline rule — 1px</span>
+          <div style="height:1px;background:#C9C6BF"></div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">--rule-hair · #C9C6BF</span>
+          <span style="font-size:19px;line-height:1.5;font-weight:500;margin-top:8px">Heavy rule — 3px</span>
+          <div style="height:3px;background:#1B1B1B"></div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">--rule-heavy · #1B1B1B</span>
+        </div>
+      </div>
+      <sc-if value="{{ showContrast }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#FFFFFF;border:1px solid #C9C6BF;border-radius:4px;padding:8px;overflow-x:auto">
+          <table style="width:100%;min-width:760px;font-size:16px">
+            <caption style="text-align:left;padding:16px;font-size:19px;line-height:1.5;color:#4A4A4A;text-wrap:pretty">Measured contrast ratio, ink against surface. AAA is 7:1 for text.</caption>
+            <thead>
+              <tr>
+                <th scope="col" style="text-align:left;padding:12px 16px;border-bottom:3px solid #1B1B1B;font-weight:500;font-size:16px">Ink</th>
+                <sc-for list="{{ tintCols }}" as="col" hint-placeholder-count="6">
+                  <th scope="col" style="text-align:left;padding:12px 16px;border-bottom:3px solid #1B1B1B;font-weight:500;font-size:16px;white-space:nowrap">{{ col.name }}</th>
+                </sc-for>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{ contrastRows }}" as="row" hint-placeholder-count="6">
+                <tr>
+                  <th scope="row" style="text-align:left;padding:14px 16px;border-bottom:1px solid #C9C6BF;font-weight:400;font-family:'IBM Plex Mono',monospace;font-size:16px;white-space:nowrap">{{ row.name }}</th>
+                  <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="6">
+                    <td style="padding:14px 16px;border-bottom:1px solid #C9C6BF;font-variant-numeric:tabular-nums;background:{{ cell.bg }}">
+                      <span style="display:flex;flex-direction:column;gap:2px">
+                        <span style="color:{{ row.hex }};font-size:16px;font-weight:500">{{ cell.ratio }}</span>
+                        <span style="color:{{ cell.verdictColour }};font-size:16px">{{ cell.verdict }}</span>
+                      </span>
+                    </td>
+                  </sc-for>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </sc-if>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h2 style="margin:0;font-size:30px;line-height:1.2;font-weight:500">3 · Four status colours, never a bare chip</h2>
+        <p style="margin:0;font-size:19px;line-height:1.55;color:#4A4A4A;max-width:70ch;text-wrap:pretty">Colour carries the family. The required word carries the distinction. There is no fifth colour, and no state exists on this page without its word.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
+        <div style="background:#FFFFFF;border:1px solid #C9C6BF;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:16px">
+          <span style="display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border:2px solid #0F4F26;border-radius:2px;padding:8px 12px;min-height:44px;box-sizing:border-box">
+            <span style="width:14px;height:14px;background:#0F4F26;border-radius:50%;flex:none"></span>
+            <span style="font-size:17px;font-weight:500;color:#0F4F26">Delivered</span>
+          </span>
+          <span style="font-size:19px;line-height:1.5;color:#1B1B1B">Confirmed family — passed, delivered, corrected</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">--state-confirmed · #0F4F26</span>
+        </div>
+        <div style="background:#FFFFFF;border:1px solid #C9C6BF;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:16px">
+          <span style="display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border:2px solid #5E4106;border-radius:2px;padding:8px 12px;min-height:44px;box-sizing:border-box">
+            <span style="width:14px;height:14px;background:#5E4106;flex:none"></span>
+            <span style="font-size:17px;font-weight:500;color:#5E4106;text-wrap:pretty">Provisional — awaiting confirmation</span>
+          </span>
+          <span style="font-size:19px;line-height:1.5;color:#1B1B1B">Provisional family — descended, no response yet, unconfirmed</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">--state-provisional · #5E4106</span>
+        </div>
+        <div style="background:#FFFFFF;border:1px solid #C9C6BF;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:16px">
+          <span style="display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border:2px solid #7C3303;border-radius:2px;padding:8px 12px;min-height:44px;box-sizing:border-box">
+            <span style="width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:14px solid #7C3303;flex:none"></span>
+            <span style="font-size:17px;font-weight:500;color:#7C3303;text-wrap:pretty">Blocked — needs review</span>
+          </span>
+          <span style="font-size:19px;line-height:1.5;color:#1B1B1B">Attention family — needs a named human. Prominent, not alarming</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">--state-attention · #7C3303</span>
+        </div>
+        <div style="background:#FFFFFF;border:1px solid #C9C6BF;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:16px">
+          <span style="display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border:2px solid #9C1616;border-radius:2px;padding:8px 12px;min-height:44px;box-sizing:border-box">
+            <span style="width:14px;height:14px;background:#9C1616;transform:rotate(45deg);flex:none"></span>
+            <span style="font-size:17px;font-weight:500;color:#9C1616">Failed</span>
+          </span>
+          <span style="font-size:19px;line-height:1.5;color:#1B1B1B">Failed family — the contact did not happen</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">--state-failed · #9C1616</span>
+        </div>
+        <div style="background:#FFFFFF;border:1px dashed #C9C6BF;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:16px">
+          <span style="display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border:1px solid #C9C6BF;border-radius:2px;padding:8px 12px;min-height:44px;box-sizing:border-box">
+            <span style="width:14px;height:1px;background:#4A4A4A;flex:none"></span>
+            <span style="font-size:17px;color:#4A4A4A;text-wrap:pretty">No communication need recorded</span>
+          </span>
+          <span style="font-size:19px;line-height:1.5;color:#1B1B1B">Absence — no colour at all. Absence is a finding, not a state, and colouring it makes it look like an error</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">no token</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h2 style="margin:0;font-size:30px;line-height:1.2;font-weight:500">4 · Type, at true size</h2>
+        <p style="margin:0;font-size:19px;line-height:1.55;color:#4A4A4A;max-width:70ch;text-wrap:pretty">Atkinson Hyperlegible Next for interface and patient body. Noto Sans for non-Latin scripts. IBM Plex Mono for reference codes, event names and rule versions. Two weights, 400 and 500. No bold, no light, no italic, no all-caps anywhere in the product.</p>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid #C9C6BF;border-radius:4px;padding:32px;display:flex;flex-direction:column;gap:32px">
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;justify-content:space-between">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">display-xl · 56px / 1.05 · 500 · reserved for E1 reach counts</span>
+          </div>
+          <div style="background:#2B300A;border-radius:4px;padding:32px;display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+            <span style="font-size:56px;line-height:1.05;font-weight:500;font-variant-numeric:tabular-nums;color:#CDE23C">1,412</span>
+            <span style="font-size:19px;line-height:1.55;color:#F5F3E7;max-width:40ch;text-wrap:pretty">patients with a recorded communication need</span>
+            <span style="font-size:16px;line-height:1.4;color:#A5D3EF;margin-top:8px">Illustrative baseline · synthetic cohort</span>
+          </div>
+        </div>
+
+        <div style="height:1px;background:#C9C6BF"></div>
+
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">display · 40px / 1.1 · 500 · the §10 untested bet</span>
+            <button type="button" onClick="{{ toggleHeadlineFace }}" style="font-family:inherit;font-size:17px;font-weight:500;color:#1B1B1B;background:#FFFFFF;border:2px solid #1B1B1B;border-radius:2px;padding:10px 16px;min-height:44px;cursor:pointer" style-hover="background:#F1EFEA">Set this headline in {{ otherFaceName }}</button>
+          </div>
+          <span style="font-size:40px;line-height:1.1;font-weight:500;font-family:{{ headlineFamily }};text-wrap:pretty">Sent by SMS instead — format not available</span>
+          <span style="font-size:16px;color:#4A4A4A">Currently set in {{ headlineFaceName }}. §10 flags Atkinson at display size as untested: judge whether it reads distinctive or awkward now, not after eleven screens.</span>
+        </div>
+
+        <div style="height:1px;background:#C9C6BF"></div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">title · 30px / 1.2 · 500</span>
+            <span style="font-size:30px;line-height:1.2;font-weight:500;text-wrap:pretty">Your appointment on Tuesday 4 August 2026</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">heading · 24px / 1.25 · 500</span>
+            <span style="font-size:24px;line-height:1.25;font-weight:500;text-wrap:pretty">Five renditions generated, four passed</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">subheading · 21px / 1.3 · 500</span>
+            <span style="font-size:21px;line-height:1.3;font-weight:500;text-wrap:pretty">Recorded 2019 · not confirmed since</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">body-ui · 17px / 1.5 · 400 · staff only</span>
+            <span style="font-size:17px;line-height:1.5;text-wrap:pretty">The rendered letter reads 2:00pm where the source payload reads 2:30pm. Blocked before dispatch.</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">meta · 16px / 1.4 · 400 · absolute floor</span>
+            <span style="font-size:16px;line-height:1.4;color:#4A4A4A;text-wrap:pretty">Source: outpatient booking · confidence 0.6</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">code · 17px · 400 · code-reply · 23px</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:17px;line-height:1.5">GATE-DATE-01 · post-op-wound v3.2</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:23px;line-height:1.4;letter-spacing:0.08em">492 817</span>
+          </div>
+        </div>
+
+        <div style="height:1px;background:#C9C6BF"></div>
+
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">body · 19px / 1.55 · 400 · patient surface floor · shown in two scripts</span>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">
+            <div style="background:#FCFBF8;border:1px solid #C9C6BF;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:12px">
+              <span style="font-size:16px;font-weight:500;color:#4A4A4A">Print family · English · Atkinson Hyperlegible Next</span>
+              <span style="font-size:19px;line-height:1.55;text-wrap:pretty">Your appointment is on Tuesday 4 August 2026 at 2:30pm. Come to the Sunderland Wing, second floor. Bring your medicines with you.</span>
+            </div>
+            <div style="background:#FCFBF8;border:1px solid #C9C6BF;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:12px">
+              <span style="font-size:16px;font-weight:500;color:#4A4A4A">Print family · Bengali script · Noto Sans Bengali</span>
+              <span lang="bn" style="font-family:'Noto Sans Bengali','Noto Sans',sans-serif;font-size:19px;line-height:1.75;text-wrap:pretty">মঙ্গলবার ৪ আগস্ট ২০২৬ · বিকাল ২:৩০ · সান্ডারল্যান্ড উইং, দ্বিতীয় তলা · আপনার ঔষধ সঙ্গে আনুন।</span>
+              <span style="font-size:16px;line-height:1.4;color:#4A4A4A;border-top:1px solid #C9C6BF;padding-top:12px;text-wrap:pretty">Placeholder script — not a checked translation. Present to show line height, ascender and descender clearance, and reflow only. A real rendition is human-approved before it can be sent.</span>
+            </div>
+          </div>
+          <span style="font-size:19px;line-height:1.55;color:#4A4A4A;max-width:70ch;text-wrap:pretty">Bengali needs a taller line box than the Latin body — 1.75 against 1.55. This is the reason the type scale sets line height per script rather than once.</span>
+        </div>
+
+        <div style="height:1px;background:#C9C6BF"></div>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">body-large · 23px / 1.5 · 400 · a rendition parameter, not a zoom level</span>
+          <div style="background:#FCFBF8;border:1px solid #C9C6BF;border-radius:4px;padding:24px;max-width:52ch">
+            <span style="font-size:23px;line-height:1.5;text-wrap:pretty">Your appointment is on Tuesday 4 August 2026 at 2:30pm.</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h2 style="margin:0;font-size:30px;line-height:1.2;font-weight:500">5 · Space, radius, target</h2>
+        <p style="margin:0;font-size:19px;line-height:1.55;color:#4A4A4A;max-width:70ch;text-wrap:pretty">The 44px target sets the floor for the interactive spacing scale, rather than the other way round.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+        <div style="background:#FFFFFF;border:1px solid #C9C6BF;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:16px">
+          <span style="font-size:21px;font-weight:500;line-height:1.3">8px scale</span>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;gap:16px"><span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A;width:52px;flex:none">4</span><div style="height:16px;width:4px;background:#1B1B1B"></div></div>
+            <div style="display:flex;align-items:center;gap:16px"><span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A;width:52px;flex:none">8</span><div style="height:16px;width:8px;background:#1B1B1B"></div></div>
+            <div style="display:flex;align-items:center;gap:16px"><span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A;width:52px;flex:none">16</span><div style="height:16px;width:16px;background:#1B1B1B"></div></div>
+            <div style="display:flex;align-items:center;gap:16px"><span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A;width:52px;flex:none">24</span><div style="height:16px;width:24px;background:#1B1B1B"></div></div>
+            <div style="display:flex;align-items:center;gap:16px"><span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A;width:52px;flex:none">32</span><div style="height:16px;width:32px;background:#1B1B1B"></div></div>
+            <div style="display:flex;align-items:center;gap:16px"><span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A;width:52px;flex:none">48</span><div style="height:16px;width:48px;background:#1B1B1B"></div></div>
+            <div style="display:flex;align-items:center;gap:16px"><span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A;width:52px;flex:none">64</span><div style="height:16px;width:64px;background:#1B1B1B"></div></div>
+            <div style="display:flex;align-items:center;gap:16px"><span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A;width:52px;flex:none">96</span><div style="height:16px;width:96px;background:#1B1B1B"></div></div>
+          </div>
+        </div>
+        <div style="background:#FFFFFF;border:1px solid #C9C6BF;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:16px">
+          <span style="font-size:21px;font-weight:500;line-height:1.3">Radius</span>
+          <div style="display:flex;gap:24px;flex-wrap:wrap">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="width:88px;height:64px;background:#FCFBF8;border:1px solid #C9C6BF;border-radius:4px"></div>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">4px surface</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="width:88px;height:64px;background:#FCFBF8;border:1px solid #C9C6BF;border-radius:2px"></div>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A">2px control</span>
+            </div>
+          </div>
+          <span style="font-size:16px;line-height:1.4;color:#4A4A4A;text-wrap:pretty">Nothing in the product is more rounded than 4px. A form is not a card.</span>
+        </div>
+        <div style="background:#FFFFFF;border:1px solid #C9C6BF;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:16px">
+          <span style="font-size:21px;font-weight:500;line-height:1.3">44px minimum target</span>
+          <div style="display:flex;align-items:flex-start;gap:8px">
+            <div style="width:44px;height:44px;border:2px dashed #7C3303;flex:none;display:flex;align-items:center;justify-content:center">
+              <div style="width:20px;height:20px;background:#1B1B1B"></div>
+            </div>
+            <div style="width:44px;height:44px;border:2px dashed #7C3303;flex:none;display:flex;align-items:center;justify-content:center">
+              <div style="width:20px;height:20px;background:#1B1B1B"></div>
+            </div>
+          </div>
+          <span style="font-size:16px;line-height:1.4;color:#4A4A4A;text-wrap:pretty">Outline is the target, not the ink. 8px minimum between adjacent targets — shown here at the minimum. Held at 44 rather than the AA 24 because the escalation card is used one-handed under pressure.</span>
+          <span style="font-size:21px;font-weight:500;line-height:1.3;margin-top:8px">Focus ring</span>
+          <button type="button" style="font-family:inherit;font-size:17px;font-weight:500;color:#1B1B1B;background:#FFFFFF;border:2px solid #1B1B1B;border-radius:2px;padding:10px 16px;min-height:44px;align-self:flex-start;cursor:pointer;outline:2px solid #1B1B1B;outline-offset:2px">Focused control</button>
+          <span style="font-size:16px;line-height:1.4;color:#4A4A4A;text-wrap:pretty">2px solid ink, 2px offset, never suppressed and never obscured by a sticky header, banner or toast.</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h2 style="margin:0;font-size:30px;line-height:1.2;font-weight:500">6 · The perforation rule, at real scale</h2>
+        <p style="margin:0;font-size:19px;line-height:1.55;color:#4A4A4A;max-width:70ch;text-wrap:pretty">The signature. It marks two boundaries and no others: the tear line between rendition copies, and the outbound-to-inbound boundary in a thread. 3px dash on a 9px pitch, 2px weight, with a notch at each edge.</p>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid #C9C6BF;border-radius:4px;padding:0;overflow:hidden">
+        <div style="padding:24px 24px 32px;display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:16px;font-weight:500;color:#4A4A4A">Outbound · SMS · sent 09:14</span>
+          <span style="font-size:19px;line-height:1.55;max-width:60ch;text-wrap:pretty">Your appointment is on Tuesday 4 August 2026 at 2:30pm.</span>
+        </div>
+        <div style="position:relative;height:2px;background-image:repeating-linear-gradient(90deg,#1B1B1B 0 3px,transparent 3px 9px)">
+          <span style="position:absolute;left:-7px;top:-6px;width:14px;height:14px;border-radius:50%;background:#FFFFFF;border:1px solid #C9C6BF"></span>
+          <span style="position:absolute;right:-7px;top:-6px;width:14px;height:14px;border-radius:50%;background:#FFFFFF;border:1px solid #C9C6BF"></span>
+        </div>
+        <div style="padding:32px 24px 24px;display:flex;flex-direction:column;gap:8px;background:#FCFBF8">
+          <span style="font-size:16px;font-weight:500;color:#4A4A4A">Inbound · from the patient · 09:41</span>
+          <span style="font-size:19px;line-height:1.55;max-width:60ch;text-wrap:pretty">I can't read this.</span>
+        </div>
+      </div>
+      <p style="margin:0;font-size:19px;line-height:1.55;color:#4A4A4A;max-width:70ch;text-wrap:pretty">The perforation is decorative to a screen reader and is marked <span style="font-family:'IBM Plex Mono',monospace;font-size:17px">aria-hidden</span>. The boundary it draws is also stated in text — "Inbound · from the patient" — because the signature cannot be the only carrier of the distinction.</p>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h2 style="margin:0;font-size:30px;line-height:1.2;font-weight:500">7 · The status mapping — A-01, closed</h2>
+        <p style="margin:0;font-size:19px;line-height:1.55;color:#4A4A4A;max-width:70ch;text-wrap:pretty">Eight token groups, four colours. Colour carries the family; the required word carries the distinction. Every screen in the build reads its strings from this table, so no screen has to invent one.</p>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid #C9C6BF;border-radius:4px;padding:8px;overflow-x:auto">
+        <table style="width:100%;min-width:820px;font-size:17px">
+          <thead>
+            <tr>
+              <th scope="col" style="text-align:left;padding:14px 16px;border-bottom:3px solid #1B1B1B;font-weight:500;font-size:16px">Group</th>
+              <th scope="col" style="text-align:left;padding:14px 16px;border-bottom:3px solid #1B1B1B;font-weight:500;font-size:16px">Value</th>
+              <th scope="col" style="text-align:left;padding:14px 16px;border-bottom:3px solid #1B1B1B;font-weight:500;font-size:16px">Colour token</th>
+              <th scope="col" style="text-align:left;padding:14px 16px;border-bottom:3px solid #1B1B1B;font-weight:500;font-size:16px">Required word — the exact string</th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{ mapping }}" as="m" hint-placeholder-count="18">
+              <tr>
+                <th scope="row" style="text-align:left;padding:14px 16px;border-bottom:1px solid #C9C6BF;font-weight:400;font-size:17px;white-space:nowrap;vertical-align:top">{{ m.group }}</th>
+                <td style="padding:14px 16px;border-bottom:1px solid #C9C6BF;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#4A4A4A;vertical-align:top">{{ m.value }}</td>
+                <td style="padding:14px 16px;border-bottom:1px solid #C9C6BF;vertical-align:top">
+                  <span style="display:inline-flex;align-items:center;gap:8px">
+                    <span style="width:14px;height:14px;flex:none;background:{{ m.swatch }};border:1px solid {{ m.swatchBorder }};border-radius:{{ m.swatchRadius }}"></span>
+                    <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:{{ m.tokenColour }};white-space:nowrap">{{ m.token }}</span>
+                  </span>
+                </td>
+                <td style="padding:14px 16px;border-bottom:1px solid #C9C6BF;font-size:17px;color:{{ m.wordColour }};text-wrap:pretty">{{ m.word }}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+      <div style="background:#FBF4DC;border:1px solid #C9C6BF;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:12px;max-width:80ch">
+        <span style="font-size:21px;font-weight:500;line-height:1.3">Three things this mapping decides, that you should disagree with now if you are going to</span>
+        <ol style="margin:0;padding-left:24px;display:flex;flex-direction:column;gap:12px">
+          <li style="font-size:19px;line-height:1.55;text-wrap:pretty"><span style="font-weight:500">The four clinical bands share one colour.</span> Four bands in four colours is a severity ramp, which Principle 03 forbids and which no amount of labelling undoes. So the band number carries the timeframe, the word carries the routing instruction, and <span style="font-family:'IBM Plex Mono',monospace;font-size:17px">--state-attention</span> carries only "this needs a named human". Bands 1 to 4 are visually identical by design.</li>
+          <li style="font-size:19px;line-height:1.55;text-wrap:pretty"><span style="font-weight:500">Gate blocked is attention, not failed.</span> A blocked send is the product working. Colouring it as a failure teaches staff to read the gate as breakage and to want a dismiss action — which does not exist in this queue.</li>
+          <li style="font-size:19px;line-height:1.55;text-wrap:pretty"><span style="font-weight:500">Confidence high has no visual treatment at all.</span> It is the unremarkable case. Giving it a green pill puts a reassuring mark on an extraction nobody has confirmed.</li>
+        </ol>
+      </div>
+      <div style="background:#FFFFFF;border:2px solid #7C3303;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:12px;max-width:80ch">
+        <span style="font-size:21px;font-weight:500;line-height:1.3;color:#7C3303">Two states I cannot map cleanly, and will not guess</span>
+        <ul style="margin:0;padding-left:24px;display:flex;flex-direction:column;gap:12px">
+          <li style="font-size:19px;line-height:1.55;text-wrap:pretty"><span style="font-weight:500">Delivery: descended.</span> The mapping puts it in the provisional family with the string "Sent by SMS instead — format not available", which is correct in that it is not a success. But descent has two causes that read identically here: the format was unavailable, or the channel was filtered by consent. Those need different words, and only one of them is the patient's business. Needs a decision before A2 and A4 both invent one.</li>
+          <li style="font-size:19px;line-height:1.55;text-wrap:pretty"><span style="font-weight:500">Tactile: held.</span> The braille copy blocked before dispatch by the hold policy is a correction outcome in A4, but it is also arguably a delivery state. If it is both, it needs one word in both places. I have used "Held — blocked before dispatch" in both; say if the correction console needs its own.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer style="display:flex;flex-direction:column;gap:16px;padding-top:24px">
+      <div style="height:3px;background:#1B1B1B"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:baseline">
+        <span style="font-size:16px;line-height:1.4;color:#4A4A4A;max-width:60ch;text-wrap:pretty">Machine-readable equivalent: <span style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1B1B1B">relay-tokens.json</span>, Design Tokens Community Group format, so one file feeds Figma variables and CSS custom properties.</span>
+        <span style="font-size:16px;font-weight:500;color:#1B1B1B;background:#FFFFFF;border:1px solid #C9C6BF;border-radius:2px;padding:6px 12px">Synthetic data — illustrative only</span>
+      </div>
+    </footer>
+
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;showContrast&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Sheet&quot; },
+  &quot;atkinsonHeadline&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Sheet&quot; }
+}">
+class Component extends DCLogic {
+  state = { atkinsonHeadline: null };
+
+  _lum(hex) {
+    const c = [1, 3, 5].map(i => parseInt(hex.substr(i, 2), 16) / 255)
+      .map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+
+  _ratio(a, b) {
+    const l1 = this._lum(a), l2 = this._lum(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  renderVals() {
+    const tints = [
+      ['Paper', '#FFFFFF'], ['Print', '#FCFBF8'], ['Easy read', '#FBF4DC'],
+      ['Spoken', '#F6EBEF'], ['Tactile', '#E9EFF4'], ['Interpreted', '#E8F1EA']
+    ];
+    const inks = [
+      ['--ink', '#1B1B1B'], ['--ink-secondary', '#4A4A4A'],
+      ['--state-confirmed', '#0F4F26'], ['--state-provisional', '#5E4106'],
+      ['--state-attention', '#7C3303'], ['--state-failed', '#9C1616']
+    ];
+
+    const contrastRows = inks.map(([name, hex]) => ({
+      name, hex,
+      cells: tints.map(([, bg]) => {
+        const r = this._ratio(hex, bg);
+        return {
+          bg,
+          ratio: r.toFixed(2) + ':1',
+          verdict: r >= 7 ? 'AAA' : r >= 4.5 ? 'AA only' : 'fails',
+          verdictColour: r >= 7 ? '#0F4F26' : r >= 4.5 ? '#5E4106' : '#9C1616'
+        };
+      })
+    }));
+
+    const C = '#0F4F26', P = '#5E4106', A = '#7C3303', F = '#9C1616', N = '#4A4A4A';
+    const row = (group, value, token, word, colour, shape) => ({
+      group, value, token, word,
+      tokenColour: colour === N ? N : colour,
+      wordColour: colour === N ? '#1B1B1B' : colour,
+      swatch: colour === N ? 'transparent' : colour,
+      swatchBorder: colour === N ? '#4A4A4A' : colour,
+      swatchRadius: shape
+    });
+
+    const mapping = [
+      row('Delivery', 'sent', '--state-confirmed', 'Delivered', C, '50%'),
+      row('Delivery', 'descended', '--state-provisional', 'Sent by SMS instead — format not available', P, '0'),
+      row('Delivery', 'failed', '--state-failed', 'Failed', F, '2px'),
+      row('Delivery', 'non-response', '--state-provisional', 'No response yet', P, '0'),
+      row('Gate', 'passed', '--state-confirmed', 'Passed', C, '50%'),
+      row('Gate', 'blocked', '--state-attention', 'Blocked — needs review', A, '2px'),
+      row('Record', 'confirmed', '--state-confirmed', 'Confirmed', C, '50%'),
+      row('Record', 'provisional', '--state-provisional', 'Provisional — awaiting confirmation', P, '0'),
+      row('Record', 'not recorded', 'no token', 'No communication need recorded', N, '0'),
+      row('Confidence', 'high', 'no token', 'No treatment — the unremarkable case', N, '0'),
+      row('Confidence', 'low', '--state-attention', 'Low confidence — ask the patient', A, '2px'),
+      row('Band', '1', '--state-attention', 'Band 1 — route to on-call within 15 minutes', A, '2px'),
+      row('Band', '2', '--state-attention', 'Band 2 — route to on-call within 1 hour', A, '2px'),
+      row('Band', '3', '--state-attention', 'Band 3 — route to the day team within 4 hours', A, '2px'),
+      row('Band', '4', '--state-attention', 'Band 4 — route to the day team within 24 hours', A, '2px'),
+      row('Correction', 'corrected in session', '--state-confirmed', 'Corrected in session', C, '50%'),
+      row('Correction', 'recalled', '--state-confirmed', 'Recalled', C, '50%'),
+      row('Correction', 'superseded', '--state-provisional', 'Superseded — replaces the letter sent 09:14', P, '0'),
+      row('Correction', 'unrecallable', '--state-failed', 'Unrecallable — past the print batch cutoff', F, '2px'),
+      row('Correction', 'rebooking required', '--state-attention', 'Rebooking required', A, '2px'),
+      row('Correction', 'held', '--state-provisional', 'Held — blocked before dispatch', P, '0'),
+      row('Suppression', 'suppressed', 'no token', 'Suppressed — fewer than 5 patients', N, '0'),
+      row('Suppression', 'empty', 'no token', 'None recorded', N, '0'),
+      row('Illustrative', 'baseline', 'no token', 'Illustrative baseline', N, '0')
+    ];
+
+    const atkinson = this.state.atkinsonHeadline ?? (this.props.atkinsonHeadline ?? true);
+
+    return {
+      showContrast: this.props.showContrast ?? true,
+      tintCols: tints.map(([name]) => ({ name })),
+      contrastRows,
+      mapping,
+      headlineFamily: atkinson
+        ? "'Atkinson Hyperlegible Next','Atkinson Hyperlegible',sans-serif"
+        : "'Noto Sans',sans-serif",
+      headlineFaceName: atkinson ? 'Atkinson Hyperlegible Next' : 'Noto Sans',
+      otherFaceName: atkinson ? 'Noto Sans' : 'Atkinson Hyperlegible Next',
+      toggleHeadlineFace: () => this.setState({ atkinsonHeadline: !atkinson })
+    };
+  }
+}
+
+</script>
+</body>
+</html>

@@ -17,7 +17,8 @@
     "fixtures:build": "python3 fixtures/build.py",
     "fixtures:validate": "python3 fixtures/validate.py",
     "fixtures": "npm run fixtures:build && npm run fixtures:validate",
-    "demo:gate": "tsx scripts/gate-demo.ts"
+    "demo:gate": "tsx scripts/gate-demo.ts",
+    "agent:create": "tsx scripts/create-agent.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.3",
