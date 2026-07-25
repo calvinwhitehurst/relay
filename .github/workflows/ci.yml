@@ -27,3 +27,13 @@ jobs:
 
       # The invariants are not preferences. Each one fails the build.
       - run: npm test
+
+      # The fixture pack is deterministic: same seed in, same bytes out. It is
+      # regenerated rather than committed, then checked against its own
+      # integrity rules — no NPS anywhere, no risk score holding a value, cold
+      # start rendering absent rather than zero, suppression applied before
+      # publication.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm run fixtures

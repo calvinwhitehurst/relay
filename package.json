@@ -13,7 +13,10 @@
     "generate:tokens": "tsx scripts/build-tokens.ts",
     "validate:blueprint": "node scripts/validate-blueprint.mjs",
     "validate:fixtures": "python3 fixtures/validate.py",
-    "check": "npm run validate:blueprint && npm run typecheck && npm run test"
+    "check": "npm run validate:blueprint && npm run typecheck && npm run test && npm run fixtures",
+    "fixtures:build": "python3 fixtures/build.py",
+    "fixtures:validate": "python3 fixtures/validate.py",
+    "fixtures": "npm run fixtures:build && npm run fixtures:validate"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.3",

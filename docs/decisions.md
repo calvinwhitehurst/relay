@@ -426,7 +426,46 @@ Everything currently planned assumes sandbox with a synthetic cohort. Do not
 describe it as a pilot to anyone, because the first informed question is "under
 what information governance?" and there is no good answer.
 
-### N6 — The fixture pack is incomplete and cannot regenerate
+### ~~N6 — The fixture pack is incomplete and cannot regenerate~~ — FIXED
+
+**Resolved 25 July 2026.** The three missing generator modules were rebuilt and
+the pack now regenerates in full: all sixteen files plus the CSV exports, from
+`npm run fixtures`.
+
+**How they were rebuilt matters**, because it determines what is trustworthy:
+
+- `part3_learn.py` — **recovered, not invented.** Domains, themes, the
+  suppression rule, instruments and the administration matrix all survived
+  inside `09-themes.json` and `11-instruments.json`, which are the original
+  generator's own output. The module loads them and asserts the properties the
+  pack's argument depends on: the threshold is 5, the boundary themes exist,
+  at least one theme is novel, and no instrument contains recommend-style
+  scoring.
+- `part1_people.py` — **cohort recovered, organisation invented.** The 325
+  patients load from `02-patients.json` as ground truth rather than being
+  regenerated, because five are hand-authored, documents reference them by id,
+  and the administration matrix pins specific patients. The organisation,
+  pathways, staff, interpreters and escalation rota were authored fresh,
+  constrained by the ids the surviving data already references.
+- `part2_contacts.py` — **authored fresh.** Nothing survived; `03-payloads.json`
+  and `07-escalations.json` were both missing. Channel locks mirror the
+  blueprint's mutability model rather than being chosen independently.
+
+**Verified:** byte-identical across three consecutive runs, and 998 integrity
+checks pass. Every narrative beat the pack README claims now holds in the
+generated output — suppression holding at n=3 and n=4 and crossing at n=5, the
+PRD exemplar sentence at 14 in one week, cold start rendering absent rather than
+zero, the BSL cohort flat between waves, `individual_risk_score` null across all
+31 escalations, and the letter recalling at T+0h and unrecallable at T+4h.
+
+**Still outstanding:** blueprint 1.2.0 does not exist. The string appears in the
+pack's README and in `build.py`'s manifest, but there is no such file and
+probably never was. Our blueprint is 1.1.1 and the pack validates against it.
+Treat the 1.2.0 reference as spurious unless it turns up.
+
+The pack is regenerated in CI rather than committed. `out/` is gitignored.
+
+### ~~N6a — original text, retained for context~~
 
 `fixtures/` holds the synthetic pack. Its README describes sixteen files; six
 are present.
