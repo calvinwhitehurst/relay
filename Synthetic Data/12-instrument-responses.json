@@ -1,0 +1,3087 @@
+[
+  {
+    "id": "IR-00001",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B004",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-16T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00002",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B005",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "ro",
+      "spoken_language": "ro",
+      "rendering_version": "INS-OPEN-01@1.0.0/ro",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-01T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00003",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B009",
+    "answers": {
+      "P1": "D"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-15T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00004",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B014",
+    "answers": {
+      "P1": "C"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "easy_read",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-05T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00005",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B018",
+    "answers": {
+      "P1": "D"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "large_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-17T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00006",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B022",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-04T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00007",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B023",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "email",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-02T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00008",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B025",
+    "answers": {
+      "P1": "D"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "audio",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": true,
+      "at": "2026-07-10T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00009",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B029",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-16T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00010",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B032",
+    "answers": {
+      "P1": "E",
+      "P2": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": "audio",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-15T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00011",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B037",
+    "answers": {
+      "P1": "D"
+    },
+    "administration": {
+      "channel": "email",
+      "format": "audio",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-01T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00012",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B037",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "email",
+      "format": "audio",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-13T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00013",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B041",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-13T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00014",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B043",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-13T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00015",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B046",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-02T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00016",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B047",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "audio",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-14T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00017",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B049",
+    "answers": {
+      "P1": "C"
+    },
+    "administration": {
+      "channel": "email",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-19T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00018",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B050",
+    "answers": {
+      "P1": "D"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-06-29T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00019",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B051",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "email",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-04T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00020",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B052",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-09T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00021",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B053",
+    "answers": {
+      "P1": "D"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": true,
+      "at": "2026-07-03T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00022",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B059",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-06-26T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00023",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B060",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "email",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-20T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00024",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B063",
+    "answers": {
+      "P1": "C"
+    },
+    "administration": {
+      "channel": "email",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-12T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00025",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B069",
+    "answers": {
+      "P1": "D"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-13T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00026",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B072",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-12T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00027",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B075",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": "large_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-07T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00028",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B080",
+    "answers": {
+      "P1": "C"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-22T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00029",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B092",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-06-28T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00030",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B092",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-04T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00031",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B097",
+    "answers": {
+      "P1": "D"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-06-29T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00032",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B097",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-17T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00033",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B098",
+    "answers": {
+      "P1": "D"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "standard_print",
+      "language": "ur",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/ur",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-17T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00034",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B107",
+    "answers": {
+      "P1": "C"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": true,
+      "at": "2026-06-27T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00035",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B110",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-06-25T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00036",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B112",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "email",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-06T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00037",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B113",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "standard_print",
+      "language": "syl",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/syl",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-21T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00038",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B128",
+    "answers": {
+      "P1": "D"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "digital",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-02T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00039",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B129",
+    "answers": {
+      "P1": "B"
+    },
+    "administration": {
+      "channel": "email",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-22T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00040",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B131",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-20T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00041",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B132",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "email",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-04T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00042",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B135",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-10T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00043",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B142",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-06T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00044",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B143",
+    "answers": {
+      "P1": "B"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-17T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00045",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B152",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "email",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-06T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00046",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B153",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-21T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00047",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B158",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-05T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00048",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B162",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-05T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00049",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B176",
+    "answers": {
+      "P1": "D"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-16T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00050",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B177",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-11T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00051",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B178",
+    "answers": {
+      "P1": "C"
+    },
+    "administration": {
+      "channel": "email",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": true,
+      "at": "2026-07-11T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00052",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B178",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-06-27T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00053",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B179",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "email",
+      "format": "audio",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": true,
+      "at": "2026-06-25T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00054",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B184",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "pl",
+      "spoken_language": "pl",
+      "rendering_version": "INS-OPEN-01@1.0.0/pl",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-08T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00055",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B185",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-10T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00056",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B195",
+    "answers": {
+      "P1": "B"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-06-28T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00057",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B197",
+    "answers": {
+      "P1": "C"
+    },
+    "administration": {
+      "channel": "email",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-06-30T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00058",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B200",
+    "answers": {
+      "P1": "B"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-06-30T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00059",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B203",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "letter_reply_slip",
+      "format": "braille",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-22T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00060",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B204",
+    "answers": {
+      "P1": "B"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-08T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00061",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B205",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "email",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-21T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00062",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B206",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-06-25T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00063",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B209",
+    "answers": {
+      "P1": "D"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-23T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00064",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B209",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "email",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-09T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00065",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B211",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "standard_print",
+      "language": "bn",
+      "spoken_language": "bn",
+      "rendering_version": "INS-POLL-01@1.0.0/bn",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-21T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00066",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B220",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "gu",
+      "spoken_language": "gu",
+      "rendering_version": "INS-OPEN-01@1.0.0/gu",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-06T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00067",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B227",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "pl",
+      "spoken_language": "pl",
+      "rendering_version": "INS-POLL-01@1.0.0/pl",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": true,
+      "at": "2026-06-28T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00068",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B251",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "email",
+      "format": "digital",
+      "language": "syl",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/syl",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-07T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00069",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B259",
+    "answers": {
+      "P1": "C"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": true,
+      "at": "2026-07-20T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00070",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B263",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "email",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-06T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00071",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B263",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "email",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-02T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00072",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B265",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-05T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00073",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B266",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "easy_read",
+      "language": "pa",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/pa",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-07T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00074",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B269",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-13T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00075",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B274",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "email",
+      "format": "digital",
+      "language": "ur",
+      "spoken_language": "ur",
+      "rendering_version": "INS-OPEN-01@1.0.0/ur",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-19T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00076",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B286",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-09T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00077",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B287",
+    "answers": {
+      "P1": "C"
+    },
+    "administration": {
+      "channel": "email",
+      "format": "standard_print",
+      "language": "pa",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/pa",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-06-28T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00078",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B288",
+    "answers": {
+      "P1": "C"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-06-30T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00079",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B289",
+    "answers": {
+      "P1": "B"
+    },
+    "administration": {
+      "channel": "email",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-23T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00080",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B294",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "email",
+      "format": "digital",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-08T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00081",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B295",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": true,
+      "at": "2026-07-21T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00082",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B299",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "letter_reply_slip",
+      "format": "braille",
+      "language": "zh-Hans",
+      "spoken_language": "zh-Hans",
+      "rendering_version": "INS-OPEN-01@1.0.0/zh-Hans",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-03T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00083",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B303",
+    "answers": {
+      "P1": "B"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "digital",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-01T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00084",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B307",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-03T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00085",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B308",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "digital",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-OPEN-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-10T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00086",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B310",
+    "answers": {
+      "P1": "E",
+      "P2": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-10T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00087",
+    "instrument_id": "INS-OPEN-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B311",
+    "answers": {
+      "Q1": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "email",
+      "format": "standard_print",
+      "language": "ur",
+      "spoken_language": "ur",
+      "rendering_version": "INS-OPEN-01@1.0.0/ur",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-02T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00088",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B313",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "email",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-23T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00089",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B317",
+    "answers": {
+      "P1": "D"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-POLL-01@1.0.0/en-GB",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-08T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00090",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-P5",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "email",
+      "format": null,
+      "language": "so",
+      "spoken_language": "so",
+      "rendering_version": "INS-POLL-01@1.0.0/so",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-21T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00091",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B005",
+    "answers": {
+      "P1": "B"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": null,
+      "language": "ro",
+      "spoken_language": "ro",
+      "rendering_version": "INS-POLL-01@1.0.0/ro",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-11T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00092",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B006",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "zh-Hans",
+      "spoken_language": "zh-Hans",
+      "rendering_version": "INS-POLL-01@1.0.0/zh-Hans",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-17T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00093",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B011",
+    "answers": {
+      "P1": "D"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "zh-Hans",
+      "spoken_language": "zh-Hans",
+      "rendering_version": "INS-POLL-01@1.0.0/zh-Hans",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-21T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00094",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B024",
+    "answers": {
+      "P1": "E",
+      "P2": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "bn",
+      "spoken_language": "bn",
+      "rendering_version": "INS-POLL-01@1.0.0/bn",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-03T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00095",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B034",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "pl",
+      "spoken_language": "pl",
+      "rendering_version": "INS-POLL-01@1.0.0/pl",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-16T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00096",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B044",
+    "answers": {
+      "P1": "C"
+    },
+    "administration": {
+      "channel": "email",
+      "format": "standard_print",
+      "language": "ar",
+      "spoken_language": "ar",
+      "rendering_version": "INS-POLL-01@1.0.0/ar",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-14T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00097",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B045",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "large_print",
+      "language": "ur",
+      "spoken_language": "ur",
+      "rendering_version": "INS-POLL-01@1.0.0/ur",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-16T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00098",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B048",
+    "answers": {
+      "P1": "B"
+    },
+    "administration": {
+      "channel": "email",
+      "format": "digital",
+      "language": "ur",
+      "spoken_language": "ur",
+      "rendering_version": "INS-POLL-01@1.0.0/ur",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-06-25T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00099",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B056",
+    "answers": {
+      "P1": "B"
+    },
+    "administration": {
+      "channel": "email",
+      "format": null,
+      "language": "gu",
+      "spoken_language": "gu",
+      "rendering_version": "INS-POLL-01@1.0.0/gu",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-07T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00100",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B085",
+    "answers": {
+      "P1": "C"
+    },
+    "administration": {
+      "channel": "email",
+      "format": null,
+      "language": "ur",
+      "spoken_language": "ur",
+      "rendering_version": "INS-POLL-01@1.0.0/ur",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-10T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00101",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B095",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "email",
+      "format": "audio",
+      "language": "ro",
+      "spoken_language": "ro",
+      "rendering_version": "INS-POLL-01@1.0.0/ro",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-16T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00102",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B117",
+    "answers": {
+      "P1": "C"
+    },
+    "administration": {
+      "channel": "email",
+      "format": "easy_read",
+      "language": "ro",
+      "spoken_language": "ro",
+      "rendering_version": "INS-POLL-01@1.0.0/ro",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-19T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00103",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B147",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "easy_read",
+      "language": "ar",
+      "spoken_language": "ar",
+      "rendering_version": "INS-POLL-01@1.0.0/ar",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": true,
+      "at": "2026-07-04T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00104",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B149",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": "large_print",
+      "language": "bn",
+      "spoken_language": "bn",
+      "rendering_version": "INS-POLL-01@1.0.0/bn",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-21T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00105",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B184",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": null,
+      "language": "pl",
+      "spoken_language": "pl",
+      "rendering_version": "INS-POLL-01@1.0.0/pl",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-23T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00106",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B211",
+    "answers": {
+      "P1": "C"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": "standard_print",
+      "language": "bn",
+      "spoken_language": "bn",
+      "rendering_version": "INS-POLL-01@1.0.0/bn",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-14T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00107",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B215",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "email",
+      "format": "standard_print",
+      "language": "pa",
+      "spoken_language": "zh-Hans",
+      "rendering_version": "INS-POLL-01@1.0.0/pa",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-03T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00108",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B217",
+    "answers": {
+      "P1": "E",
+      "P2": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "ur",
+      "spoken_language": "ur",
+      "rendering_version": "INS-POLL-01@1.0.0/ur",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-09T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00109",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B220",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "gu",
+      "spoken_language": "gu",
+      "rendering_version": "INS-POLL-01@1.0.0/gu",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-21T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00110",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B227",
+    "answers": {
+      "P1": "E",
+      "P2": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "pl",
+      "spoken_language": "pl",
+      "rendering_version": "INS-POLL-01@1.0.0/pl",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-06-26T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00111",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B228",
+    "answers": {
+      "P1": "B"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "bn",
+      "spoken_language": "bn",
+      "rendering_version": "INS-POLL-01@1.0.0/bn",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-19T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00112",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B241",
+    "answers": {
+      "P1": "C"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": "digital",
+      "language": "pl",
+      "spoken_language": "pl",
+      "rendering_version": "INS-POLL-01@1.0.0/pl",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-03T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00113",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B243",
+    "answers": {
+      "P1": "C"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "digital",
+      "language": "so",
+      "spoken_language": "so",
+      "rendering_version": "INS-POLL-01@1.0.0/so",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-01T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00114",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B244",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "large_print",
+      "language": "pl",
+      "spoken_language": "pl",
+      "rendering_version": "INS-POLL-01@1.0.0/pl",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-06-25T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00115",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B247",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "pt",
+      "spoken_language": "pt",
+      "rendering_version": "INS-POLL-01@1.0.0/pt",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-06-28T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00116",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B249",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "email",
+      "format": "easy_read",
+      "language": "gu",
+      "spoken_language": "gu",
+      "rendering_version": "INS-POLL-01@1.0.0/gu",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-06-29T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00117",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B255",
+    "answers": {
+      "P1": "C"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": null,
+      "language": "pt",
+      "spoken_language": "pt",
+      "rendering_version": "INS-POLL-01@1.0.0/pt",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-06-25T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00118",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B256",
+    "answers": {
+      "P1": "C"
+    },
+    "administration": {
+      "channel": "email",
+      "format": null,
+      "language": "so",
+      "spoken_language": "so",
+      "rendering_version": "INS-POLL-01@1.0.0/so",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-06T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00119",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B260",
+    "answers": {
+      "P1": "E",
+      "P2": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "ur",
+      "spoken_language": "ur",
+      "rendering_version": "INS-POLL-01@1.0.0/ur",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-20T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00120",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B264",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": null,
+      "language": "pt",
+      "spoken_language": "pt",
+      "rendering_version": "INS-POLL-01@1.0.0/pt",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-24T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00121",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B272",
+    "answers": {
+      "P1": "C"
+    },
+    "administration": {
+      "channel": "email",
+      "format": null,
+      "language": "pl",
+      "spoken_language": "pl",
+      "rendering_version": "INS-POLL-01@1.0.0/pl",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-16T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00122",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B274",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "digital",
+      "language": "ur",
+      "spoken_language": "ur",
+      "rendering_version": "INS-POLL-01@1.0.0/ur",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-24T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00123",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B276",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "ro",
+      "spoken_language": "ro",
+      "rendering_version": "INS-POLL-01@1.0.0/ro",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-06-26T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00124",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B282",
+    "answers": {
+      "P1": "D"
+    },
+    "administration": {
+      "channel": "email",
+      "format": "standard_print",
+      "language": "so",
+      "spoken_language": "so",
+      "rendering_version": "INS-POLL-01@1.0.0/so",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-06-30T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00125",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B293",
+    "answers": {
+      "P1": "B"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "ur",
+      "spoken_language": "ur",
+      "rendering_version": "INS-POLL-01@1.0.0/ur",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-06-30T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00126",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B299",
+    "answers": {
+      "P1": "B"
+    },
+    "administration": {
+      "channel": "letter_reply_slip",
+      "format": "braille",
+      "language": "zh-Hans",
+      "spoken_language": "zh-Hans",
+      "rendering_version": "INS-POLL-01@1.0.0/zh-Hans",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-23T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00127",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B300",
+    "answers": {
+      "P1": "B"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": null,
+      "language": "bn",
+      "spoken_language": "bn",
+      "rendering_version": "INS-POLL-01@1.0.0/bn",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-02T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00128",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B302",
+    "answers": {
+      "P1": "C"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": null,
+      "language": "bn",
+      "spoken_language": "bn",
+      "rendering_version": "INS-POLL-01@1.0.0/bn",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-06-27T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00129",
+    "instrument_id": "INS-POLL-01",
+    "wave": "wave_2_adaptive_reask",
+    "patient_id": "SYN-B311",
+    "answers": {
+      "P1": "A"
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "standard_print",
+      "language": "ur",
+      "spoken_language": "ur",
+      "rendering_version": "INS-POLL-01@1.0.0/ur",
+      "reading_level_adjusted": true,
+      "interpreted": false,
+      "proxy_submitted": false,
+      "at": "2026-07-22T09:00:00Z"
+    },
+    "consent_scope": "care_communications"
+  },
+  {
+    "id": "IR-00130",
+    "instrument_id": "INS-VAL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B041",
+    "answers": {
+      "V1": "Often",
+      "V2": "Sometimes",
+      "V3": "Sometimes",
+      "V4": "Often",
+      "V5": "Always",
+      "V6": null
+    },
+    "administration": {
+      "channel": "sms",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-VAL-01@1.0.0/en-GB-approved",
+      "reading_level_adjusted": false,
+      "verbatim": true,
+      "interpreted": false,
+      "at": "2026-07-01T09:00:00Z"
+    },
+    "consent_scope": "research_use"
+  },
+  {
+    "id": "IR-00131",
+    "instrument_id": "INS-VAL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B082",
+    "answers": {
+      "V1": "Often",
+      "V2": "Often",
+      "V3": "Sometimes",
+      "V4": "Never",
+      "V5": "Sometimes",
+      "V6": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "email",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-VAL-01@1.0.0/en-GB-approved",
+      "reading_level_adjusted": false,
+      "verbatim": true,
+      "interpreted": false,
+      "at": "2026-07-15T09:00:00Z"
+    },
+    "consent_scope": "research_use"
+  },
+  {
+    "id": "IR-00132",
+    "instrument_id": "INS-VAL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B113",
+    "answers": null,
+    "administration": {
+      "channel": null,
+      "format": "standard_print",
+      "language": "syl",
+      "spoken_language": "en-GB",
+      "rendering_version": null,
+      "at": "2026-07-16T09:00:00Z"
+    },
+    "blocked": true,
+    "reason_code": "NO_APPROVED_TRANSLATION",
+    "substitution_offered": "INS-POLL-01",
+    "recorded_as": "access_limitation",
+    "note": "Machine translation of a validated instrument is refused. The gap is recorded, not papered over.",
+    "consent_scope": "research_use"
+  },
+  {
+    "id": "IR-00133",
+    "instrument_id": "INS-VAL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B121",
+    "answers": null,
+    "administration": {
+      "channel": null,
+      "format": "digital",
+      "language": "sgn-gb",
+      "spoken_language": "sgn-gb",
+      "rendering_version": null,
+      "at": "2026-07-16T09:00:00Z"
+    },
+    "blocked": true,
+    "reason_code": "NO_APPROVED_TRANSLATION",
+    "substitution_offered": "INS-POLL-01",
+    "recorded_as": "access_limitation",
+    "note": "Machine translation of a validated instrument is refused. The gap is recorded, not papered over.",
+    "consent_scope": "research_use"
+  },
+  {
+    "id": "IR-00134",
+    "instrument_id": "INS-VAL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B137",
+    "answers": {
+      "V1": "Always",
+      "V2": "Always",
+      "V3": "Sometimes",
+      "V4": "Always",
+      "V5": "Often",
+      "V6": null
+    },
+    "administration": {
+      "channel": "sms",
+      "format": "standard_print",
+      "language": "bn",
+      "spoken_language": "bn",
+      "rendering_version": "INS-VAL-01@1.0.0/bn-approved",
+      "reading_level_adjusted": false,
+      "verbatim": true,
+      "interpreted": false,
+      "at": "2026-07-21T09:00:00Z"
+    },
+    "consent_scope": "research_use"
+  },
+  {
+    "id": "IR-00135",
+    "instrument_id": "INS-VAL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B148",
+    "answers": {
+      "V1": "Always",
+      "V2": "Sometimes",
+      "V3": "Often",
+      "V4": "Often",
+      "V5": "Always",
+      "V6": null
+    },
+    "administration": {
+      "channel": "sms",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-VAL-01@1.0.0/en-GB-approved",
+      "reading_level_adjusted": false,
+      "verbatim": true,
+      "interpreted": false,
+      "at": "2026-06-30T09:00:00Z"
+    },
+    "consent_scope": "research_use"
+  },
+  {
+    "id": "IR-00136",
+    "instrument_id": "INS-VAL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B179",
+    "answers": {
+      "V1": "Never",
+      "V2": "Often",
+      "V3": "Sometimes",
+      "V4": "Always",
+      "V5": "Sometimes",
+      "V6": null
+    },
+    "administration": {
+      "channel": "sms",
+      "format": "audio",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-VAL-01@1.0.0/en-GB-approved",
+      "reading_level_adjusted": false,
+      "verbatim": true,
+      "interpreted": false,
+      "at": "2026-07-18T09:00:00Z"
+    },
+    "consent_scope": "research_use"
+  },
+  {
+    "id": "IR-00137",
+    "instrument_id": "INS-VAL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B195",
+    "answers": {
+      "V1": "Sometimes",
+      "V2": "Always",
+      "V3": "Often",
+      "V4": "Often",
+      "V5": "Sometimes",
+      "V6": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "email",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-VAL-01@1.0.0/en-GB-approved",
+      "reading_level_adjusted": false,
+      "verbatim": true,
+      "interpreted": false,
+      "at": "2026-07-09T09:00:00Z"
+    },
+    "consent_scope": "research_use"
+  },
+  {
+    "id": "IR-00138",
+    "instrument_id": "INS-VAL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B200",
+    "answers": {
+      "V1": "Always",
+      "V2": "Sometimes",
+      "V3": "Sometimes",
+      "V4": "Always",
+      "V5": "Always",
+      "V6": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "email",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-VAL-01@1.0.0/en-GB-approved",
+      "reading_level_adjusted": false,
+      "verbatim": true,
+      "interpreted": false,
+      "at": "2026-06-29T09:00:00Z"
+    },
+    "consent_scope": "research_use"
+  },
+  {
+    "id": "IR-00139",
+    "instrument_id": "INS-VAL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B206",
+    "answers": {
+      "V1": "Often",
+      "V2": "Sometimes",
+      "V3": "Always",
+      "V4": "Sometimes",
+      "V5": "Often",
+      "V6": null
+    },
+    "administration": {
+      "channel": "voice",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-VAL-01@1.0.0/en-GB-approved",
+      "reading_level_adjusted": false,
+      "verbatim": true,
+      "interpreted": false,
+      "at": "2026-07-20T09:00:00Z"
+    },
+    "consent_scope": "research_use"
+  },
+  {
+    "id": "IR-00140",
+    "instrument_id": "INS-VAL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B208",
+    "answers": {
+      "V1": "Often",
+      "V2": "Sometimes",
+      "V3": "Always",
+      "V4": "Sometimes",
+      "V5": "Sometimes",
+      "V6": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": "large_print",
+      "language": "bn",
+      "spoken_language": "bn",
+      "rendering_version": "INS-VAL-01@1.0.0/bn-approved",
+      "reading_level_adjusted": false,
+      "verbatim": true,
+      "interpreted": false,
+      "at": "2026-07-12T09:00:00Z"
+    },
+    "consent_scope": "research_use"
+  },
+  {
+    "id": "IR-00141",
+    "instrument_id": "INS-VAL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B238",
+    "answers": null,
+    "administration": {
+      "channel": null,
+      "format": "large_print",
+      "language": "ar",
+      "spoken_language": "ar",
+      "rendering_version": null,
+      "at": "2026-07-16T09:00:00Z"
+    },
+    "blocked": true,
+    "reason_code": "NO_APPROVED_TRANSLATION",
+    "substitution_offered": "INS-POLL-01",
+    "recorded_as": "access_limitation",
+    "note": "Machine translation of a validated instrument is refused. The gap is recorded, not papered over.",
+    "consent_scope": "research_use"
+  },
+  {
+    "id": "IR-00142",
+    "instrument_id": "INS-VAL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B262",
+    "answers": null,
+    "administration": {
+      "channel": null,
+      "format": "standard_print",
+      "language": "ar",
+      "spoken_language": "ar",
+      "rendering_version": null,
+      "at": "2026-07-16T09:00:00Z"
+    },
+    "blocked": true,
+    "reason_code": "NO_APPROVED_TRANSLATION",
+    "substitution_offered": "INS-POLL-01",
+    "recorded_as": "access_limitation",
+    "note": "Machine translation of a validated instrument is refused. The gap is recorded, not papered over.",
+    "consent_scope": "research_use"
+  },
+  {
+    "id": "IR-00143",
+    "instrument_id": "INS-VAL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B278",
+    "answers": {
+      "V1": "Often",
+      "V2": "Does not apply",
+      "V3": "Sometimes",
+      "V4": "Sometimes",
+      "V5": "Sometimes",
+      "V6": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": "standard_print",
+      "language": "en-GB",
+      "spoken_language": "en-GB",
+      "rendering_version": "INS-VAL-01@1.0.0/en-GB-approved",
+      "reading_level_adjusted": false,
+      "verbatim": true,
+      "interpreted": false,
+      "at": "2026-07-07T09:00:00Z"
+    },
+    "consent_scope": "research_use"
+  },
+  {
+    "id": "IR-00144",
+    "instrument_id": "INS-VAL-01",
+    "wave": "wave_1",
+    "patient_id": "SYN-B311",
+    "answers": {
+      "V1": "Always",
+      "V2": "Always",
+      "V3": "Often",
+      "V4": "Often",
+      "V5": "Always",
+      "V6": "[synthetic free text]"
+    },
+    "administration": {
+      "channel": "sms",
+      "format": "standard_print",
+      "language": "ur",
+      "spoken_language": "ur",
+      "rendering_version": "INS-VAL-01@1.0.0/ur-approved",
+      "reading_level_adjusted": false,
+      "verbatim": true,
+      "interpreted": false,
+      "at": "2026-07-16T09:00:00Z"
+    },
+    "consent_scope": "research_use"
+  }
+]

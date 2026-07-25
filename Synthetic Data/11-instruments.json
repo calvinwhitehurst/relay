@@ -1,0 +1,215 @@
+{
+  "instruments": [
+    {
+      "id": "INS-OPEN-01",
+      "name": "Open experience capture",
+      "kind": "open",
+      "validated": false,
+      "licensed": false,
+      "reading_level_adjustable": true,
+      "consent_scope": "care_communications",
+      "definition": {
+        "items": [
+          {
+            "id": "Q1",
+            "type": "open_text",
+            "prompt": "What happened, and how was it?",
+            "prompt_easy_read": "Tell us what happened. How did it feel?",
+            "channels": [
+              "sms",
+              "email",
+              "voice",
+              "video",
+              "letter_reply_slip"
+            ]
+          }
+        ]
+      },
+      "no_scale": true,
+      "note": "One question. No stars, no scale, no recommend score. This is the one nobody else collects accessibly."
+    },
+    {
+      "id": "INS-POLL-01",
+      "name": "Quick poll — what would help most next time?",
+      "kind": "poll",
+      "validated": false,
+      "licensed": false,
+      "reading_level_adjustable": true,
+      "consent_scope": "care_communications",
+      "definition": {
+        "items": [
+          {
+            "id": "P1",
+            "type": "single_select",
+            "prompt": "What would help you most next time we contact you?",
+            "prompt_easy_read": "What would help you most? Pick one.",
+            "options": [
+              {
+                "code": "A",
+                "label": "Send it in my language"
+              },
+              {
+                "code": "B",
+                "label": "Send it in easy read"
+              },
+              {
+                "code": "C",
+                "label": "Phone me instead of writing"
+              },
+              {
+                "code": "D",
+                "label": "Give me more time to answer"
+              },
+              {
+                "code": "E",
+                "label": "Something else"
+              }
+            ],
+            "follow_up_if": {
+              "code": "E",
+              "item_id": "P2"
+            }
+          },
+          {
+            "id": "P2",
+            "type": "open_text",
+            "prompt": "Tell us what would help.",
+            "optional": true
+          }
+        ]
+      },
+      "why_it_earns_its_place": "A poll is the only ask cheap enough to run on every channel including a letter reply slip, which makes it the instrument that reaches the cohorts an open question misses. Its answers write back to the needs record as provisional — never confirmed — under the two-track rule.",
+      "writes_back_to": {
+        "target": "needs_record",
+        "mode": "provisional",
+        "requires_assertion": true
+      }
+    },
+    {
+      "id": "INS-VAL-01",
+      "name": "Illustrative experience question set (SYNTHETIC — not a real instrument)",
+      "kind": "prem",
+      "validated": true,
+      "licensed": false,
+      "illustrative": true,
+      "locked": true,
+      "reading_level_adjustable": false,
+      "consent_scope": "research_use",
+      "definition": {
+        "response_scale": [
+          "Never",
+          "Sometimes",
+          "Often",
+          "Always",
+          "Does not apply"
+        ],
+        "items": [
+          {
+            "id": "V1",
+            "prompt": "I was given information in a way I could understand."
+          },
+          {
+            "id": "V2",
+            "prompt": "I was able to ask the questions I wanted to ask."
+          },
+          {
+            "id": "V3",
+            "prompt": "I was told who to contact if something went wrong."
+          },
+          {
+            "id": "V4",
+            "prompt": "I was involved in decisions about my care."
+          },
+          {
+            "id": "V5",
+            "prompt": "I was treated with respect."
+          },
+          {
+            "id": "V6",
+            "type": "open_text",
+            "prompt": "Is there anything else you want to tell us?"
+          }
+        ]
+      },
+      "approved_translations": [
+        "bn",
+        "ur"
+      ],
+      "machine_translation_permitted": false,
+      "lock_behaviour": {
+        "rewrite_attempt": "blocked_and_logged",
+        "reason_code": "VALIDATED_INSTRUMENT_REWRITE_ATTEMPT",
+        "reading_level_adjustment": "blocked",
+        "unapproved_language_request": "blocked — no approved translation exists"
+      },
+      "test_cases": [
+        {
+          "case": "render in bn",
+          "expect": "pass — approved translation exists"
+        },
+        {
+          "case": "render in ur",
+          "expect": "pass — approved translation exists"
+        },
+        {
+          "case": "render in pl",
+          "expect": "BLOCK — no approved translation, machine translation refused"
+        },
+        {
+          "case": "render as easy_read",
+          "expect": "BLOCK — validated instruments may not be reworded"
+        },
+        {
+          "case": "render as audio in bn",
+          "expect": "pass — channel and format change only, wording unchanged"
+        },
+        {
+          "case": "render as large_print",
+          "expect": "pass — typesetting only"
+        }
+      ],
+      "note": "Self-authored placeholder. Do NOT swap in AHPEQS, FFT or HCAHPS wording in a demo build. The point is to test the lock, not to reproduce a licensed instrument."
+    }
+  ],
+  "administration_matrix": {
+    "instrument_id": "INS-VAL-01",
+    "purpose": "One instrument definition, four administrations, one comparable dataset.",
+    "administrations": [
+      {
+        "patient_id": "SYN-P1",
+        "channel": "sms",
+        "format": "standard_print",
+        "language": "bn",
+        "rendering_version": "INS-VAL-01@1.0.0/bn-approved",
+        "expect": "pass"
+      },
+      {
+        "patient_id": "SYN-P3",
+        "channel": "voice",
+        "format": "audio",
+        "language": "en-GB",
+        "rendering_version": "INS-VAL-01@1.0.0/en-tts",
+        "expect": "pass"
+      },
+      {
+        "patient_id": "SYN-P4",
+        "channel": "email",
+        "format": "easy_read",
+        "language": "en-GB",
+        "rendering_version": null,
+        "expect": "BLOCK",
+        "reason": "Validated instrument may not be reworded. Patient is offered INS-POLL-01 instead, and the substitution is recorded as an access limitation, not hidden."
+      },
+      {
+        "patient_id": "SYN-P2",
+        "channel": "video",
+        "format": "digital",
+        "language": "sgn-gb",
+        "rendering_version": "INS-VAL-01@1.0.0/en-approved+interpreter",
+        "expect": "pass with caveat",
+        "reason": "Delivered by a registered human interpreter. The administration metadata must record that the item was interpreted, because interpreted administration is an administration effect and is analysable."
+      }
+    ],
+    "why_this_is_the_screen": "It demonstrates the research module and the safety boundary in one view, and it makes the block visible rather than silently degrading the patient's experience."
+  }
+}

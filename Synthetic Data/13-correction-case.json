@@ -1,0 +1,81 @@
+{
+  "id": "CORR-001",
+  "narrative": "Rukhsana answers the day-3 call in Urdu. Her record says Bengali. Four contacts are in flight.",
+  "trigger": {
+    "event": "LANGUAGE_MISMATCH_DETECTED",
+    "patient_id": "SYN-P1",
+    "detected": "ur",
+    "on_record": "bn",
+    "confidence": 0.71,
+    "source": "inbound_utterance",
+    "at_offset_hours": 0
+  },
+  "in_flight": [
+    {
+      "contact_id": "SYN-CT-A",
+      "channel": "voice",
+      "state_at_t0": "in_session",
+      "lock_event": "CALL_ENDED",
+      "resolution": "corrected_in_session",
+      "elapsed_seconds": 40,
+      "marginal_cost": "medium",
+      "note": "The only mode where the patient never receives the wrong version at all."
+    },
+    {
+      "contact_id": "SYN-CT-B",
+      "channel": "sms",
+      "state_at_t0": "dispatched",
+      "lock_event": "DELIVERY_DISPATCHED",
+      "resolution": "superseded",
+      "elapsed_seconds": 210,
+      "marginal_cost": "low",
+      "reconciliation_required": true,
+      "note": "Cannot be unsent. The superseding message must open by stating that it replaces the earlier one."
+    },
+    {
+      "contact_id": "SYN-CT-C",
+      "channel": "letter",
+      "state_at_t0": "queued_pre_batch",
+      "lock_event": "PRINT_BATCH_CUTOFF",
+      "recall_window_h": 18,
+      "resolution_at_T_plus_0h": "recalled",
+      "resolution_at_T_plus_4h": "unrecallable",
+      "marginal_cost": "high",
+      "arrival_lag_days": 3,
+      "approver_required": true,
+      "approver_id": "SYN-S3",
+      "note": "Advance the demo clock four hours and the same code returns a different answer. This is the single most convincing interaction in the sandbox."
+    },
+    {
+      "contact_id": "SYN-CT-D",
+      "channel": "braille",
+      "state_at_t0": "pre_dispatch",
+      "lock_event": "PRODUCTION_START",
+      "resolution": "held",
+      "hold_reason": "language confidence 0.71 below threshold 0.85 and resolved channel cost is very_high",
+      "marginal_cost": "very_high",
+      "note": "The cheapest correction is the one that happens before dispatch. The hold policy is load-bearing, not decorative."
+    },
+    {
+      "contact_id": "SYN-CT-E",
+      "channel": "video",
+      "state_at_t0": "interpreter_booked",
+      "lock_event": "INTERPRETER_JOINED",
+      "resolution": "rebooking_required",
+      "marginal_cost": "very_high",
+      "note": "A language error here is an interpreter change against constrained supply, not a rendition change. Counts toward wasted_interpreter_bookings."
+    }
+  ],
+  "needs_record_outcome": {
+    "track_a_rendition": "applied immediately on detection",
+    "track_b_record": "written as provisional, awaiting_confirmation",
+    "confirmed": false,
+    "why": "A daughter answering the phone in Urdu on behalf of a mother whose recorded language is correct is the common case. One utterance is weak evidence about a person. Re-rendering is reversible; rewriting the canonical record is not."
+  },
+  "assertion_sources_that_would_confirm": [
+    "patient",
+    "proxy",
+    "staff",
+    "interpreter"
+  ]
+}

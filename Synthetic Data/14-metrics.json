@@ -1,0 +1,518 @@
+{
+  "generated": "2026-07-25T09:00:00Z",
+  "window_weeks": 12,
+  "measurement_status": "SYNTHETIC — instrumentation demonstrated, no measured result claimed",
+  "baseline_is_illustrative": true,
+  "reach_by_cohort": [
+    {
+      "cohort": "format:audio",
+      "sends": 58,
+      "format_match_rate_pct": 98.3,
+      "reached_in_format_pct": 98.3,
+      "delivery_rate_pct": 100.0,
+      "render_as": "value",
+      "note": null
+    },
+    {
+      "cohort": "format:braille",
+      "sends": 40,
+      "format_match_rate_pct": 100.0,
+      "reached_in_format_pct": 100.0,
+      "delivery_rate_pct": 100.0,
+      "render_as": "value",
+      "note": null
+    },
+    {
+      "cohort": "format:digital",
+      "sends": 163,
+      "format_match_rate_pct": 96.3,
+      "reached_in_format_pct": 96.3,
+      "delivery_rate_pct": 100.0,
+      "render_as": "value",
+      "note": null
+    },
+    {
+      "cohort": "format:easy_read",
+      "sends": 82,
+      "format_match_rate_pct": 97.6,
+      "reached_in_format_pct": 97.6,
+      "delivery_rate_pct": 100.0,
+      "render_as": "value",
+      "note": null
+    },
+    {
+      "cohort": "format:large_print",
+      "sends": 124,
+      "format_match_rate_pct": 99.2,
+      "reached_in_format_pct": 99.2,
+      "delivery_rate_pct": 100.0,
+      "render_as": "value",
+      "note": null
+    },
+    {
+      "cohort": "format:no_need_recorded",
+      "sends": 1051,
+      "format_match_rate_pct": null,
+      "reached_in_format_pct": null,
+      "delivery_rate_pct": 96.6,
+      "render_as": "absent",
+      "note": "No need is recorded for this cohort, so format match is undefined rather than zero. Render the row as absent."
+    },
+    {
+      "cohort": "format:standard_print",
+      "sends": 467,
+      "format_match_rate_pct": 97.0,
+      "reached_in_format_pct": 97.0,
+      "delivery_rate_pct": 100.0,
+      "render_as": "value",
+      "note": null
+    },
+    {
+      "cohort": "language:ar",
+      "sends": 35,
+      "format_match_rate_pct": 94.3,
+      "reached_in_format_pct": 94.3,
+      "delivery_rate_pct": 100.0,
+      "render_as": "value",
+      "note": null
+    },
+    {
+      "cohort": "language:bn",
+      "sends": 102,
+      "format_match_rate_pct": 97.1,
+      "reached_in_format_pct": 97.1,
+      "delivery_rate_pct": 100.0,
+      "render_as": "value",
+      "note": null
+    },
+    {
+      "cohort": "language:en-GB",
+      "sends": 526,
+      "format_match_rate_pct": 98.1,
+      "reached_in_format_pct": 98.1,
+      "delivery_rate_pct": 100.0,
+      "render_as": "value",
+      "note": null
+    },
+    {
+      "cohort": "language:gu",
+      "sends": 11,
+      "format_match_rate_pct": 81.8,
+      "reached_in_format_pct": 81.8,
+      "delivery_rate_pct": 100.0,
+      "render_as": "value",
+      "note": null
+    },
+    {
+      "cohort": "language:no_need_recorded",
+      "sends": 1051,
+      "format_match_rate_pct": null,
+      "reached_in_format_pct": null,
+      "delivery_rate_pct": 96.6,
+      "render_as": "absent",
+      "note": "No need is recorded for this cohort, so format match is undefined rather than zero. Render the row as absent."
+    },
+    {
+      "cohort": "language:pa",
+      "sends": 27,
+      "format_match_rate_pct": 100.0,
+      "reached_in_format_pct": 100.0,
+      "delivery_rate_pct": 100.0,
+      "render_as": "value",
+      "note": null
+    },
+    {
+      "cohort": "language:pl",
+      "sends": 16,
+      "format_match_rate_pct": 100.0,
+      "reached_in_format_pct": 100.0,
+      "delivery_rate_pct": 100.0,
+      "render_as": "value",
+      "note": null
+    },
+    {
+      "cohort": "language:ro",
+      "sends": 9,
+      "format_match_rate_pct": 100.0,
+      "reached_in_format_pct": 100.0,
+      "delivery_rate_pct": 100.0,
+      "render_as": "value",
+      "note": null
+    },
+    {
+      "cohort": "language:sgn-gb",
+      "sends": 38,
+      "format_match_rate_pct": 94.7,
+      "reached_in_format_pct": 94.7,
+      "delivery_rate_pct": 100.0,
+      "render_as": "value",
+      "note": null
+    },
+    {
+      "cohort": "language:so",
+      "sends": 35,
+      "format_match_rate_pct": 97.1,
+      "reached_in_format_pct": 97.1,
+      "delivery_rate_pct": 100.0,
+      "render_as": "value",
+      "note": null
+    },
+    {
+      "cohort": "language:syl",
+      "sends": 34,
+      "format_match_rate_pct": 97.1,
+      "reached_in_format_pct": 97.1,
+      "delivery_rate_pct": 100.0,
+      "render_as": "value",
+      "note": null
+    },
+    {
+      "cohort": "language:ur",
+      "sends": 94,
+      "format_match_rate_pct": 96.8,
+      "reached_in_format_pct": 96.8,
+      "delivery_rate_pct": 100.0,
+      "render_as": "value",
+      "note": null
+    },
+    {
+      "cohort": "language:zh-Hans",
+      "sends": 7,
+      "format_match_rate_pct": 100.0,
+      "reached_in_format_pct": 100.0,
+      "delivery_rate_pct": 100.0,
+      "render_as": "value",
+      "note": null
+    }
+  ],
+  "fairness": {
+    "measurement_status": "SYNTHETIC — apparatus only. Claiming a measured fairness result off a synthetic cohort would be the single most damaging thing in this pack.",
+    "metric": "mean per-utterance ASR confidence (proxy for word error rate in the fixture)",
+    "threshold_pp": 5.0,
+    "alert_owner_id": "SYN-S3",
+    "observed_gap_pp": 7.6,
+    "alert_raised": true,
+    "by_cohort": [
+      {
+        "cohort": "east_asian",
+        "n": 2,
+        "mean_confidence": 0.764,
+        "suppressed": true
+      },
+      {
+        "cohort": "iberian_lusophone",
+        "n": 5,
+        "mean_confidence": 0.854,
+        "suppressed": false
+      },
+      {
+        "cohort": "south_asian",
+        "n": 5,
+        "mean_confidence": 0.843,
+        "suppressed": false
+      },
+      {
+        "cohort": "speech:post_laryngectomy",
+        "n": 3,
+        "mean_confidence": 0.796,
+        "suppressed": true
+      },
+      {
+        "cohort": "uk_regional_a",
+        "n": 11,
+        "mean_confidence": 0.847,
+        "suppressed": false
+      },
+      {
+        "cohort": "uk_regional_b",
+        "n": 3,
+        "mean_confidence": 0.956,
+        "suppressed": true
+      },
+      {
+        "cohort": "uk_regional_c",
+        "n": 9,
+        "mean_confidence": 0.899,
+        "suppressed": false
+      },
+      {
+        "cohort": "west_african",
+        "n": 7,
+        "mean_confidence": 0.823,
+        "suppressed": false
+      }
+    ],
+    "adaptive_action": "Where a cohort is served materially worse by one capture channel, the default capture channel changes for that cohort. The system adapts, not the patient."
+  },
+  "representativeness": {
+    "measured_against": "cohort.spoken_language",
+    "why": "Measuring response rate against the language on the record hides the failure, because the record is wrong or empty for exactly the people who did not answer.",
+    "wave_1_response_rate_pct_by_spoken_language": {
+      "ar": 0.0,
+      "bn": 12.0,
+      "en-GB": 36.6,
+      "gu": 11.1,
+      "pl": 20.0,
+      "pt": 0.0,
+      "ro": 16.7,
+      "sgn-gb": 0.0,
+      "so": 0.0,
+      "ur": 9.1,
+      "zh-Hans": 20.0
+    },
+    "suppressed_cohorts": [],
+    "representativeness_gap_pp": 36.6,
+    "finding_sentence": "You have heard from 0.0% of your sgn-gb-speaking patients and 36.6% of your en-GB-speaking patients.",
+    "cold_start": {
+      "patients_with_no_needs_record": 178,
+      "response_rate_pct": 21.3,
+      "render_as": "reported alongside, never folded into the language gap"
+    },
+    "adaptive_reask": {
+      "wave": "wave_2_adaptive_reask",
+      "action": "Channel and format changed for under-represented cohorts, then asked again. English was not re-asked.",
+      "wave_2_response_rate_pct_by_spoken_language": {
+        "ar": 25.0,
+        "bn": 24.0,
+        "gu": 33.3,
+        "pl": 60.0,
+        "pt": 60.0,
+        "ro": 66.7,
+        "sgn-gb": 0.0,
+        "so": 28.6,
+        "ur": 36.4,
+        "zh-Hans": 80.0
+      },
+      "uplift_pp_by_cohort": {
+        "ar": 25.0,
+        "bn": 12.0,
+        "gu": 22.2,
+        "pl": 40.0,
+        "pt": 60.0,
+        "ro": 50.0,
+        "sgn-gb": 0,
+        "so": 28.6,
+        "ur": 27.3,
+        "zh-Hans": 60.0
+      },
+      "principle": "Report the gap and stop is a compliance behaviour. Change the channel and ask again is a product behaviour.",
+      "known_limit": "The BSL cohort does not improve between waves and is not meant to. Changing channel and format cannot manufacture interpreter supply. PRD open question Q8 shows up in this dataset as a flat line, which is the honest answer."
+    },
+    "regulatory_hook": "RACGP Standards 5th ed. require feedback from a representative sample across age, cultural and linguistic background, gender, visiting frequency and education. CQC increases scrutiny of feedback from people facing communication barriers."
+  },
+  "themes": {
+    "suppression": {
+      "rule": "small_number_suppression",
+      "threshold": 5,
+      "applies_to": [
+        "published_reports",
+        "cohort_breakdowns",
+        "exports"
+      ],
+      "behaviour": "Counts below threshold render as suppressed, never as zero.",
+      "note": "The pack deliberately seeds themes at n=3 and n=4 so the threshold can be seen holding, and seeds one at n=5 so it can be seen crossing."
+    },
+    "rows": [
+      {
+        "theme_id": "TH-ANTICOAG-RESTART",
+        "label": "Did not understand when to restart anticoagulants",
+        "domain_id": "D-COMM-MEDS",
+        "taxonomy_status": "mapped",
+        "n_12_weeks": 36,
+        "n_last_7_days": 14,
+        "suppressed": false,
+        "urgent_safety": false,
+        "publishable": true,
+        "headline": "14 patients this week: did not understand when to restart anticoagulants."
+      },
+      {
+        "theme_id": "TH-DOSE-CONFUSION",
+        "label": "Confused about which tablet is which dose",
+        "domain_id": "D-COMM-MEDS",
+        "taxonomy_status": "mapped",
+        "n_12_weeks": 46,
+        "n_last_7_days": "suppressed",
+        "suppressed": false,
+        "urgent_safety": false,
+        "publishable": true,
+        "headline": null
+      },
+      {
+        "theme_id": "TH-WRONG-DOSE-TAKEN",
+        "label": "Took the wrong dose because the label was unreadable",
+        "domain_id": "D-COMM-MEDS",
+        "taxonomy_status": "mapped",
+        "n_12_weeks": "suppressed",
+        "n_last_7_days": "suppressed",
+        "suppressed": true,
+        "urgent_safety": true,
+        "publishable": false,
+        "headline": null
+      },
+      {
+        "theme_id": "TH-INTERPRETER-ABSENT",
+        "label": "Interpreter was booked but did not attend",
+        "domain_id": "D-COMM-DOC",
+        "taxonomy_status": "mapped",
+        "n_12_weeks": 34,
+        "n_last_7_days": 0,
+        "suppressed": false,
+        "urgent_safety": false,
+        "publishable": true,
+        "headline": null
+      },
+      {
+        "theme_id": "TH-LETTER-LATE",
+        "label": "Letter arrived after the appointment date",
+        "domain_id": "D-ACCESS",
+        "taxonomy_status": "mapped",
+        "n_12_weeks": 38,
+        "n_last_7_days": 5,
+        "suppressed": false,
+        "urgent_safety": false,
+        "publishable": true,
+        "headline": "5 patients this week: letter arrived after the appointment date."
+      },
+      {
+        "theme_id": "TH-LETTER-WRONG-LANG",
+        "label": "Letter arrived in a language I do not read",
+        "domain_id": "D-DISCHARGE",
+        "taxonomy_status": "mapped",
+        "n_12_weeks": 47,
+        "n_last_7_days": "suppressed",
+        "suppressed": false,
+        "urgent_safety": false,
+        "publishable": true,
+        "headline": null
+      },
+      {
+        "theme_id": "TH-WOUND-CARE-UNEXPLAINED",
+        "label": "No one explained how to care for the wound",
+        "domain_id": "D-DISCHARGE",
+        "taxonomy_status": "mapped",
+        "n_12_weeks": 46,
+        "n_last_7_days": 5,
+        "suppressed": false,
+        "urgent_safety": false,
+        "publishable": true,
+        "headline": "5 patients this week: no one explained how to care for the wound."
+      },
+      {
+        "theme_id": "TH-NOT-INVOLVED",
+        "label": "Decision was made without me in the room",
+        "domain_id": "D-INVOLVED",
+        "taxonomy_status": "mapped",
+        "n_12_weeks": 44,
+        "n_last_7_days": 5,
+        "suppressed": false,
+        "urgent_safety": false,
+        "publishable": true,
+        "headline": "5 patients this week: decision was made without me in the room."
+      },
+      {
+        "theme_id": "TH-RUSHED",
+        "label": "Not given enough time to understand",
+        "domain_id": "D-DIGNITY",
+        "taxonomy_status": "mapped",
+        "n_12_weeks": 41,
+        "n_last_7_days": 6,
+        "suppressed": false,
+        "urgent_safety": false,
+        "publishable": true,
+        "headline": "6 patients this week: not given enough time to understand."
+      },
+      {
+        "theme_id": "TH-CALLBACK-NEVER",
+        "label": "Was promised a callback that never came",
+        "domain_id": "D-RESPONSIVE",
+        "taxonomy_status": "mapped",
+        "n_12_weeks": 51,
+        "n_last_7_days": "suppressed",
+        "suppressed": false,
+        "urgent_safety": false,
+        "publishable": true,
+        "headline": null
+      },
+      {
+        "theme_id": "TH-QR-UNUSABLE",
+        "label": "QR code on the large-print letter is unusable",
+        "domain_id": null,
+        "taxonomy_status": "novel",
+        "n_12_weeks": "suppressed",
+        "n_last_7_days": "suppressed",
+        "suppressed": true,
+        "urgent_safety": false,
+        "publishable": false,
+        "headline": null
+      },
+      {
+        "theme_id": "TH-CARER-EXCLUDED",
+        "label": "Carer was cut out of the call despite recorded consent",
+        "domain_id": null,
+        "taxonomy_status": "novel",
+        "n_12_weeks": "suppressed",
+        "n_last_7_days": "suppressed",
+        "suppressed": true,
+        "urgent_safety": false,
+        "publishable": false,
+        "headline": null
+      },
+      {
+        "theme_id": "TH-PHONE-MENU-STAMMER",
+        "label": "Automated phone menu times out on a stammer",
+        "domain_id": null,
+        "taxonomy_status": "novel",
+        "n_12_weeks": 5,
+        "n_last_7_days": 5,
+        "suppressed": false,
+        "urgent_safety": false,
+        "publishable": true,
+        "headline": "5 patients this week: automated phone menu times out on a stammer."
+      },
+      {
+        "theme_id": "TH-BSL-VIDEO-DATA",
+        "label": "Video interpreting unaffordable on a mobile data plan",
+        "domain_id": null,
+        "taxonomy_status": "novel",
+        "n_12_weeks": 27,
+        "n_last_7_days": "suppressed",
+        "suppressed": false,
+        "urgent_safety": false,
+        "publishable": true,
+        "headline": null
+      },
+      {
+        "theme_id": "TH-SHARED-VOCAB-CANDIDATE",
+        "label": "Cluster candidate: shared phrasing across a community group",
+        "domain_id": null,
+        "taxonomy_status": "candidate_ambiguous",
+        "n_12_weeks": 31,
+        "n_last_7_days": 5,
+        "suppressed": false,
+        "urgent_safety": false,
+        "publishable": true,
+        "headline": "5 patients this week: cluster candidate: shared phrasing across a community group."
+      }
+    ]
+  },
+  "outcomes": {
+    "non_response": 25,
+    "immediate_concern_clinician": 27,
+    "wrong_service_redirect": 7,
+    "add_to_record": 78,
+    "connect_to_service": 52,
+    "service_learning": 199,
+    "research_or_trial": 159
+  },
+  "operational": {
+    "escalations": 27,
+    "band_1_ack_median_minutes": 8,
+    "band_1_within_15_min_pct": 90.0,
+    "band_agreement_pct": 92.6,
+    "gate_block_rate_pct": 4.5,
+    "low_confidence_extractions": 33,
+    "easy_read_awaiting_approval": 17,
+    "non_response_events": 25,
+    "note": "gate_block_rate has no target. A zero block rate means the gate is not working."
+  }
+}

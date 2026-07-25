@@ -1,6 +1,6 @@
 {
   "$schema": "./relay-blueprint.schema.json",
-  "spec_version": "1.1.0",
+  "spec_version": "1.1.1",
   "id": "relay.patient-comms.contact-lifecycle",
   "title": "Relay — patient communications contact lifecycle",
   "generated": "2026-07-25",
@@ -199,6 +199,21 @@
         "marginal_cost": "very_high",
         "notes": "A language correction here is an interpreter change, not a rendition change. Before session start an unstarted booking can be swapped. After session start the correction is a new booking against constrained supply. Interpreter minutes are the scarce resource; a wasted booking is a real cost to other patients, not just to the service."
       }
+    },
+    {
+      "id": "in_person",
+      "label": "In person",
+      "capabilities": { "inform": true, "ask_structured": true, "ask_open": true, "translation": "live_interpreter", "reading_level": null, "easy_read": null, "large_print": null, "braille": false, "audio": "native", "bsl": true, "visual_capture": false, "inbound": true },
+      "mutability": {
+        "class": "live_session_supply_constrained",
+        "recallable": true,
+        "lock_event": "INTERPRETER_SESSION_START",
+        "recall_window": "until_session_start",
+        "correction_mode": "rebook_interpreter",
+        "correction_latency_target": "PT24H",
+        "marginal_cost": "very_high",
+        "notes": "The resolution target for tactile and hands-on interpreting, where video is blocked rather than merely unsuitable. Supply is scarcer than video interpreting and rebooking runs on days rather than minutes, because it requires a named interpreter to be physically present. A correction after session start is a new appointment, which is why the latency target is a day and not a quarter of an hour."
+      }
     }
   ],
 
@@ -267,7 +282,12 @@
     { "name": "REISSUE_REQUIRED", "stage": "cross_cutting", "definition": "Fires when a contact is past its lock event and cannot be corrected. Carries marginal cost, arrival lag and whether an approver is required.", "emitted_by": "correction-orchestrator" },
     { "name": "UNRECALLABLE_SEND", "stage": "cross_cutting", "definition": "Fires when a wrong-language contact has already reached the patient and cannot be withdrawn. This is an access failure and is reported as one.", "emitted_by": "correction-orchestrator" },
     { "name": "NEEDS_LANGUAGE_PROVISIONAL", "stage": "cross_cutting", "definition": "Fires when a language change is written to the needs record from a model-assisted source and awaits confirmation.", "emitted_by": "needs-record" },
-    { "name": "NEEDS_LANGUAGE_CONFIRMED", "stage": "cross_cutting", "definition": "Fires when a provisional language change is confirmed by the patient, a proxy, staff or an interpreter.", "emitted_by": "needs-record" }
+    { "name": "NEEDS_LANGUAGE_CONFIRMED", "stage": "cross_cutting", "definition": "Fires when a provisional language change is confirmed by the patient, a proxy, staff or an interpreter.", "emitted_by": "needs-record" },
+    { "name": "DELIVERY_DISPATCHED", "stage": "delivered", "definition": "Lock event for supersedable channels. Fires the moment an SMS or email leaves the service. Nothing can be unsent after this; correction is a superseding contact.", "emitted_by": "delivery-gateway" },
+    { "name": "PRINT_BATCH_CUTOFF", "stage": "delivered", "definition": "Lock event for letters. Fires when the print partner batch closes and the contact is handed off. Recall is impossible after this; the contact is unrecallable and carries a cost and an arrival lag.", "emitted_by": "delivery-gateway" },
+    { "name": "BRAILLE_PRODUCTION_START", "stage": "delivered", "definition": "Lock event for braille. Fires when embossing begins at the production partner. Correction after this is a new physical send at very high marginal cost.", "emitted_by": "delivery-gateway" },
+    { "name": "CALL_ENDED", "stage": "delivered", "definition": "Lock event for voice. Fires when a call terminates. A language error can be corrected in session at any point before this and never after.", "emitted_by": "delivery-gateway" },
+    { "name": "INTERPRETER_SESSION_START", "stage": "delivered", "definition": "Lock event for video. Fires when the interpreter joins the session. Before this an unstarted booking can be swapped; after it a correction is a new booking against constrained supply.", "emitted_by": "interpreter-routing" }
   ],
 
   "kpis": [

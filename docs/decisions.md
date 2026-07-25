@@ -102,11 +102,68 @@ Two things this commits us to:
 - Radix gives primitives, not accessibility. Every staff component passes
   Section 9 of `06-relay-accessibility-guidelines.md` on its own merits.
 
+### D7 — Urdu renditions use Eastern Arabic numerals
+
+**Ruling (25 July 2026):** an Urdu rendition shows ۲:۳۰, not 2:30.
+
+This settles Q9 by making the easy answer impossible. String comparison in the
+safety gate is not merely fragile, it cannot work: the source says "2:30pm" and
+a correct rendition says "۲:۳۰"; those share no characters. The gate must parse
+both sides to a normalised semantic value — a datetime, a quantity, a phone
+number — and compare *that*.
+
+Three consequences that need building in from the start:
+
+- **Entity identity, not string matching.** Screen 4's "hover any entity and it
+  highlights in every rendition" cannot match on text. Entities carry stable ids
+  assigned at authoring, and every rendition records which id each span came
+  from.
+- **The font stack must render Perso-Arabic digits**, not just Perso-Arabic
+  letters. Verify with an actual rendering test rather than assuming Noto
+  covers it.
+- **Locale digit rendering is a rendition parameter**, recorded on the rendition
+  row alongside model and voice settings, so a re-gate reproduces the same
+  output.
+
+### D8 — NHS is the brand on the patient surface
+
+**Ruling (25 July 2026):** the patient surface carries NHS branding, resolving
+`08` open decision D6.
+
+This also resolves how tokens get made. `design/design-tokens.json` does not
+exist and no designer export is coming — confirmed 25 July 2026. Rather than
+inventing a visual language, which `CLAUDE.md` forbids, tokens are built from
+the **published NHS design system palette**, which is a documented public
+standard with known contrast behaviour. That is adoption, not invention, and it
+is what `08` §3 recommends anyway.
+
+A-01 — the contrast-compliant pairings for band, delivery state, gate result,
+record state, confidence, suppression and illustrative — gets derived from the
+NHS palette and every derived pairing is logged in `docs/tokens.requested.md`
+for review. The file stays the inbox it was always meant to be; it just has no
+designer on the other end yet.
+
+### D9 — The v0 fixture is an appointment letter
+
+**Ruling (25 July 2026):** an appointment and preparation letter, not a
+discharge bundle. Resolves `relay-build-readiness.md` open decision 4.
+
+It carries the entity classes the gate needs — date, time, location, a fasting
+instruction, a phone number — and both the persona set and the 60-second film
+already put the hero patient on a pre-operative pathway. The planted failure is
+the appointment time drifting by thirty minutes.
+
+### D10 — Epic structure approval is deferred
+
+**Ruling (25 July 2026):** ignore `07` §6 unless it becomes necessary. The build
+follows the kickoff prompt's Phase 0–5, which is broadly compatible with the
+nine-epic structure. Revisit only if story-level tracking is wanted.
+
 ---
 
 ## Open — blocks Phase 0
 
-### Q2 — Five lock events are referenced but never declared **(validator)**
+### ~~Q2 — Five lock events referenced but never declared~~ — FIXED
 
 `channels[].mutability.lock_event` names five events absent from `events[]`:
 
@@ -119,22 +176,22 @@ stands the loader exposes five event names with no definition and no
 `emitted_by`. Screen 6 (windows closing) and Screen 11 (T+0 recalls, T+4h does
 not) both depend on these firing *and* being auditable.
 
-**Proposed fix:** declare all five in `events[]`, `stage: "delivered"`,
-`emitted_by: "delivery-gateway"` — except `INTERPRETER_SESSION_START`
-(`interpreter-routing`).
+**Applied.** All five declared in `events[]` with `stage: "delivered"` and
+`emitted_by: "delivery-gateway"`, except `INTERPRETER_SESSION_START`
+(`interpreter-routing`). Blueprint is now `1.1.1`.
 
-### Q3 — `in_person` resolves to a channel that does not exist **(validator)**
+### ~~Q3 — `in_person` resolves to a channel that does not exist~~ — FIXED
 
 `language_classes.tactile.resolves_to.channel` is `in_person`. There are six
 channels and `in_person` is not among them. Screen 6 requires a deafblind flag
 to block video and resolve to in person; the ladder resolver would resolve to a
 channel with no capabilities and no mutability to reason about.
 
-**Proposed fix:** add an `in_person` channel. Its mutability is the part needing
-a ruling — supply-constrained like video, but an appointment is not a contact
-that can be recalled in the same sense. Likely
-`class: live_session_supply_constrained`, `marginal_cost: very_high`,
-`correction_mode: rebook_interpreter`.
+**Applied.** Added as `live_session_supply_constrained`, `marginal_cost:
+very_high`, `correction_mode: rebook_interpreter`, locking on
+`INTERPRETER_SESSION_START`. Its `correction_latency_target` is `PT24H` rather
+than video's `PT15M`: rebooking a physically-present tactile interpreter runs on
+days, not minutes.
 
 ### Q4 — Screen numbering: three inventories, no mapping
 
