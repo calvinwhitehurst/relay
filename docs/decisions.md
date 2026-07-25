@@ -426,6 +426,42 @@ Everything currently planned assumes sandbox with a synthetic cohort. Do not
 describe it as a pilot to anyone, because the first informed question is "under
 what information governance?" and there is no good answer.
 
+### N6 — The fixture pack is incomplete and cannot regenerate
+
+`fixtures/` holds the synthetic pack. Its README describes sixteen files; six
+are present.
+
+**Missing:** `00-manifest`, `01-organisation`, `03-payloads`,
+`04-threads-renditions`, `05-deliveries`, `06-responses-outcomes`,
+`07-escalations`, `08-exception-queue`, `10-findings`, `15-events.jsonl`, and
+the `csv/` directory.
+
+Two of those are load-bearing. `05-deliveries.json` is the reach join —
+`need_format`, `sent_format`, `format_matched`, `reached_in_format` per row —
+which is the product's central claim and all of Phase 5.
+`04-threads-renditions.json` is every rendition with its gate result, which is
+Phase 1.
+
+**The generator cannot rebuild them.** `build.py` imports `part1_people`,
+`part2_contacts` and `part3_learn`. None exists in the pack or anywhere on the
+machine. `validate.py` has no such dependency and runs standalone — its 788
+assertions are worth wiring into CI once there are files to assert against.
+
+**Version drift.** The pack states it is shaped to blueprint **1.2.0**; ours is
+**1.1.1**. There is a newer blueprint somewhere that we do not have. Our version
+was deliberately not bumped to 1.2.0, so the gap stays visible rather than two
+different 1.2.0s colliding.
+
+**Ask for:** the three `part*.py` modules, the ten missing files, and blueprint
+1.2.0. With the modules the pack regenerates deterministically from seed
+20260725. Without them, either the missing files arrive as data or the generator
+gets rewritten.
+
+**Also note** the pack carries eleven spoken languages — `en-GB`, `ur`, `bn`,
+`so`, `pl`, `gu`, `ar`, `ro`, `zh-Hans`, `pt`, `sgn-gb` — against the demo set's
+five plus BSL. The extras exist to give the aggregate views enough n and should
+not be normalised away. Only the five need full rendition support.
+
 ### N5 — AIS is not "legally binding since August 2016"
 
 `relay-regulatory-adoption-map.md` §2.1 records that the PRD's claim is wrong:
