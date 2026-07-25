@@ -1,0 +1,755 @@
+{
+  "$schema": "./relay-blueprint.schema.json",
+  "spec_version": "1.1.0",
+  "id": "relay.patient-comms.contact-lifecycle",
+  "title": "Relay — patient communications contact lifecycle",
+  "generated": "2026-07-25",
+  "source": {
+    "prd": "PRD-patient-comms-layer.md",
+    "prd_date": "2026-07-25",
+    "blueprint_skill": "service-journey-blueprint"
+  },
+  "status": "draft",
+  "notes": "Canonical, consumer-agnostic description of the contact lifecycle. Consuming services MUST NOT treat baseline KPI values as measured; they are illustrative pending first deployment (PRD section 11).",
+
+  "persona": {
+    "actor": "Patient or service user with a recorded communication need",
+    "job_to_be_done": "Receive and respond to health communications in a form I can actually use",
+    "scenario": "An outbound contact is triggered by a scheduling or clinical event, delivered, responded to, and routed to an outcome"
+  },
+
+  "stages": [
+    { "id": "need_recorded", "order": 1, "label": "Need recorded", "summary": "The needs record is captured, coded and versioned, or found stale", "sentiment": 45, "sentiment_quote": "They asked me again. Same as last time." },
+    { "id": "payload_authored", "order": 2, "label": "Payload authored", "summary": "Channel-neutral content is created and safety-classified", "sentiment": 40, "sentiment_quote": "Nothing visible to me yet." },
+    { "id": "rendered_gated", "order": 3, "label": "Rendered and gated", "summary": "Renditions are generated per format and language, then deterministically validated", "sentiment": 42, "sentiment_quote": "Nothing visible to me yet." },
+    { "id": "delivered", "order": 4, "label": "Delivered", "summary": "The channel ladder resolves and the contact is attempted", "sentiment": 74, "sentiment_quote": "It arrived in a form I could actually use." },
+    { "id": "patient_responds", "order": 5, "label": "Patient responds", "summary": "Inbound capture on any channel, in any language", "sentiment": 68, "sentiment_quote": "I just said it, in my own words." },
+    { "id": "routed_closed", "order": 6, "label": "Routed and closed", "summary": "One of six outcomes, a named owner, and a write back to the needs record", "sentiment": 82, "sentiment_quote": "Someone rang back in Bengali. I did not have to ask twice." }
+  ],
+
+  "lanes": [
+    { "id": "kpi", "order": 1, "label": "KPIs", "sublabel": "Event status, signals and targets", "colour": "#5F5E5A", "kind": "kpi" },
+    { "id": "journey", "order": 2, "label": "User journey", "sublabel": "Nodes, entries and exits", "colour": "#1D9E75", "kind": "journey" },
+    { "id": "customer", "order": 3, "label": "Customer actions", "sublabel": "What the patient does", "colour": "#185FA5", "kind": "standard" },
+    { "id": "frontstage", "order": 4, "label": "Frontstage", "sublabel": "Employee and visible technology", "colour": "#534AB7", "kind": "standard" },
+    { "id": "data", "order": 5, "label": "Data layer", "sublabel": "Inputs, outputs, transformations", "colour": "#BA7517", "kind": "standard" },
+    { "id": "collection", "order": 6, "label": "Data collection", "sublabel": "What to capture, and why", "colour": "#D4537E", "kind": "standard" },
+    { "id": "backstage", "order": 7, "label": "Backstage", "sublabel": "Models, pipelines, scheduled jobs", "colour": "#3B6D11", "kind": "standard" },
+    { "id": "support", "order": 8, "label": "Support processes", "sublabel": "Microservices and infrastructure", "colour": "#993C1D", "kind": "standard" }
+  ],
+
+  "dividers": [
+    { "after_lane": "kpi", "style": "dashed", "label": "KPI measurement layer" },
+    { "after_lane": "journey", "style": "dashed", "label": "Line of interaction" },
+    { "after_lane": "customer", "style": "dashed", "label": "Line of interaction" },
+    { "after_lane": "frontstage", "style": "solid", "label": "Line of visibility" },
+    { "after_lane": "data", "style": "dashed", "label": "Data collection boundary" },
+    { "after_lane": "backstage", "style": "dashed", "label": "Line of internal interaction" }
+  ],
+
+  "services": [
+    { "id": "needs-record", "name": "Needs Record Service", "role": "Versioned canonical store of how a person can receive and send information; publishes change events; never cached downstream" },
+    { "id": "consent", "name": "Consent Service", "role": "Scope, expiry, withdrawal, proxy permissions; research consent scoped separately from care communications" },
+    { "id": "payload", "name": "Payload Service", "role": "Channel-neutral content store with payload type and safety classification" },
+    { "id": "instrument-registry", "name": "Instrument Registry", "role": "Holds research and trial instruments; locks validated instruments against rewriting; holds approved translations" },
+    { "id": "rendition", "name": "Rendition Service", "role": "Generates format and language variants; model versions pinned per rendition class" },
+    { "id": "glossary", "name": "Glossary Service", "role": "Clinical terminology constraint applied to generation and translation" },
+    { "id": "safety-gate", "name": "Safety Gate", "role": "Rule-based, never model-based. Blocks any rendition where dates, times, locations, dosages, quantities or named contacts are not byte-identical to source" },
+    { "id": "review-queue", "name": "Review Queue", "role": "Human approval workflow; mandatory before any easy read send" },
+    { "id": "channel-ladder", "name": "Channel Ladder Resolver", "role": "Orders permitted channels from the needs record, filtered by consent, quiet hours and regulatory constraint" },
+    { "id": "delivery-gateway", "name": "Delivery Gateway", "role": "Outbound across SMS, email, print handoff, telephony and video bridge; receipt and bounce capture; retry orchestration" },
+    { "id": "interpreter-routing", "name": "Interpreter Routing Service", "role": "Register verification at routing time, on-demand relay versus booked interpreting, Deaf relay as a distinct provision type, interpreter pre-brief generation" },
+    { "id": "capture", "name": "Capture Service", "role": "Multi-channel inbound ingestion of audio, text, image and video" },
+    { "id": "extraction", "name": "Extraction Service", "role": "Field extraction with confidence scores; below-threshold fields are re-asked, never written" },
+    { "id": "fairness-monitor", "name": "Fairness Monitor", "role": "Continuous per-cohort accuracy and drop-off measurement; alerts a named owner and changes default capture channel where a cohort performs materially worse" },
+    { "id": "outcome-router", "name": "Outcome Router", "role": "Deterministic routing across the six outcomes; no model in the decision path" },
+    { "id": "escalation", "name": "Escalation Service", "role": "Rota resolution and upward escalation; never queues without an owner" },
+    { "id": "theme", "name": "Theme Service", "role": "Cohort-level theme aggregation with small-number suppression; urgent-safety themes escalate immediately" },
+    { "id": "scheduling-adapter", "name": "Scheduling Adapter", "role": "Rebook and cancel against the source scheduling system, or fail visibly" },
+    { "id": "correction-orchestrator", "name": "Correction Orchestrator", "role": "On a detected mismatch between the needs record and what the patient can actually use, determines which in-flight contacts are still correctable and drives supersede, recall or reissue per channel" },
+    { "id": "reporting", "name": "Reporting Service", "role": "Reach, format-match, fairness and theme reporting published in one report" },
+    { "id": "audit-log", "name": "Audit Log", "role": "Append-only evidence trail spanning all services; finding traceable back to source utterance within consent scope" }
+  ],
+
+  "endpoints": [
+    { "method": "POST", "path": "/needs-record", "service": "needs-record" },
+    { "method": "GET", "path": "/needs-record/{id}", "service": "needs-record" },
+    { "method": "GET", "path": "/needs-record/{id}/history", "service": "needs-record" },
+    { "method": "PATCH", "path": "/needs-record/{id}", "service": "needs-record" },
+    { "method": "GET", "path": "/consent/{patient}", "service": "consent" },
+    { "method": "POST", "path": "/consent/withdraw", "service": "consent" },
+    { "method": "POST", "path": "/payloads", "service": "payload" },
+    { "method": "GET", "path": "/payloads/{id}/audit", "service": "payload" },
+    { "method": "GET", "path": "/instruments", "service": "instrument-registry" },
+    { "method": "GET", "path": "/instruments/{id}", "service": "instrument-registry" },
+    { "method": "POST", "path": "/renditions", "service": "rendition" },
+    { "method": "POST", "path": "/renditions/{id}/validate", "service": "safety-gate" },
+    { "method": "POST", "path": "/renditions/{id}/approve", "service": "review-queue" },
+    { "method": "GET", "path": "/queue/review", "service": "review-queue" },
+    { "method": "GET", "path": "/queue/exceptions", "service": "safety-gate" },
+    { "method": "POST", "path": "/deliveries", "service": "delivery-gateway" },
+    { "method": "GET", "path": "/deliveries/{id}/receipt", "service": "delivery-gateway" },
+    { "method": "POST", "path": "/deliveries/{id}/supersede", "service": "correction-orchestrator" },
+    { "method": "POST", "path": "/deliveries/{id}/recall", "service": "correction-orchestrator" },
+    { "method": "GET", "path": "/corrections/{patient}/in-flight", "service": "correction-orchestrator" },
+    { "method": "POST", "path": "/corrections", "service": "correction-orchestrator" },
+    { "method": "GET", "path": "/interpreters/available", "service": "interpreter-routing" },
+    { "method": "POST", "path": "/interpreters/book", "service": "interpreter-routing" },
+    { "method": "POST", "path": "/transcripts", "service": "capture" },
+    { "method": "POST", "path": "/responses", "service": "capture" },
+    { "method": "POST", "path": "/outcomes", "service": "outcome-router" },
+    { "method": "POST", "path": "/escalations", "service": "escalation" },
+    { "method": "GET", "path": "/escalations/{id}", "service": "escalation" },
+    { "method": "POST", "path": "/escalations/{id}/ack", "service": "escalation" },
+    { "method": "POST", "path": "/themes", "service": "theme" },
+    { "method": "GET", "path": "/directory", "service": "outcome-router" },
+    { "method": "GET", "path": "/reports/reach", "service": "reporting" },
+    { "method": "GET", "path": "/reports/fairness", "service": "reporting" },
+    { "method": "GET", "path": "/reports/themes", "service": "reporting" },
+    { "method": "GET", "path": "/audit/thread/{id}", "service": "audit-log" }
+  ],
+
+  "channels": [
+    {
+      "id": "sms",
+      "label": "SMS",
+      "capabilities": { "inform": true, "ask_structured": true, "ask_open": true, "translation": true, "reading_level": true, "easy_read": false, "large_print": null, "braille": false, "audio": "link", "bsl": false, "visual_capture": "photo", "inbound": true },
+      "mutability": {
+        "class": "supersedable",
+        "recallable": false,
+        "lock_event": "DELIVERY_DISPATCHED",
+        "recall_window": null,
+        "correction_mode": "supersede",
+        "correction_latency_target": "PT5M",
+        "marginal_cost": "low",
+        "notes": "Cannot be unsent. A corrected message is cheap and immediate but the patient now holds two messages; the superseding message must reference the prior one."
+      }
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "capabilities": { "inform": true, "ask_structured": true, "ask_open": true, "translation": true, "reading_level": true, "easy_read": true, "large_print": true, "braille": false, "audio": true, "bsl": false, "visual_capture": "photo", "inbound": true },
+      "mutability": {
+        "class": "supersedable",
+        "recallable": false,
+        "lock_event": "DELIVERY_DISPATCHED",
+        "recall_window": null,
+        "correction_mode": "supersede",
+        "correction_latency_target": "PT5M",
+        "marginal_cost": "low",
+        "notes": "Same thread, superseding message. Read receipt where available narrows the reconciliation problem but does not change recallability."
+      }
+    },
+    {
+      "id": "letter",
+      "label": "Letter or post",
+      "capabilities": { "inform": true, "ask_structured": "reply_by_code_or_qr", "ask_open": false, "translation": true, "reading_level": true, "easy_read": true, "large_print": true, "braille": true, "audio": "qr_or_enclosed", "bsl": false, "visual_capture": false, "inbound": false },
+      "mutability": {
+        "class": "recallable_until_handoff",
+        "recallable": true,
+        "lock_event": "PRINT_BATCH_CUTOFF",
+        "recall_window": "PT18H",
+        "correction_mode": "recall_then_reissue",
+        "correction_latency_target": "PT1H",
+        "marginal_cost": "high",
+        "notes": "Correctable only before the print partner batch closes. After handoff the contact is unrecallable and a reissue is a new physical send with its own cost and its own arrival lag. Reissue MUST be accompanied by a contact on a supersedable channel where one is permitted, or the patient receives two conflicting letters with no explanation."
+      }
+    },
+    {
+      "id": "braille",
+      "label": "Braille",
+      "capabilities": { "inform": true, "ask_structured": "reply_by_code", "ask_open": false, "translation": true, "reading_level": true, "easy_read": false, "large_print": null, "braille": true, "audio": false, "bsl": false, "visual_capture": false, "inbound": false },
+      "mutability": {
+        "class": "recallable_until_production",
+        "recallable": true,
+        "lock_event": "BRAILLE_PRODUCTION_START",
+        "recall_window": "PT4H",
+        "correction_mode": "recall_then_reissue",
+        "correction_latency_target": "PT1H",
+        "marginal_cost": "very_high",
+        "notes": "Production is externally provisioned and slow. Late correction is expensive and delays the contact materially. Prefer holding the send until language confidence is high."
+      }
+    },
+    {
+      "id": "voice",
+      "label": "Phone (voice)",
+      "capabilities": { "inform": true, "ask_structured": true, "ask_open": true, "translation": true, "reading_level": true, "easy_read": null, "large_print": null, "braille": false, "audio": "native", "bsl": false, "visual_capture": false, "inbound": true },
+      "mutability": {
+        "class": "live_session",
+        "recallable": true,
+        "lock_event": "CALL_ENDED",
+        "recall_window": "in_session",
+        "correction_mode": "switch_in_session",
+        "correction_latency_target": "PT30S",
+        "marginal_cost": "medium",
+        "notes": "The only channel where a language error can be corrected without the patient ever receiving the wrong version. Switching mid-call requires the corrected rendition to already exist or be generatable within the target latency; otherwise the call terminates with an apology and a rebooked contact."
+      }
+    },
+    {
+      "id": "video",
+      "label": "Video",
+      "capabilities": { "inform": true, "ask_structured": true, "ask_open": true, "translation": "live_interpreter", "reading_level": null, "easy_read": null, "large_print": null, "braille": false, "audio": "native", "bsl": true, "visual_capture": true, "inbound": true },
+      "mutability": {
+        "class": "live_session_supply_constrained",
+        "recallable": true,
+        "lock_event": "INTERPRETER_SESSION_START",
+        "recall_window": "until_session_start",
+        "correction_mode": "rebook_interpreter",
+        "correction_latency_target": "PT15M",
+        "marginal_cost": "very_high",
+        "notes": "A language correction here is an interpreter change, not a rendition change. Before session start an unstarted booking can be swapped. After session start the correction is a new booking against constrained supply. Interpreter minutes are the scarce resource; a wasted booking is a real cost to other patients, not just to the service."
+      }
+    }
+  ],
+
+  "language_classes": [
+    { "id": "written_spoken", "description": "Renderable as text or speech; correction is a re-render", "correction_scope": "rendition" },
+    { "id": "signed", "description": "British Sign Language and other signed languages. Has its own grammar; not signed English. Correction cannot be achieved by re-rendering text at any reading level.", "correction_scope": "channel_class_change", "resolves_to": { "channel": "video", "communication_support": "interpreter" }, "prohibited": ["synthetic_signing_avatar"] },
+    { "id": "tactile", "description": "Deafblind provision requiring tactile or hands-on interpreting", "correction_scope": "channel_class_change", "resolves_to": { "channel": "in_person" }, "blocks": ["video"] }
+  ],
+
+  "correction_policy": {
+    "id": "language_mismatch_correction",
+    "principle": "Where the language on a contact is wrong, every channel that can still be changed is changed. Channels that cannot be changed are reported as unrecallable, never silently accepted.",
+    "trigger_sources": [
+      { "id": "inbound_language_detected", "description": "The patient responds in a language other than the one on the needs record", "confidence": "model_assisted", "auto_correct_renditions": true, "auto_update_record": false },
+      { "id": "patient_explicit", "description": "The patient or their proxy states the language is wrong", "confidence": "asserted", "auto_correct_renditions": true, "auto_update_record": true },
+      { "id": "staff_correction", "description": "A member of staff corrects the record", "confidence": "asserted", "auto_correct_renditions": true, "auto_update_record": true },
+      { "id": "interpreter_report", "description": "An interpreter reports that the booked language or dialect is wrong", "confidence": "asserted", "auto_correct_renditions": true, "auto_update_record": true },
+      { "id": "comprehension_failure", "description": "Repeated non-response, or an inbound response indicating the contact was not understood", "confidence": "inferred", "auto_correct_renditions": false, "auto_update_record": false, "action": "raise_for_human_review" }
+    ],
+    "two_track_rule": {
+      "rationale": "A single detected utterance is weak evidence about a person. A family member may have answered on the patient's behalf, or the patient may be multilingual and code-switching. Re-rendering an in-flight contact is low-risk and reversible. Overwriting the canonical record is neither.",
+      "track_a_rendition": { "scope": "in-flight and future contacts", "authority": "model-assisted detection is sufficient", "reversible": true },
+      "track_b_record": { "scope": "needs record language field", "authority": "asserted sources only, or model detection plus explicit confirmation from the patient", "writes_as": "provisional until confirmed", "provenance_required": ["source_channel", "timestamp", "detection_confidence", "original_utterance"] }
+    },
+    "resolution_order": [
+      "Classify the corrected language against language_classes",
+      "If class is signed or tactile, this is a channel class change, not a re-render. Route per language_classes.resolves_to and abandon the text path.",
+      "Query in-flight contacts for the patient via GET /corrections/{patient}/in-flight",
+      "Partition contacts by channel mutability class",
+      "For live_session channels, correct in session where the corrected rendition is available within correction_latency_target",
+      "For recallable channels still inside their recall_window, recall and reissue before the lock event",
+      "For supersedable channels, send a superseding contact that explicitly references and replaces the prior one",
+      "For contacts past their lock event, emit REISSUE_REQUIRED with the cost and arrival lag attached, and notify the patient on a supersedable channel where one is permitted",
+      "Re-resolve the channel ladder for all future contacts against the corrected language"
+    ],
+    "guards": [
+      { "id": "safety_gate_still_applies", "rule": "Every corrected rendition passes the deterministic safety gate. Urgency of correction does not bypass entity fidelity checks.", "prd_ref": "R7.2.1" },
+      { "id": "validated_instruments", "rule": "A validated research or trial instrument is never machine-translated as part of a correction. If no approved translation exists in the corrected language, the correction is blocked and routed to a human.", "prd_ref": "R6.6.2" },
+      { "id": "clinical_payloads", "rule": "Clinical content is blocked from generative rewriting in v1. A language correction on a clinical payload routes to human authoring or professional translation.", "prd_ref": "R7.2.2" },
+      { "id": "easy_read_review", "rule": "A corrected easy read rendition re-enters the review queue. Correction does not inherit the prior approval.", "prd_ref": "section 7.1" },
+      { "id": "outcome_1_precedence", "rule": "A correction never delays an Outcome 1 escalation. Clinical routing proceeds on the original contact while the correction runs in parallel.", "prd_ref": "R6.2.2" },
+      { "id": "deafblind_video_block", "rule": "A correction may never resolve a deafblind patient to video.", "prd_ref": "R5.2.6" },
+      { "id": "no_silent_discard", "rule": "An unrecallable contact is recorded as an unrecallable send with a reason, never dropped from the audit trail." },
+      { "id": "reconciliation_required", "rule": "Any superseding or reissued contact must state, in the corrected language, that it replaces a previous contact and which one. Two unexplained appointment letters are a worse failure than one wrong-language letter." },
+      { "id": "budget_guard", "rule": "Reissue on high and very_high marginal cost channels requires a configured per-service threshold or a named approver. Interpreter rebooking after session start always requires a named approver." }
+    ],
+    "hold_policy": {
+      "rationale": "The cheapest correction is the one that happens before dispatch. Where language confidence is below threshold and the resolved channel has a high marginal cost, hold rather than send.",
+      "rule": "If needs_record.language.confidence is below the configured threshold and the resolved channel mutability class is recallable_until_handoff or recallable_until_production, hold the send and raise a confirmation contact on a supersedable channel first.",
+      "default_confidence_threshold": 0.8
+    },
+    "kpis": ["correction_before_read_rate", "unrecallable_send_rate", "time_to_correction", "wasted_interpreter_bookings"]
+  },
+
+  "events": [
+    { "name": "NEED_RECORDED", "stage": "need_recorded", "definition": "Fires when a needs-record version is written with format, language and channel populated and provenance attributed.", "emitted_by": "needs-record" },
+    { "name": "PAYLOAD_AUTHORED", "stage": "payload_authored", "definition": "Fires when a channel-neutral payload is committed with a type and a safety classification.", "emitted_by": "payload" },
+    { "name": "RENDITION_VALIDATED", "stage": "rendered_gated", "definition": "Fires when every required rendition passes the deterministic safety gate and is cleared for send.", "emitted_by": "safety-gate" },
+    { "name": "RENDITION_BLOCKED", "stage": "rendered_gated", "definition": "Fires when the safety gate rejects a rendition. Carries a reason code and routes to the exception queue.", "emitted_by": "safety-gate" },
+    { "name": "REACHED_IN_FORMAT", "stage": "delivered", "definition": "Fires on confirmed receipt of a rendition matching the recorded need, on a permitted channel.", "emitted_by": "delivery-gateway" },
+    { "name": "RESPONSE_CAPTURED", "stage": "patient_responds", "definition": "Fires when an inbound response is transcribed and all required fields reach the confidence threshold.", "emitted_by": "capture" },
+    { "name": "OUTCOME_RESOLVED", "stage": "routed_closed", "definition": "Fires when an inbound response resolves to exactly one outcome with a named human owner attached.", "emitted_by": "outcome-router" },
+    { "name": "NON_RESPONSE", "stage": "delivered", "definition": "Fires after three failed contact attempts across the ladder on an Ask payload. Reported by cohort as an access failure, not a compliance statistic.", "emitted_by": "delivery-gateway", "prd_ref": "R6.7.1" },
+    { "name": "LANGUAGE_MISMATCH_DETECTED", "stage": "cross_cutting", "definition": "Fires when a trigger source indicates the language on a contact or on the needs record does not match what the patient can use. Carries source, confidence and the detected language.", "emitted_by": "correction-orchestrator" },
+    { "name": "CORRECTION_APPLIED", "stage": "cross_cutting", "definition": "Fires per contact when a correction has been made in session, recalled before lock, or superseded. Carries the channel, the mode used and the elapsed time from detection.", "emitted_by": "correction-orchestrator" },
+    { "name": "REISSUE_REQUIRED", "stage": "cross_cutting", "definition": "Fires when a contact is past its lock event and cannot be corrected. Carries marginal cost, arrival lag and whether an approver is required.", "emitted_by": "correction-orchestrator" },
+    { "name": "UNRECALLABLE_SEND", "stage": "cross_cutting", "definition": "Fires when a wrong-language contact has already reached the patient and cannot be withdrawn. This is an access failure and is reported as one.", "emitted_by": "correction-orchestrator" },
+    { "name": "NEEDS_LANGUAGE_PROVISIONAL", "stage": "cross_cutting", "definition": "Fires when a language change is written to the needs record from a model-assisted source and awaits confirmation.", "emitted_by": "needs-record" },
+    { "name": "NEEDS_LANGUAGE_CONFIRMED", "stage": "cross_cutting", "definition": "Fires when a provisional language change is confirmed by the patient, a proxy, staff or an interpreter.", "emitted_by": "needs-record" }
+  ],
+
+  "kpis": [
+    { "id": "needs_capture_rate", "stage": "need_recorded", "primary": true, "name": "Needs capture rate", "formula": "Patients with a populated needs record / all patients contacted", "baseline": "41%", "target": "≥ 90%", "status": "red", "source": "needs-record", "baseline_is_illustrative": true },
+    { "id": "coded_need_coverage", "stage": "need_recorded", "name": "Structured (coded) need coverage", "formula": "Coded needs / all recorded needs", "baseline": "58%", "target": "≥ 95%", "source": "needs-record", "baseline_is_illustrative": true },
+    { "id": "record_staleness", "stage": "need_recorded", "name": "Staleness rate", "formula": "Records last confirmed more than 12 months ago / all records", "target": "≤ 10%", "source": "needs-record" },
+    { "id": "provenance_completeness", "stage": "need_recorded", "name": "Provenance completeness", "formula": "Records with recorder, timestamp and confidence / all records", "target": "100%", "source": "audit-log" },
+    { "id": "author_once_rate", "stage": "payload_authored", "primary": true, "name": "Author-once rate", "formula": "Channel-neutral payloads / all payloads", "target": "≥ 95%", "status": "blue", "source": "payload" },
+    { "id": "instrument_lock_rate", "stage": "payload_authored", "name": "Instrument lock rate", "formula": "Validated instruments locked / validated instruments total", "target": "100%", "source": "instrument-registry" },
+    { "id": "format_match_rate", "stage": "rendered_gated", "primary": true, "name": "Format match rate", "formula": "Renditions matching the recorded need / total sends", "baseline": "74%", "target": "≥ 98%", "status": "red", "source": "reporting", "baseline_is_illustrative": true },
+    { "id": "gate_block_rate", "stage": "rendered_gated", "name": "Safety gate block rate", "formula": "Blocked renditions / attempted renditions", "target": "Measure only. A zero block rate indicates the gate is not working.", "source": "safety-gate" },
+    { "id": "entity_fidelity_violations", "stage": "rendered_gated", "name": "Entity fidelity violations", "formula": "Date, time or dosage mismatches released per 1,000 renditions", "target": "0 released", "source": "safety-gate" },
+    { "id": "easy_read_latency", "stage": "rendered_gated", "name": "Easy read approval latency", "formula": "Median queue-to-approval time", "target": "≤ 4 hours", "source": "review-queue" },
+    { "id": "reached_in_format", "stage": "delivered", "primary": true, "name": "Reached-in-format rate", "formula": "Confirmed receipts matching the recorded need / total sends", "baseline": "66%", "target": "≥ 92%", "status": "red", "source": "reporting", "baseline_is_illustrative": true },
+    { "id": "reach_by_cohort", "stage": "delivered", "name": "Reach rate by cohort", "formula": "Needs flag joined to send log, disaggregated by cohort", "target": "≥ 92% in every cohort", "source": "reporting", "note": "The reach join is the unclaimed position. No incumbent produces this." },
+    { "id": "dna_gap", "stage": "delivered", "name": "DNA gap", "formula": "Flagged-need DNA rate minus baseline DNA rate", "target": "≤ 2 percentage points", "source": "scheduling-adapter" },
+    { "id": "interpreter_fill_rate", "stage": "delivered", "name": "Interpreter fill rate", "formula": "Filled bookings / requested bookings", "target": "≥ 90%", "source": "interpreter-routing" },
+    { "id": "response_completion", "stage": "patient_responds", "primary": true, "name": "Response capture completion", "formula": "Completed responses / Ask payloads delivered", "baseline": "48%", "target": "≥ 60%", "status": "amber", "source": "capture", "baseline_is_illustrative": true },
+    { "id": "asr_accuracy_gap", "stage": "patient_responds", "name": "ASR accuracy gap between cohorts", "formula": "Highest cohort word error rate minus lowest cohort word error rate", "target": "≤ 5 percentage points", "source": "fairness-monitor" },
+    { "id": "non_response_by_cohort", "stage": "patient_responds", "name": "Non-response rate by cohort", "formula": "Three-attempt failures / sends, by cohort", "target": "No material disparity", "source": "delivery-gateway" },
+    { "id": "low_confidence_extraction", "stage": "patient_responds", "name": "Low-confidence extraction rate", "formula": "Fields below the write threshold / fields extracted", "target": "≤ 10%", "source": "extraction" },
+    { "id": "escalation_ack_latency", "stage": "routed_closed", "primary": true, "name": "Escalation acknowledgement latency", "formula": "Time from escalation raised to named owner acknowledgement", "target": "≤ 15 minutes for the highest band", "status": "blue", "source": "escalation" },
+    { "id": "band_agreement", "stage": "routed_closed", "name": "Human agreement with assigned band", "formula": "Clinician-confirmed bands / assigned bands", "target": "≥ 80%", "source": "escalation" },
+    { "id": "unresolved_outcome_rate", "stage": "routed_closed", "name": "Unresolved outcome rate", "formula": "Responses with no assigned outcome / total responses", "target": "0%", "source": "outcome-router" },
+    { "id": "findings_with_owner", "stage": "routed_closed", "name": "Findings with a named owner", "formula": "Owned findings / published findings", "target": "≥ 70%", "source": "theme" },
+    { "id": "loop_closure_rate", "stage": "routed_closed", "name": "Loop closure rate", "formula": "Contacts that resulted in a needs-record update / contacts", "target": "Measure and grow", "source": "needs-record" },
+    { "id": "correction_before_read_rate", "stage": "cross_cutting", "name": "Correction before read rate", "formula": "Language corrections applied before the contact reached the patient / all corrections", "target": "≥ 70%", "source": "correction-orchestrator" },
+    { "id": "unrecallable_send_rate", "stage": "cross_cutting", "name": "Unrecallable wrong-language send rate", "formula": "Contacts that reached the patient in the wrong language / contacts sent", "target": "≤ 1%", "source": "correction-orchestrator" },
+    { "id": "time_to_correction", "stage": "cross_cutting", "name": "Time to correction", "formula": "Median elapsed time from LANGUAGE_MISMATCH_DETECTED to CORRECTION_APPLIED, by channel", "target": "Within each channel correction_latency_target", "source": "correction-orchestrator" },
+    { "id": "wasted_interpreter_bookings", "stage": "cross_cutting", "name": "Wasted interpreter bookings", "formula": "Bookings cancelled or unused due to a language or provision error / bookings made", "target": "≤ 3%", "source": "interpreter-routing", "note": "Interpreter supply is constrained. A wasted booking is a cost to other patients." }
+  ],
+
+  "cells": [
+    {
+      "stage": "need_recorded", "lane": "journey", "title": "Need asked and recorded",
+      "summary": "Entry from registration, inbound call, or a previous failed rendition",
+      "journey_nodes": [
+        { "type": "entry", "label": "Registration or inbound call" },
+        { "type": "node", "label": "Ask, record, code" },
+        { "type": "endpoint", "label": "POST /needs-record" },
+        { "type": "exit", "label": "Alt exit: declines to state a need" }
+      ],
+      "inputs": ["Registration form", "Call disposition", "Prior rendition failure"],
+      "outputs": ["Needs record v(n)", "Change event"],
+      "transforms": ["Free text to coded format and BCP-47", "Confidence scoring on provenance"],
+      "endpoints": ["POST /needs-record", "GET /needs-record/{id}"],
+      "collect": ["Who recorded it", "Confidence", "Time since last confirmation"],
+      "services": ["needs-record", "consent"]
+    },
+    {
+      "stage": "need_recorded", "lane": "customer", "title": "States the need",
+      "summary": "Says how they need to be contacted, or is not asked at all",
+      "inputs": ["Verbal or written statement of need"], "outputs": ["A stated preference"],
+      "transforms": ["Patient language to coded need"], "endpoints": ["POST /needs-record"],
+      "collect": ["Whether the patient was asked at all"], "services": ["needs-record"]
+    },
+    {
+      "stage": "need_recorded", "lane": "frontstage", "title": "Reception or call handler",
+      "summary": "Asks the question and codes the answer, or skips it under time pressure",
+      "inputs": ["Patient statement"], "outputs": ["Coded needs record"],
+      "transforms": ["Free text to coded value with confidence"], "endpoints": ["POST /needs-record"],
+      "collect": ["Time on task", "Skip rate"], "services": ["needs-record"]
+    },
+    {
+      "stage": "need_recorded", "lane": "data", "title": "Need to coded record",
+      "summary": "Patient language becomes a versioned, coded object",
+      "inputs": ["Free-text statement", "Prior record version"],
+      "outputs": ["Versioned record", "Change event on the bus"],
+      "transforms": ["Language name to BCP-47", "Format description to enumerated code", "Provenance to confidence score"],
+      "endpoints": ["POST /needs-record", "GET /needs-record/{id}/history"],
+      "collect": ["Version delta", "Recorder identity"], "services": ["needs-record"]
+    },
+    {
+      "stage": "need_recorded", "lane": "collection", "title": "Provenance and staleness",
+      "summary": "Who asked, when, how confident, when last confirmed",
+      "inputs": ["Write events"], "outputs": ["Provenance record"], "transforms": [],
+      "endpoints": ["GET /needs-record/{id}/history"],
+      "collect": ["Recorder", "Timestamp", "Confidence", "Confirmation age", "Whether asked at all"],
+      "services": ["audit-log"]
+    },
+    {
+      "stage": "need_recorded", "lane": "backstage", "title": "Staleness sweep",
+      "summary": "Nightly job flags records due for reconfirmation",
+      "inputs": ["All needs records"], "outputs": ["Reconfirmation worklist"],
+      "transforms": ["Age and last-failure signal to due flag"], "endpoints": ["cron: needs.staleness.sweep"],
+      "collect": ["Records flagged", "Reconfirmation uptake"], "services": ["needs-record"]
+    },
+    {
+      "stage": "need_recorded", "lane": "support", "title": "Identity, consent, audit",
+      "summary": "Consent scope and proxy permissions gate everything downstream",
+      "inputs": ["Consent statements", "Proxy authorisations"], "outputs": ["Scoped permissions"],
+      "transforms": ["Consent scope to permitted channels and uses"],
+      "endpoints": ["GET /consent/{patient}", "POST /consent/withdraw"],
+      "collect": ["Scope", "Expiry", "Withdrawal", "Research scope held separately"],
+      "services": ["consent", "audit-log"]
+    },
+
+    {
+      "stage": "payload_authored", "lane": "journey", "title": "Payload created",
+      "summary": "A scheduling or clinical system emits an event; content is authored format-agnostic",
+      "journey_nodes": [
+        { "type": "entry", "label": "Appointment booked" },
+        { "type": "node", "label": "Classify inform, ask or instrument" },
+        { "type": "endpoint", "label": "POST /payloads" },
+        { "type": "exit", "label": "Alt exit: clinical content to human authoring" }
+      ],
+      "inputs": ["Appointment event", "Letter template", "Instrument definition"],
+      "outputs": ["Channel-neutral payload", "Safety classification"],
+      "transforms": ["Template merge with patient variables", "Administrative versus clinical classification"],
+      "endpoints": ["POST /payloads", "GET /instruments/{id}"],
+      "collect": ["Payload type", "Template version", "Clinical flag"],
+      "services": ["payload", "instrument-registry"]
+    },
+    { "stage": "payload_authored", "lane": "customer", "title": "Not involved", "summary": "Payload authoring is invisible to the patient", "empty": true },
+    {
+      "stage": "payload_authored", "lane": "frontstage", "title": "Administrative staff",
+      "summary": "Sends correspondence with no reformatting step",
+      "inputs": ["Appointment or letter trigger"], "outputs": ["Payload committed"],
+      "transforms": ["Template merge"], "endpoints": ["POST /payloads"],
+      "collect": ["Manual override rate"], "services": ["payload"]
+    },
+    {
+      "stage": "payload_authored", "lane": "data", "title": "Template to payload",
+      "summary": "Content stripped of channel and format assumptions",
+      "inputs": ["Template", "Patient variables", "Instrument definition"],
+      "outputs": ["Payload with type and safety class"],
+      "transforms": ["Merge fields", "Administrative versus clinical classification"],
+      "endpoints": ["POST /payloads"], "collect": ["Template version", "Classification outcome"],
+      "services": ["payload", "instrument-registry"]
+    },
+    {
+      "stage": "payload_authored", "lane": "collection", "title": "Classification decisions",
+      "summary": "What was judged administrative and therefore rewritable",
+      "inputs": ["Payload commits"], "outputs": ["Classification audit trail"], "transforms": [],
+      "endpoints": ["GET /payloads/{id}/audit"],
+      "collect": ["Payload type", "Clinical flag", "Instrument lock state"], "services": ["audit-log"]
+    },
+    {
+      "stage": "payload_authored", "lane": "backstage", "title": "Instrument lock enforcement",
+      "summary": "Any rewrite attempt on a validated instrument is blocked and logged",
+      "inputs": ["Rewrite requests"], "outputs": ["Block event"],
+      "transforms": ["Validated flag to hard block"], "endpoints": ["guard on POST /renditions"],
+      "collect": ["Attempted rewrites", "Instrument ID"], "services": ["instrument-registry"]
+    },
+    {
+      "stage": "payload_authored", "lane": "support", "title": "Payload and instrument registry",
+      "summary": "One source of truth for content and its safety classification",
+      "inputs": ["Templates", "Instrument definitions"], "outputs": ["Payloads", "Locked instruments"],
+      "transforms": [], "endpoints": ["POST /payloads", "GET /instruments"],
+      "collect": ["Version", "Classification"], "services": ["payload", "instrument-registry"]
+    },
+
+    {
+      "stage": "rendered_gated", "lane": "journey", "title": "Renditions produced",
+      "summary": "Fan-out to every required format and language, then gated",
+      "journey_nodes": [
+        { "type": "node", "label": "Read needs record v(n)" },
+        { "type": "node", "label": "Fan out renditions" },
+        { "type": "endpoint", "label": "POST /renditions" },
+        { "type": "exit", "label": "Alt exit: gate block to exception queue" }
+      ],
+      "inputs": ["Payload", "Needs record", "Glossary", "Pinned model version"],
+      "outputs": ["Rendition set", "Validation result", "Block reason code"],
+      "transforms": ["Source to plain language, easy read, large print, translation, audio", "Entity extraction and byte-identical diff"],
+      "endpoints": ["POST /renditions", "POST /renditions/{id}/validate"],
+      "collect": ["Model version", "Gate pass or fail", "Reason code", "Human approval decision"],
+      "services": ["rendition", "safety-gate", "review-queue"]
+    },
+    { "stage": "rendered_gated", "lane": "customer", "title": "Not involved", "summary": "Rendering is invisible to the patient", "empty": true },
+    {
+      "stage": "rendered_gated", "lane": "frontstage", "title": "Review queue",
+      "summary": "Easy read drafts are always approved by a human before send",
+      "inputs": ["Easy read draft", "Blocked renditions"], "outputs": ["Approved or rejected rendition"],
+      "transforms": ["Draft to approved with reviewer attribution"],
+      "endpoints": ["GET /queue/review", "POST /renditions/{id}/approve"],
+      "collect": ["Approval latency", "Rejection reasons"], "services": ["review-queue", "safety-gate"]
+    },
+    {
+      "stage": "rendered_gated", "lane": "data", "title": "Payload to rendition set",
+      "summary": "Generation, then a byte-identical entity check",
+      "inputs": ["Payload", "Needs record", "Glossary", "Pinned model"],
+      "outputs": ["Renditions with validation results"],
+      "transforms": ["Generate per format and language", "Extract dates, times, locations, dosages, contacts", "Diff against source; any change blocks"],
+      "endpoints": ["POST /renditions", "POST /renditions/{id}/validate"],
+      "collect": ["Model version", "Diff result", "Block reason code"],
+      "services": ["rendition", "safety-gate"]
+    },
+    {
+      "stage": "rendered_gated", "lane": "collection", "title": "Gate outcomes",
+      "summary": "Every block, its reason code, and the human decision that followed",
+      "inputs": ["Validation results"], "outputs": ["Exception queue metrics"], "transforms": [],
+      "endpoints": ["GET /queue/exceptions"],
+      "collect": ["Reason codes", "Model version", "Reviewer decision", "Time in queue"],
+      "services": ["safety-gate", "review-queue"]
+    },
+    {
+      "stage": "rendered_gated", "lane": "backstage", "title": "Generation and glossary constraint",
+      "summary": "Pinned models, glossary-constrained translation, sampled human review",
+      "inputs": ["Payload", "Glossary", "Pinned model version"], "outputs": ["Renditions"],
+      "transforms": ["Constrained decoding against the clinical glossary"],
+      "endpoints": ["internal: rendition.generate"],
+      "collect": ["Model version", "Glossary hits", "Sample review outcome"],
+      "services": ["rendition", "glossary"]
+    },
+    {
+      "stage": "rendered_gated", "lane": "support", "title": "Rendition and safety gate",
+      "summary": "Generation is model-based; validation never is",
+      "inputs": ["Payload", "Needs record"], "outputs": ["Validated renditions"],
+      "transforms": ["Generate, then deterministically validate"],
+      "endpoints": ["POST /renditions", "POST /renditions/{id}/validate"],
+      "collect": ["Model version", "Reason codes"],
+      "services": ["rendition", "safety-gate", "review-queue"]
+    },
+
+    {
+      "stage": "delivered", "lane": "journey", "title": "Contact attempted",
+      "summary": "The ladder resolves the channel; BSL resolves to video plus a briefed interpreter",
+      "journey_nodes": [
+        { "type": "node", "label": "Resolve ladder" },
+        { "type": "endpoint", "label": "POST /deliveries" },
+        { "type": "node", "label": "Interpreter pre-brief" },
+        { "type": "node", "label": "Hold if language confidence below threshold" },
+        { "type": "exit", "label": "Alt exit: three failures to non-response" },
+        { "type": "exit", "label": "Alt exit: deafblind to in-person" }
+      ],
+      "inputs": ["Rendition set", "Permitted channels", "Quiet hours", "Interpreter availability", "Language confidence"],
+      "outputs": ["Delivery attempts", "Receipts and bounces", "Interpreter booking", "Pre-brief pack"],
+      "transforms": ["Needs, consent and regulation to an ordered channel list", "Urgency to relay versus booked interpreting", "Low language confidence plus high-cost channel to hold"],
+      "endpoints": ["POST /deliveries", "GET /interpreters/available", "POST /interpreters/book"],
+      "collect": ["Attempt sequence", "Descent depth", "Receipt latency", "Interpreter register check", "Hold applied"],
+      "services": ["channel-ladder", "delivery-gateway", "interpreter-routing", "correction-orchestrator"]
+    },
+    {
+      "stage": "delivered", "lane": "customer", "title": "Receives the contact",
+      "summary": "Opens a letter, hears a call, joins a video with an interpreter",
+      "inputs": ["Rendition on a permitted channel"], "outputs": ["Read, heard or understood"],
+      "transforms": [], "endpoints": ["GET /deliveries/{id}/receipt"],
+      "collect": ["Open or listen event", "Time to open", "Fallback needed"],
+      "services": ["delivery-gateway"]
+    },
+    {
+      "stage": "delivered", "lane": "frontstage", "title": "Letter, SMS, call, interpreter",
+      "summary": "The contact the patient actually sees, plus a briefed human on video",
+      "inputs": ["Approved rendition", "Interpreter booking"],
+      "outputs": ["Delivered contact", "Live interpreted session"],
+      "transforms": ["Rendition to channel-specific payload"],
+      "endpoints": ["POST /deliveries", "POST /interpreters/book"],
+      "collect": ["Channel used", "Interpreter pre-briefed yes or no"],
+      "services": ["delivery-gateway", "interpreter-routing"]
+    },
+    {
+      "stage": "delivered", "lane": "data", "title": "Rendition to delivery",
+      "summary": "Channel resolution, attempt log, receipt reconciliation, lock-event tracking",
+      "inputs": ["Rendition", "Permitted channels", "Consent", "Quiet hours"],
+      "outputs": ["Ordered attempt list", "Receipts, bounces, non-response events", "Per-contact lock state"],
+      "transforms": ["Needs, consent and regulation to ordered channels", "Urgency to relay versus booked interpreting", "Dispatch to lock event and recall window"],
+      "endpoints": ["POST /deliveries", "GET /interpreters/available", "GET /corrections/{patient}/in-flight"],
+      "collect": ["Attempt sequence", "Descent depth", "Receipt latency", "Lock event and time remaining in recall window"],
+      "services": ["channel-ladder", "delivery-gateway", "correction-orchestrator"]
+    },
+    {
+      "stage": "delivered", "lane": "collection", "title": "The reach join",
+      "summary": "Needs flag joined to send log, the thing no incumbent produces",
+      "inputs": ["Needs record", "Delivery log"],
+      "outputs": ["Format match rate", "Reach rate by cohort"],
+      "transforms": ["Join on patient and rendition class"],
+      "endpoints": ["GET /reports/reach"],
+      "collect": ["Rendition sent versus need recorded", "Cohort", "DNA outcome", "Ladder depth", "Unrecallable sends"],
+      "services": ["reporting"]
+    },
+    {
+      "stage": "delivered", "lane": "backstage", "title": "Ladder descent and retry",
+      "summary": "Failed attempts descend; three failures raise a non-response event",
+      "inputs": ["Bounce and failure events"], "outputs": ["Next attempt", "Non-response event"],
+      "transforms": ["Failure to next permitted channel"], "endpoints": ["cron: delivery.retry"],
+      "collect": ["Failure reason", "Descent depth", "Non-response raised"],
+      "services": ["delivery-gateway", "channel-ladder"]
+    },
+    {
+      "stage": "delivered", "lane": "support", "title": "Delivery and interpreter supply",
+      "summary": "Channel providers plus register-verified interpreter routing",
+      "inputs": ["Validated renditions", "Interpreter availability"],
+      "outputs": ["Delivered contacts", "Booked or relayed interpreting"],
+      "transforms": ["Urgency to relay versus booked", "Register status verified at routing time"],
+      "endpoints": ["POST /deliveries", "GET /interpreters/available", "POST /interpreters/book"],
+      "collect": ["Provider", "Register check result", "Fill rate", "Pre-brief generated"],
+      "services": ["delivery-gateway", "interpreter-routing"]
+    },
+
+    {
+      "stage": "patient_responds", "lane": "journey", "title": "Patient replies",
+      "summary": "Any channel, any language, their own words",
+      "journey_nodes": [
+        { "type": "entry", "label": "Inbound SMS, voice or video" },
+        { "type": "node", "label": "Transcribe and extract" },
+        { "type": "node", "label": "Detect response language" },
+        { "type": "endpoint", "label": "POST /responses" },
+        { "type": "exit", "label": "Alt exit: emergency language to emergency instructions" },
+        { "type": "exit", "label": "Alt exit: language mismatch to correction flow" },
+        { "type": "exit", "label": "Alt exit: silence to non-response event" }
+      ],
+      "inputs": ["Inbound audio, text, image, video"],
+      "outputs": ["Transcript with confidence", "Extracted fields", "Cohort labels", "Detected language"],
+      "transforms": ["Speech to text to typed fields", "Confidence gating before any write", "Detected language compared against needs record"],
+      "endpoints": ["POST /responses", "POST /transcripts", "POST /corrections"],
+      "collect": ["Channel", "ASR confidence", "Cohort labels", "Drop-off point", "Detected language and confidence"],
+      "services": ["capture", "extraction", "fairness-monitor", "correction-orchestrator"]
+    },
+    {
+      "stage": "patient_responds", "lane": "customer", "title": "Responds",
+      "summary": "Confirms, asks, reports a symptom, or describes an experience",
+      "inputs": ["Patient utterance in any language"], "outputs": ["Response object"],
+      "transforms": ["Speech or text to structured fields plus free text"],
+      "endpoints": ["POST /responses"], "collect": ["Channel chosen", "Completion or abandonment"],
+      "services": ["capture"]
+    },
+    {
+      "stage": "patient_responds", "lane": "frontstage", "title": "Conversational capture",
+      "summary": "Voice or SMS agent that takes the answer without a form",
+      "inputs": ["Inbound utterance"], "outputs": ["Transcript and fields"],
+      "transforms": ["Dialogue to typed fields"], "endpoints": ["POST /responses"],
+      "collect": ["Turns to completion", "Repair requests"], "services": ["capture"]
+    },
+    {
+      "stage": "patient_responds", "lane": "data", "title": "Utterance to fields",
+      "summary": "Transcription, extraction, confidence gating, language comparison",
+      "inputs": ["Audio, text, image, video"],
+      "outputs": ["Transcript", "Extracted fields with confidence", "Cohort labels", "Language mismatch event where applicable"],
+      "transforms": ["ASR with cohort labelling", "Field extraction; below threshold is re-asked, never written", "Detected language versus needs record language"],
+      "endpoints": ["POST /transcripts", "POST /responses", "POST /corrections"],
+      "collect": ["ASR confidence", "Extraction confidence", "Cohort labels", "Detection confidence"],
+      "services": ["capture", "extraction", "correction-orchestrator"]
+    },
+    {
+      "stage": "patient_responds", "lane": "collection", "title": "Per-cohort fairness signals",
+      "summary": "Accuracy and drop-off by accent, first language, age band, speech condition",
+      "inputs": ["Transcripts with cohort labels"], "outputs": ["Fairness report with alert thresholds"],
+      "transforms": ["Accuracy by cohort to disparity delta"], "endpoints": ["GET /reports/fairness"],
+      "collect": ["Word error rate by cohort", "Drop-off point", "Non-response by cohort"],
+      "services": ["fairness-monitor"]
+    },
+    {
+      "stage": "patient_responds", "lane": "backstage", "title": "ASR and extraction pipeline",
+      "summary": "Transcription, extraction, and continuous per-cohort accuracy scoring",
+      "inputs": ["Inbound audio and text"], "outputs": ["Transcript, fields, accuracy metrics"],
+      "transforms": ["ASR to extraction to confidence gate to cohort scoring"],
+      "endpoints": ["internal: capture.pipeline"],
+      "collect": ["Word error rate", "Confidence distribution", "Cohort labels"],
+      "services": ["extraction", "fairness-monitor"]
+    },
+    {
+      "stage": "patient_responds", "lane": "support", "title": "Capture and fairness infrastructure",
+      "summary": "Inbound ingestion with measurement built in, not bolted on",
+      "inputs": ["Inbound across all channels"], "outputs": ["Transcripts, fields, fairness metrics"],
+      "transforms": [], "endpoints": ["POST /responses", "GET /reports/fairness"],
+      "collect": ["Channel", "Cohort", "Accuracy", "Drop-off"],
+      "services": ["capture", "extraction", "fairness-monitor"]
+    },
+
+    {
+      "stage": "routed_closed", "lane": "journey", "title": "Outcome routed",
+      "summary": "One of six outcomes, deterministically, to a named human",
+      "journey_nodes": [
+        { "type": "node", "label": "Classify, model-assisted" },
+        { "type": "node", "label": "Route, deterministic" },
+        { "type": "endpoint", "label": "POST /outcomes" },
+        { "type": "exit", "label": "Exit: outcome 2 redirect to another service" },
+        { "type": "entry", "label": "Re-entry: needs record updated" }
+      ],
+      "inputs": ["Extracted fields", "Transcript", "Thread history", "Rule version"],
+      "outputs": ["Outcome 1 to 6", "Escalation with named owner", "Record write", "Theme", "Needs-record delta"],
+      "transforms": ["Deterministic severity banding", "Theme clustering at cohort level only"],
+      "endpoints": ["POST /outcomes", "POST /escalations", "PATCH /needs-record/{id}", "POST /themes"],
+      "collect": ["Rule version fired", "Owner resolved", "Acknowledgement time", "Human agreement with band"],
+      "services": ["outcome-router", "escalation", "theme", "audit-log"]
+    },
+    {
+      "stage": "routed_closed", "lane": "customer", "title": "Receives the resolution",
+      "summary": "An acknowledgement in their format, then the actual outcome",
+      "inputs": ["Outcome decision", "Needs record"],
+      "outputs": ["Acknowledgement rendition", "Corrected record view"],
+      "transforms": ["Outcome to plain-language explanation in format"],
+      "endpoints": ["POST /renditions"],
+      "collect": ["Acknowledgement received", "Correction requested"],
+      "services": ["rendition"]
+    },
+    {
+      "stage": "routed_closed", "lane": "frontstage", "title": "Named on-call human",
+      "summary": "Receives the escalation with transcript, fields, thread and needs record",
+      "inputs": ["Banded escalation with full context"], "outputs": ["Clinical decision", "Acknowledgement"],
+      "transforms": [], "endpoints": ["GET /escalations/{id}", "POST /escalations/{id}/ack"],
+      "collect": ["Acknowledgement time", "Agreement with band"], "services": ["escalation"]
+    },
+    {
+      "stage": "routed_closed", "lane": "data", "title": "Fields to outcome and delta",
+      "summary": "Deterministic routing, then a write back to the needs record",
+      "inputs": ["Fields", "Transcript", "Rule version", "Thread history"],
+      "outputs": ["Outcome 1 to 6", "Record write marked patient-reported", "Theme", "Needs-record delta"],
+      "transforms": ["Rule match to severity band to rota lookup", "Free text to theme, cohort level only"],
+      "endpoints": ["POST /outcomes", "PATCH /needs-record/{id}", "POST /themes"],
+      "collect": ["Rule version", "Owner", "Acknowledgement time", "Delta accepted"],
+      "services": ["outcome-router", "theme", "audit-log"]
+    },
+    {
+      "stage": "routed_closed", "lane": "collection", "title": "Routing and loop evidence",
+      "summary": "Rule version, owner, acknowledgement, and what changed as a result",
+      "inputs": ["Outcome events"], "outputs": ["Audit trail from finding back to source utterance"],
+      "transforms": [], "endpoints": ["GET /audit/thread/{id}"],
+      "collect": ["Rule version fired", "Owner resolved", "Acknowledgement time", "Needs-record delta", "Human agreement"],
+      "services": ["audit-log", "theme"]
+    },
+    {
+      "stage": "routed_closed", "lane": "backstage", "title": "Theme clustering",
+      "summary": "Cohort level only; individual risk scoring does not exist in the codebase",
+      "inputs": ["Open responses"],
+      "outputs": ["Themes mapped to measurement domains, plus novel clusters"],
+      "transforms": ["Cluster to existing taxonomy or surface as novel", "Small-number suppression before publication"],
+      "endpoints": ["POST /themes", "GET /reports/themes"],
+      "collect": ["Theme frequency", "Pathway attribution", "Suppression applied"],
+      "services": ["theme"]
+    },
+    {
+      "stage": "routed_closed", "lane": "support", "title": "Routing, escalation and reporting",
+      "summary": "Deterministic router, rota resolution, and the reporting layer above it",
+      "inputs": ["Responses", "Rules", "Rota", "Service directory"],
+      "outputs": ["Escalations", "Redirects", "Record writes", "Callbacks", "Findings"],
+      "transforms": ["Rule match to band to named owner", "Never queue without an owner"],
+      "endpoints": ["POST /outcomes", "POST /escalations", "GET /directory", "GET /reports/reach"],
+      "collect": ["Rule version", "Owner", "Latency", "Agreement", "Owner assigned to finding"],
+      "services": ["outcome-router", "escalation", "scheduling-adapter", "reporting"]
+    }
+  ],
+
+  "flows": [
+    {
+      "id": "language_correction",
+      "name": "Language correction across in-flight contacts",
+      "trigger": "LANGUAGE_MISMATCH_DETECTED",
+      "cross_cutting": true,
+      "owner_service": "correction-orchestrator",
+      "steps": [
+        { "order": 1, "action": "Classify the corrected language against language_classes", "service": "correction-orchestrator", "emits": [] },
+        { "order": 2, "action": "If signed or tactile, abandon the text path and re-resolve the channel class", "service": "channel-ladder", "guard": "deafblind_video_block" },
+        { "order": 3, "action": "Enumerate in-flight contacts and their lock state", "service": "correction-orchestrator", "endpoint": "GET /corrections/{patient}/in-flight" },
+        { "order": 4, "action": "Generate corrected renditions and pass the safety gate", "service": "rendition", "guard": "safety_gate_still_applies" },
+        { "order": 5, "action": "Correct live_session contacts in session", "service": "delivery-gateway", "emits": ["CORRECTION_APPLIED"] },
+        { "order": 6, "action": "Recall contacts still inside their recall window", "service": "correction-orchestrator", "endpoint": "POST /deliveries/{id}/recall", "emits": ["CORRECTION_APPLIED"] },
+        { "order": 7, "action": "Supersede contacts on supersedable channels with an explicit reference to the prior contact", "service": "correction-orchestrator", "endpoint": "POST /deliveries/{id}/supersede", "guard": "reconciliation_required", "emits": ["CORRECTION_APPLIED"] },
+        { "order": 8, "action": "Flag contacts past their lock event with cost and arrival lag", "service": "correction-orchestrator", "guard": "budget_guard", "emits": ["REISSUE_REQUIRED", "UNRECALLABLE_SEND"] },
+        { "order": 9, "action": "Write the language change to the needs record as provisional or confirmed per the two-track rule", "service": "needs-record", "emits": ["NEEDS_LANGUAGE_PROVISIONAL", "NEEDS_LANGUAGE_CONFIRMED"] },
+        { "order": 10, "action": "Re-resolve the channel ladder for all future contacts", "service": "channel-ladder" }
+      ]
+    }
+  ],
+
+  "clinical_safety_boundary": {
+    "statement": "The platform renders, delivers, captures, classifies and routes. It does not make clinical judgements.",
+    "inside": ["Format and language transformation", "Channel selection", "Field extraction", "Deterministic severity banding for routing", "Routing to a named human", "Cohort-level pattern detection"],
+    "outside": ["Diagnosis", "Triage decisions", "Individual risk scoring", "Clinical prioritisation", "Treatment decisions", "Individual deterioration prediction"],
+    "rules": [
+      { "id": "R9.1", "rule": "No model output may determine a clinical action without a human decision in between" },
+      { "id": "R9.2", "rule": "Severity banding is rule-based, versioned, auditable and clinically owned" },
+      { "id": "R9.3", "rule": "Individual-level risk scoring is prohibited by design, not by policy. The capability must not exist in the codebase." }
+    ]
+  },
+
+  "opportunities": [
+    { "id": "cold_start", "title": "Cold start beats everything", "detail": "The needs record is empty or stale in most systems. Stage 1 is the binding constraint on stages 3 to 6. Every outbound contact must be treated as a capture opportunity.", "owner": "product", "risk_ref": "Q1" },
+    { "id": "reach_join", "title": "The reach join is the wedge", "detail": "Stage 4 collection is the only cell no incumbent produces. Build format-match and reach-by-cohort before anything else in the service view.", "owner": "product", "prd_ref": "section 14.2" },
+    { "id": "fairness_early", "title": "Fairness measurement is stage 5, not a later phase", "detail": "If ASR is worst for the cohorts the product serves, the product entrenches the gap. Measure in hour one, before building on top of capture.", "owner": "engineering", "risk_ref": "Q6" },
+    { "id": "banding_hinge", "title": "Severity banding is the regulatory hinge", "detail": "Stage 6 banding influences clinical prioritisation. Keep it rule-based, versioned and clinically owned or the whole platform reclassifies.", "owner": "Clinical Safety Officer", "risk_ref": "Q4" },
+    { "id": "interpreter_supply", "title": "Interpreter routing is a supply problem", "detail": "Better routing may redistribute a shortage rather than close it. The pre-brief, not the routing, is where stage 4 creates value.", "owner": "partnerships", "risk_ref": "Q8" },
+    { "id": "non_response_signal", "title": "Non-response is a signal, not a gap", "detail": "Stage 5 silence from a post-surgical patient is the highest-value event in the system. Instrument it as carefully as a response.", "owner": "clinical", "prd_ref": "section 6.7" },
+    { "id": "correction_economics", "title": "Correction cost is a channel property", "detail": "The cheapest language correction is a hold before dispatch. The most expensive is a reissued braille document or a wasted interpreter booking. Encode the hold policy before the reissue policy.", "owner": "product", "prd_ref": "correction_policy.hold_policy" }
+  ],
+
+  "risks": [
+    { "id": "Q1", "question": "Cold start. The needs record is empty or stale in most systems.", "impact": "High" },
+    { "id": "Q4", "question": "Does the escalation path stay outside UKCA Class IIa given a severity band influences clinical prioritisation?", "impact": "Critical" },
+    { "id": "Q6", "question": "Is per-cohort ASR measurement achievable without collecting sensitive characteristics patients have not consented to share?", "impact": "High" },
+    { "id": "Q8", "question": "Does better interpreter routing improve access, or just redistribute a shortage?", "impact": "High" },
+    { "id": "Q11", "question": "Does a superseding contact reduce confusion or create it? Two appointment letters in two languages may be worse than one wrong one. Needs testing with patients, not assumed.", "impact": "High", "added_by": "correction model" },
+    { "id": "Q12", "question": "Who approves a high-cost reissue, and how fast can they be reached out of hours? A budget guard with no reachable approver is a silent send-nothing policy.", "impact": "Medium", "added_by": "correction model" }
+  ]
+}

@@ -1,0 +1,22 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+
+.env
+.env.*
+!.env.example
+
+.DS_Store
+*.log
+npm-debug.log*
+.vercel/
+.firebase/
+coverage/
+
+# Generated — never hand-edited, never committed as source of truth.
+src/lib/blueprint/types.ts
+src/styles/tokens.css
+
+.DS_Store

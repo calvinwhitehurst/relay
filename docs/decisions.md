@@ -1,0 +1,316 @@
+# Decisions and open questions
+
+Resolved rulings and unresolved blockers, in one place, so neither gets
+re-litigated. The blueprint stays canonical; this file records decisions *about*
+it and conflicts between `CLAUDE.md`, the specs in `docs/`, and the design
+package in `docs/design-package/`.
+
+Errors marked **(validator)** are caught by `npm run validate:blueprint` and
+fail CI.
+
+---
+
+## Resolved
+
+### D1 — Demo language set excludes Bengali
+
+**Ruling (25 July 2026):** the demo language set is exactly the one in
+`CLAUDE.md` — `pl`, `ur`, `pa`, `syl`, `so`, plus BSL. Bengali (`bn`) is not in
+it and no Bengali rendition is built.
+
+The pitch documents use Bengali throughout as shorthand for the hero patient's
+recorded language. Those references are illustrative and predate this ruling.
+They are left intact as source documents; they are not the spec for the fixture
+cohort.
+
+### D2 — Hero patient language pair: recorded `syl`, detected `ur`
+
+**Resolved by the design package**, which turns out to already specify this
+without needing Bengali. `01-relay-personas.md` P1 gives:
+
+- **Languages:** "Sylheti/Bengali first language. Limited English. Also limited
+  written Bengali literacy — translation alone does not solve her problem;
+  audio does."
+- **Failure mode "proxy drift":** "Shirin answers the phone; the system hears
+  **Urdu**; the record is overwritten." Shirin is P9, the daughter and proxy.
+- **Success signal:** "It spoke to me in **Sylheti** and it told me it was a
+  machine."
+
+So the pair is `syl` recorded, `ur` detected, and the detection is a *proxy
+speaking*, not the patient — which is precisely the two-track rule's stated
+rationale rather than a contrived demo. It also lands `CLAUDE.md`'s Sylheti
+rule: no practical written form, so no written rendition is ever valid and the
+whole path must resolve to voice or interpreter.
+
+**Consequence for Screen 4 / PT-01:** the rendition fan-out cannot show a
+Sylheti *text* translation. It shows plain English, easy read, large print,
+audio, braille preview — and the translation slot is a labelled refusal, not a
+rendition. That is a stronger demo beat than a translated letter, and it is what
+the invariant requires.
+
+---
+
+## Open — blocks Phase 0
+
+### Q2 — Five lock events are referenced but never declared **(validator)**
+
+`channels[].mutability.lock_event` names five events absent from `events[]`:
+
+`DELIVERY_DISPATCHED`, `PRINT_BATCH_CUTOFF`, `BRAILLE_PRODUCTION_START`,
+`CALL_ENDED`, `INTERPRETER_SESSION_START`
+
+`CLAUDE.md` requires blueprint events be emitted by name into the append-only
+audit log, and the kickoff prompt requires nothing hardcode a lock event. As it
+stands the loader exposes five event names with no definition and no
+`emitted_by`. Screen 6 (windows closing) and Screen 11 (T+0 recalls, T+4h does
+not) both depend on these firing *and* being auditable.
+
+**Proposed fix:** declare all five in `events[]`, `stage: "delivered"`,
+`emitted_by: "delivery-gateway"` — except `INTERPRETER_SESSION_START`
+(`interpreter-routing`).
+
+### Q3 — `in_person` resolves to a channel that does not exist **(validator)**
+
+`language_classes.tactile.resolves_to.channel` is `in_person`. There are six
+channels and `in_person` is not among them. Screen 6 requires a deafblind flag
+to block video and resolve to in person; the ladder resolver would resolve to a
+channel with no capabilities and no mutability to reason about.
+
+**Proposed fix:** add an `in_person` channel. Its mutability is the part needing
+a ruling — supply-constrained like video, but an appointment is not a contact
+that can be recalled in the same sense. Likely
+`class: live_session_supply_constrained`, `marginal_cost: very_high`,
+`correction_mode: rebook_interpreter`.
+
+### Q4 — Screen numbering: three inventories, no mapping
+
+Three schemes are in play and none maps to the others:
+
+| Source | Scheme |
+| --- | --- |
+| `relay-demo-environment-walkthrough.md` | 14 screens, numbered 1–14, MoSCoW priority |
+| `relay-claude-code-prompt.md` | phases reference screens 4, 5, 6, 7, 9, 11, 14 |
+| `design-package/08-relay-design-system-brief.md` | 36 screens, IDs `PT-`/`ST-`/`CL-`/`IN-`/`EV-`/`DM-` |
+
+The design system brief flags this as open decision **D5** and states plainly:
+"I have not assumed a mapping." A proposed reconciliation is in
+[`screen-map.md`](./screen-map.md) — it needs review, not adoption on sight.
+
+The material finding is that the 14-screen scheme collapses distinctions the
+36-screen scheme makes. Walkthrough screen 5 is *both* `ST-04` (gate result) and
+`ST-05`/`ST-06` (exception queue and blocked-send detail), and screen 11 is
+`ST-10` alone. That matters because `ST-10` is marked **V1, not hackathon**,
+while the kickoff prompt makes it Phase 4 — the payoff beat of the film.
+
+### Q5 — Screen 2 / `ST-01` has no phase
+
+The walkthrough puts screens 2, 4, 5, 7, 14 in the Must tier. The kickoff
+prompt's phases cover 4 and 5 (Phase 1), 6 and 7 (Phase 2), 9 (Phase 3), 11
+(Phase 4), 14 (Phase 5). **Screen 2, the needs record, is in no phase.** Phase 0
+builds its tables but no interface.
+
+The design package agrees it comes first — `ST-01` is "the primitive", and the
+24-hour build plan gives hours 1–3 to "needs record as a real table", marked
+never cut. The kickoff prompt is the outlier.
+
+**Proposed fix:** add it to the end of Phase 0, after the migration.
+
+---
+
+### Q9 — Semantic normalisation for the safety gate
+
+`relay-build-readiness.md` §3.3 names this decision #1 of the three that block
+code, and it is not addressed anywhere else in the specification set.
+
+The gate compares entity values between source and rendition. Across a language
+change the comparison **cannot be on the string**. "2:30pm" rendered in Urdu is
+not byte-identical to "2:30pm" in English — Perso-Arabic script may render the
+digits as ۲:۳۰, and the meridiem marker is a different word entirely. The check
+must parse both sides and compare the normalised semantic value.
+
+Get it wrong in one direction and the gate blocks every translation; wrong in
+the other and it catches nothing. Either outcome destroys the credibility beat
+the whole demo is built on.
+
+This needs deciding before Phase 1 writes a line of gate code. It also sets the
+entity class list (dates, times, locations, dosages, quantities, named contacts,
+phone numbers, NHS/MRN numbers) and a fixed enumerated reason-code list.
+
+### Q10 — v0 scope is smaller than the kickoff prompt's phases
+
+`relay-build-readiness.md` §2 makes two calls the kickoff prompt does not:
+
+**"Build one app, not 21 services."** The blueprint's 21 services become
+modules — directories in a single Next.js application with clean internal
+boundaries. The service boundaries are about ownership and regulatory scope,
+not deployment units. Compatible with `CLAUDE.md`, but worth stating before
+someone reads `services[]` as a deployment topology.
+
+**v0 is six surfaces**, and explicitly cuts video and interpreter routing,
+braille, the researcher workspace, the admin work inbox, the clinical phrase
+library, the discharge bundle and instruments.
+
+That collides with the kickoff prompt, whose Phase 2 builds BSL → video +
+interpreter and whose Phase 3 builds the full voice screen. It also collides
+with the demo walkthrough, which puts the BSL cutaway in the film. The
+walkthrough's own cut line agrees with build-readiness — "cut screen 10 before
+screen 11" — so the conflict is really about whether interpreter routing is v0
+or a fast-follow.
+
+Needs a ruling. The BSL routing path is the strongest proof that the
+architecture is right, and it is also the thing build-readiness cuts first.
+
+### Q11 — The Next.js caching trap
+
+`relay-admin-researcher-screens.md` §1 identifies a framework-level hazard that
+directly attacks the product's central claim.
+
+The consumption contract says every service reads the needs record and nothing
+caches it. The App Router's default behaviour is the opposite: fetches are
+cached, segments are statically rendered where they can be, and the full route
+cache will serve a patient's communication needs from a build six hours ago. A
+cached needs record sends a letter in the wrong language — the exact failure the
+product exists to prevent, caused by the framework.
+
+The prescribed rule, and the reason the last line matters most:
+
+- Every route, server action and data path reading a needs record opts out —
+  `noStore()` / `cache: 'no-store'` / `export const dynamic = 'force-dynamic'`
+- The needs record is never fetched in a statically rendered segment
+- **Rendering a rendition records the needs-record version it read, and the
+  safety gate rejects any rendition whose version is not current at send time**
+
+Opt-outs get forgotten in a refactor; the version check at the gate fails loudly
+instead of silently. This should be an invariant with a test in
+`tests/invariants/`, not a convention — it is not currently in `CLAUDE.md`'s
+list of nine.
+
+Second-order: ISR revalidation on any reach or evidence report (a commissioner
+must never see yesterday's number presented as today's), and the client Router
+Cache holding a stale correction console while a lock window closes underneath
+it.
+
+### Q12 — Hour-zero accented-speech experiment
+
+Both `07-relay-epics-and-build-plan.md` §4 and `relay-build-readiness.md` §8
+open with the same instruction, and the kickoff prompt has no equivalent step:
+
+Record five to eight people with different first languages reading the same
+short script. Compute word error rate per speaker. If accuracy is poor, SMS
+becomes the primary capture channel and voice becomes the accessibility option.
+
+Two reasons it is not optional. It is the only real measurement in a
+specification set otherwise made entirely of claims, and the fairness argument
+rests on it. And the fallback it protects is a design change that gets far more
+expensive after the voice screen exists.
+
+Build-readiness §5 also notes you cannot compute word error rate without ground
+truth transcripts, which five synthetic patients do not provide — so the demo
+either shows instrumentation only and labels every number synthetic, or spends
+an afternoon producing one genuine defensible number.
+
+---
+
+## Open — blocks design token work
+
+These come from the design package and were not visible in `CLAUDE.md`.
+
+### Q6 — A-01, status colour pairings are undefined
+
+`08` §4.1 calls this "the single largest blocker to screen generation", and `00`
+repeats it as the largest blocker to Epic 1. Eight semantic token groups need
+contrast-compliant pairings: brand, band, delivery state, gate result, record
+state, confidence, suppression, illustrative.
+
+This collides directly with `CLAUDE.md`'s design system section, which says the
+designer's `design/design-tokens.json` export is the source of truth and must
+never be edited. **That export does not exist yet.** Until it does, Phase 1 runs
+on placeholder tokens, and every missing semantic role goes in
+`docs/tokens.requested.md` — which is exactly what that file is for. A-01 is its
+first eight entries.
+
+### Q7 — D1/D2, dual-surface and staff component library
+
+`08` §3 recommends: NHS design system patterns for the patient surface, Radix
+primitives plus a Tailwind token layer for the staff surface, one shared token
+file in Design Tokens Community Group format feeding both Figma and CSS.
+
+`CLAUDE.md` does not mention a dual-surface split, and its rule "no Tailwind
+colour literals" is compatible with Radix + Tailwind only if the Tailwind theme
+is generated from the token file rather than hand-configured. Worth stating
+explicitly before any component is written.
+
+If the recommendation is accepted, the only remaining choice is Radix or Carbon
+for the staff surface.
+
+### Q8 — Epic structure approval
+
+`07` §6 is marked ⛔ **awaiting approval**, and `00` states stories cannot be
+written until it is fixed. Nine epics plus a cross-cutting Epic 0 for demo mode.
+
+Note the 24-hour build plan in `07` §4 is described as "not negotiable" and
+derives from PRD §12.1. It is broadly compatible with the kickoff prompt's
+Phase 0–5, with one difference worth naming: it opens with **hours 0–1,
+"de-risk first, build nothing"** — test speech-to-structured-field extraction on
+non-native accented speech before committing to voice as the primary capture
+channel. The kickoff prompt has no equivalent step, and the fallback it protects
+(SMS-primary capture) is a design change that gets much more expensive after
+hour 10.
+
+---
+
+## Noted, not blocking
+
+### N1 — `cross_cutting` is used as a stage but is not one
+
+Six correction events and four correction KPIs carry `stage: "cross_cutting"`,
+which is not in `stages[]`. Deliberate; the validator treats it as a
+pseudo-stage. Anything grouping by stage must handle it explicitly.
+
+### N2 — Persona names differ between the cohort and the persona set
+
+The demo walkthrough's cohort and `01-relay-personas.md` use different names for
+what appear to be the same people:
+
+| Walkthrough | Persona set | Same person? |
+| --- | --- | --- |
+| Rukhsana B. | P1 Rukhsana Begum | Yes |
+| Daniel O. | P2 Daniel Whitfield | Yes |
+| Margaret V. (blind) | P3 Maureen Doyle (blind) | Almost certainly |
+| Tomas L. (learning disability) | P7 Jordan Ellis (learning disability) | Almost certainly |
+| Alex R. (nothing recorded) | P10 Alex Reed (nothing recorded) | Yes |
+
+Pick one set of names before seeding fixtures. The persona set is the more
+developed artefact and has surnames throughout.
+
+### N3 — Language coverage for TTS is a fourth, different set
+
+`relay-build-readiness.md` §5 says to verify ElevenLabs voice coverage for
+"Bengali, Urdu, Polish, Somali, Gujarati". That is a fourth language set —
+Gujarati appears nowhere else, Punjabi and Sylheti are absent, and Bengali is
+excluded by D1.
+
+Per D1 and D2 the set is `pl`, `ur`, `pa`, `syl`, `so`, plus BSL. Verify
+ElevenLabs coverage against **that** list, and note that Sylheti is the one most
+likely to have no voice at all — which, if true, is a finding rather than a
+problem, because it forces the interpreter path that P1's profile already
+demands. Verify quality with a native speaker rather than by listening yourself.
+
+### N4 — Sandbox, not pilot
+
+`relay-build-readiness.md` §1 draws a line worth recording: the moment one real
+patient's data touches this, the full governance column applies — DPIA, DSPT,
+data processing agreement, DCB0129 hazard log, a named Clinical Safety Officer,
+IG approval. There is no partial version.
+
+Everything currently planned assumes sandbox with a synthetic cohort. Do not
+describe it as a pilot to anyone, because the first informed question is "under
+what information governance?" and there is no good answer.
+
+### N5 — AIS is not "legally binding since August 2016"
+
+`relay-regulatory-adoption-map.md` §2.1 records that the PRD's claim is wrong:
+the 2025 AIS requires "due regard" and is enforceable mainly where an individual
+does not receive accessible information, rather than being a fully mandatory
+information standard. Correct in the pitch before it reaches a commissioner who
+knows otherwise. Not a code change.

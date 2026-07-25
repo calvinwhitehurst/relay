@@ -1,0 +1,21 @@
+name: blueprint
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      # The blueprint is read at runtime by every service. A change that breaks
+      # the schema, or leaves a dangling reference, is a breaking change to
+      # every consumer — so it fails here rather than in a demo.
+      - run: npm run validate:blueprint

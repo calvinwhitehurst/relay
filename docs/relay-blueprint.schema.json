@@ -1,0 +1,373 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://relay.example/schemas/relay-blueprint.schema.json",
+  "title": "Relay service blueprint",
+  "description": "Consumer-agnostic description of a patient communications service journey, its measurement layer, its channel mutability model and its correction flows.",
+  "type": "object",
+  "required": ["spec_version", "id", "title", "stages", "lanes", "services", "channels", "cells", "kpis", "events"],
+  "additionalProperties": true,
+  "properties": {
+    "spec_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "id": { "type": "string" },
+    "title": { "type": "string" },
+    "generated": { "type": "string", "format": "date" },
+    "status": { "enum": ["draft", "review", "approved", "deprecated"] },
+    "source": { "type": "object" },
+    "notes": { "type": "string" },
+
+    "persona": {
+      "type": "object",
+      "required": ["actor", "job_to_be_done"],
+      "properties": {
+        "actor": { "type": "string" },
+        "job_to_be_done": { "type": "string" },
+        "scenario": { "type": "string" }
+      }
+    },
+
+    "stages": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "order", "label"],
+        "properties": {
+          "id": { "$ref": "#/$defs/slug" },
+          "order": { "type": "integer", "minimum": 1 },
+          "label": { "type": "string" },
+          "summary": { "type": "string" },
+          "sentiment": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "sentiment_quote": { "type": "string" }
+        }
+      }
+    },
+
+    "lanes": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "order", "label", "kind"],
+        "properties": {
+          "id": { "$ref": "#/$defs/slug" },
+          "order": { "type": "integer", "minimum": 1 },
+          "label": { "type": "string" },
+          "sublabel": { "type": "string" },
+          "colour": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+          "kind": { "enum": ["kpi", "journey", "standard"] }
+        }
+      }
+    },
+
+    "dividers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["after_lane", "style", "label"],
+        "properties": {
+          "after_lane": { "$ref": "#/$defs/slug" },
+          "style": { "enum": ["dashed", "solid"] },
+          "label": { "type": "string" }
+        }
+      }
+    },
+
+    "services": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "role"],
+        "properties": {
+          "id": { "$ref": "#/$defs/slug" },
+          "name": { "type": "string" },
+          "role": { "type": "string" }
+        }
+      }
+    },
+
+    "endpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["method", "path", "service"],
+        "properties": {
+          "method": { "enum": ["GET", "POST", "PATCH", "PUT", "DELETE"] },
+          "path": { "type": "string", "pattern": "^/" },
+          "service": { "$ref": "#/$defs/slug" }
+        }
+      }
+    },
+
+    "channels": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "capabilities", "mutability"],
+        "properties": {
+          "id": { "$ref": "#/$defs/slug" },
+          "label": { "type": "string" },
+          "capabilities": {
+            "type": "object",
+            "description": "Null means not applicable to this channel; false means explicitly unsupported. Strings carry a qualified mode, e.g. audio delivered as a link.",
+            "required": ["inform", "inbound"],
+            "additionalProperties": { "type": ["boolean", "string", "null"] }
+          },
+          "mutability": { "$ref": "#/$defs/mutability" }
+        }
+      }
+    },
+
+    "language_classes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "description", "correction_scope"],
+        "properties": {
+          "id": { "$ref": "#/$defs/slug" },
+          "description": { "type": "string" },
+          "correction_scope": {
+            "enum": ["rendition", "channel_class_change"],
+            "description": "rendition means the fix is a re-render. channel_class_change means re-rendering cannot fix it and the channel class itself must change."
+          },
+          "resolves_to": { "type": "object" },
+          "blocks": { "type": "array", "items": { "type": "string" } },
+          "prohibited": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+
+    "correction_policy": {
+      "type": "object",
+      "required": ["id", "principle", "trigger_sources", "resolution_order", "guards"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "principle": { "type": "string" },
+        "trigger_sources": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "description", "confidence", "auto_correct_renditions", "auto_update_record"],
+            "properties": {
+              "id": { "$ref": "#/$defs/slug" },
+              "description": { "type": "string" },
+              "confidence": { "enum": ["asserted", "model_assisted", "inferred"] },
+              "auto_correct_renditions": { "type": "boolean" },
+              "auto_update_record": { "type": "boolean" },
+              "action": { "type": "string" }
+            }
+          }
+        },
+        "two_track_rule": { "type": "object" },
+        "resolution_order": { "type": "array", "items": { "type": "string" } },
+        "guards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "rule"],
+            "properties": {
+              "id": { "$ref": "#/$defs/slug" },
+              "rule": { "type": "string" },
+              "prd_ref": { "type": "string" }
+            }
+          }
+        },
+        "hold_policy": {
+          "type": "object",
+          "properties": {
+            "rationale": { "type": "string" },
+            "rule": { "type": "string" },
+            "default_confidence_threshold": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "kpis": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+
+    "events": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "definition", "emitted_by"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" },
+          "stage": { "type": "string" },
+          "definition": { "type": "string" },
+          "emitted_by": { "$ref": "#/$defs/slug" },
+          "prd_ref": { "type": "string" }
+        }
+      }
+    },
+
+    "kpis": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "stage", "name", "formula", "target", "source"],
+        "properties": {
+          "id": { "$ref": "#/$defs/slug" },
+          "stage": { "type": "string" },
+          "primary": { "type": "boolean" },
+          "name": { "type": "string" },
+          "formula": { "type": "string" },
+          "baseline": { "type": "string" },
+          "target": { "type": "string" },
+          "status": { "enum": ["green", "amber", "red", "blue"] },
+          "source": { "type": "string" },
+          "baseline_is_illustrative": {
+            "type": "boolean",
+            "description": "When true, consumers MUST NOT present the baseline as a measured value."
+          },
+          "note": { "type": "string" }
+        }
+      }
+    },
+
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["stage", "lane", "title", "summary"],
+        "properties": {
+          "stage": { "$ref": "#/$defs/slug" },
+          "lane": { "$ref": "#/$defs/slug" },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "empty": { "type": "boolean" },
+          "journey_nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["type", "label"],
+              "properties": {
+                "type": { "enum": ["entry", "node", "endpoint", "exit"] },
+                "label": { "type": "string" }
+              }
+            }
+          },
+          "inputs": { "$ref": "#/$defs/strings" },
+          "outputs": { "$ref": "#/$defs/strings" },
+          "transforms": { "$ref": "#/$defs/strings" },
+          "endpoints": { "$ref": "#/$defs/strings" },
+          "collect": { "$ref": "#/$defs/strings" },
+          "services": { "type": "array", "items": { "$ref": "#/$defs/slug" } }
+        }
+      }
+    },
+
+    "flows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "trigger", "owner_service", "steps"],
+        "properties": {
+          "id": { "$ref": "#/$defs/slug" },
+          "name": { "type": "string" },
+          "trigger": { "type": "string" },
+          "cross_cutting": { "type": "boolean" },
+          "owner_service": { "$ref": "#/$defs/slug" },
+          "steps": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["order", "action", "service"],
+              "properties": {
+                "order": { "type": "integer", "minimum": 1 },
+                "action": { "type": "string" },
+                "service": { "$ref": "#/$defs/slug" },
+                "endpoint": { "type": "string" },
+                "guard": { "type": "string" },
+                "emits": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "clinical_safety_boundary": {
+      "type": "object",
+      "required": ["statement", "inside", "outside"],
+      "properties": {
+        "statement": { "type": "string" },
+        "inside": { "$ref": "#/$defs/strings" },
+        "outside": { "$ref": "#/$defs/strings" },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "rule"],
+            "properties": { "id": { "type": "string" }, "rule": { "type": "string" } }
+          }
+        }
+      }
+    },
+
+    "opportunities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "detail", "owner"],
+        "properties": {
+          "id": { "$ref": "#/$defs/slug" },
+          "title": { "type": "string" },
+          "detail": { "type": "string" },
+          "owner": { "type": "string" },
+          "risk_ref": { "type": "string" },
+          "prd_ref": { "type": "string" }
+        }
+      }
+    },
+
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "question", "impact"],
+        "properties": {
+          "id": { "type": "string" },
+          "question": { "type": "string" },
+          "impact": { "enum": ["Low", "Medium", "High", "Critical"] },
+          "added_by": { "type": "string" }
+        }
+      }
+    }
+  },
+
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$" },
+    "strings": { "type": "array", "items": { "type": "string" } },
+    "mutability": {
+      "type": "object",
+      "description": "How and until when a contact on this channel can still be changed.",
+      "required": ["class", "recallable", "lock_event", "correction_mode", "marginal_cost"],
+      "properties": {
+        "class": {
+          "enum": [
+            "live_session",
+            "live_session_supply_constrained",
+            "recallable_until_handoff",
+            "recallable_until_production",
+            "supersedable",
+            "immutable"
+          ]
+        },
+        "recallable": {
+          "type": "boolean",
+          "description": "Whether the contact can be withdrawn before it reaches the patient. Supersedable channels are false: a correction adds a message, it does not remove one."
+        },
+        "lock_event": {
+          "type": "string",
+          "description": "The event after which correction in place is no longer possible."
+        },
+        "recall_window": {
+          "type": ["string", "null"],
+          "description": "ISO 8601 duration, the literal 'in_session', or null where no window exists."
+        },
+        "correction_mode": {
+          "enum": ["switch_in_session", "recall_then_reissue", "supersede", "rebook_interpreter", "none"]
+        },
+        "correction_latency_target": { "type": "string" },
+        "marginal_cost": { "enum": ["low", "medium", "high", "very_high"] },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}
