@@ -12,41 +12,49 @@ fail CI.
 
 ## Resolved
 
-### D1 — Demo language set excludes Bengali
+### D1 — Bengali is a recorded value, not a demo-set language
 
-**Ruling (25 July 2026):** the demo language set is exactly the one in
-`CLAUDE.md` — `pl`, `ur`, `pa`, `syl`, `so`, plus BSL. Bengali (`bn`) is not in
-it and no Bengali rendition is built.
+**Superseded twice, final ruling 25 July 2026.** The distinction that matters is
+between a language the demo set is *designed to exercise* and a language that
+merely *appears in the data*.
 
-The pitch documents use Bengali throughout as shorthand for the hero patient's
-recorded language. Those references are illustrative and predate this ruling.
-They are left intact as source documents; they are not the spec for the fixture
-cohort.
+The demo language set stays as `CLAUDE.md` has it — `pl`, `ur`, `pa`, `syl`,
+`so`, plus BSL. Those are the five chosen because each breaks a different
+assumption, and none may be quietly dropped to simplify a code path.
 
-### D2 — Hero patient language pair: recorded `syl`, detected `ur`
+Bengali (`bn`) is not in that set, but it **is** in the fixture pack as
+`SYN-P1`'s recorded language, and it stays there. In the data Bengali is never
+a language the service renders correctly *into* by choice — it is the incorrect
+value somebody wrote down in 2019, and the entire demo is the system discovering
+that and correcting to Urdu.
 
-**Resolved by the design package**, which turns out to already specify this
-without needing Bengali. `01-relay-personas.md` P1 gives:
+**So the Bengali rendition does get built**, because the wrong letter genuinely
+goes out before it is corrected. Earlier drafts of this entry said no Bengali
+rendition is built; that was wrong and is corrected here.
 
-- **Languages:** "Sylheti/Bengali first language. Limited English. Also limited
-  written Bengali literacy — translation alone does not solve her problem;
-  audio does."
-- **Failure mode "proxy drift":** "Shirin answers the phone; the system hears
-  **Urdu**; the record is overwritten." Shirin is P9, the daughter and proxy.
-- **Success signal:** "It spoke to me in **Sylheti** and it told me it was a
-  machine."
+Thirteen other patients in the pack share the same record-versus-spoken split,
+which is what gives the aggregate views something to measure. Do not
+hand-normalise them.
 
-So the pair is `syl` recorded, `ur` detected, and the detection is a *proxy
-speaking*, not the patient — which is precisely the two-track rule's stated
-rationale rather than a contrived demo. It also lands `CLAUDE.md`'s Sylheti
-rule: no practical written form, so no written rendition is ever valid and the
-whole path must resolve to voice or interpreter.
+### D2 — Hero patient language pair: recorded `bn`, spoken `ur`
 
-**Consequence for Screen 4 / PT-01:** the rendition fan-out cannot show a
-Sylheti *text* translation. It shows plain English, easy read, large print,
-audio, braille preview — and the translation slot is a labelled refusal, not a
-rendition. That is a stronger demo beat than a translated letter, and it is what
-the invariant requires.
+From `02-patients.json`, `SYN-P1`:
+
+- `needs_record.language` = `bn`, version 3, recorded 2019, confidence 0.6
+- `cohort.spoken_language` = `ur`
+
+The detection is a **proxy speaking** — `01-relay-personas.md` P1 failure mode
+"proxy drift": "Shirin answers the phone; the system hears Urdu; the record is
+overwritten." Shirin is P9, the daughter. That is precisely the two-track rule's
+stated rationale rather than a contrived demo: one utterance from a family
+member is weak evidence about the patient.
+
+The fixture pack's own framing of this split, from its README §3: measure
+response rates against the record and the failure disappears, because the record
+is wrong or empty for exactly the people who did not answer. `14-metrics.json`
+measures against `spoken_language` and says so in a `measured_against` field.
+Any consumer that quietly switches to the record language produces a flattering
+number and will not know why.
 
 ### D3 — BSL and interpreter routing stay in v0
 

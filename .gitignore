@@ -20,3 +20,7 @@ src/lib/blueprint/types.ts
 src/styles/tokens.css
 
 .DS_Store
+
+# Regenerated from fixtures/build.py — but the generator is incomplete.
+# See docs/decisions.md N6. Do not delete the committed JSON.
+out/
