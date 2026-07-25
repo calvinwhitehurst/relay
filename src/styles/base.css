@@ -1,0 +1,125 @@
+/*
+ * Base layer. Consumes the generated tokens; declares no values of its own.
+ *
+ * Logical properties throughout — margin-inline-start, not margin-left. Urdu is
+ * in the demo set and the layout mirrors under dir="rtl" without a second
+ * stylesheet.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Never a fixed px root size: it breaks the browser's own text scaling, and
+     400% zoom is a hard requirement. */
+  font-family: var(--font-ui-loaded), var(--font-ui);
+  color: var(--ink);
+  background: var(--copy-paper);
+}
+
+body {
+  margin: 0;
+  font-size: var(--type-body-size);
+  line-height: var(--leading-latin);
+  font-weight: 400;
+}
+
+/* Non-Latin scripts need a taller line box — 1.75 against 1.55. This is why
+   leading is set per script rather than once.
+   One family per script: Noto Sans does not carry these glyphs, and a silent
+   fallback to a system face would render Latin digits where the rendition
+   specified Eastern Arabic ones. */
+:lang(bn) {
+  font-family: var(--font-bengali-loaded), var(--font-script);
+  line-height: var(--leading-script);
+}
+
+:lang(ur),
+:lang(ar) {
+  font-family: var(--font-arabic-loaded), var(--font-script);
+  line-height: var(--leading-script);
+}
+
+:lang(pa) {
+  font-family: var(--font-gurmukhi-loaded), var(--font-script);
+  line-height: var(--leading-script);
+}
+
+/* Urdu mirrors. Logical properties throughout mean this needs no second
+   stylesheet — the direction attribute is the whole change. */
+[dir='rtl'] {
+  text-align: start;
+}
+
+code,
+kbd,
+samp,
+.code {
+  font-family: var(--font-mono-loaded), var(--font-mono);
+  font-size: var(--type-code-size);
+}
+
+/* Focus: 2px solid ink at 2px offset. Never suppressed, and never obscured by a
+   sticky header, banner or toast. */
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus-colour);
+  outline-offset: var(--focus-offset);
+}
+
+/* Every interactive target clears 44px, with 8px between adjacent targets.
+   Held above the AA minimum of 24 because the escalation card is used
+   one-handed under pressure. */
+button,
+[role='button'],
+a.action,
+input,
+select,
+summary {
+  min-block-size: var(--target-min);
+  min-inline-size: var(--target-min);
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--copy-paper);
+  color: var(--ink);
+  border: var(--focus-width) solid var(--ink);
+  border-radius: var(--radius-control);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* The perforation. Marks the tear line between rendition copies and the
+   outbound-to-inbound boundary in a thread — and nothing else. Decorative, so
+   it is aria-hidden; the boundary it draws is always also stated in text. */
+.perforation {
+  border: 0;
+  border-block-start: var(--perforation-weight) dashed var(--rule-hair);
+  /* 3px dash on a 9px pitch */
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--ink) 0 var(--perforation-dash),
+    transparent var(--perforation-dash) var(--perforation-pitch)
+  );
+  block-size: var(--perforation-weight);
+  border-block-start: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

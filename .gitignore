@@ -16,11 +16,17 @@ npm-debug.log*
 coverage/
 
 # Generated — never hand-edited, never committed as source of truth.
+# Gitignored so that hand-editing them cannot be committed at all.
 src/lib/blueprint/types.ts
 src/styles/tokens.css
+src/lib/design/tokens.ts
+src/lib/design/status-map.ts
 
 .DS_Store
 
 # Regenerated from fixtures/build.py — but the generator is incomplete.
 # See docs/decisions.md N6. Do not delete the committed JSON.
 out/
+
+.next/
+next-env.d.ts

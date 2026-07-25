@@ -4,10 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run generate:types && next build",
+    "build": "npm run generate && next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "npm run generate:types && tsc --noEmit",
+    "typecheck": "npm run generate && tsc --noEmit",
     "test": "vitest run",
     "generate:types": "node scripts/generate-blueprint-types.mjs",
     "generate:tokens": "tsx scripts/build-tokens.ts",
@@ -18,7 +18,8 @@
     "fixtures:validate": "python3 fixtures/validate.py",
     "fixtures": "npm run fixtures:build && npm run fixtures:validate",
     "demo:gate": "tsx scripts/gate-demo.ts",
-    "agent:create": "tsx scripts/create-agent.ts"
+    "agent:create": "tsx scripts/create-agent.ts",
+    "generate": "npm run generate:types && npm run generate:tokens"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.3",

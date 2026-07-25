@@ -21,8 +21,12 @@ jobs:
       # every consumer — so it fails here rather than in a demo.
       - run: npm run validate:blueprint
 
-      # Types are generated from the schema, never hand-written.
+      # Types come from the schema and tokens come from the designer's export.
+      # Neither is hand-written, and both are gitignored so a hand edit cannot
+      # be committed. generate:tokens also re-measures every contrast pair and
+      # fails if one drops below AAA.
       - run: npm run generate:types
+      - run: npm run generate:tokens
       - run: npx tsc --noEmit
 
       # The invariants are not preferences. Each one fails the build.
