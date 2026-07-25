@@ -16,7 +16,8 @@
     "check": "npm run validate:blueprint && npm run typecheck && npm run test && npm run fixtures",
     "fixtures:build": "python3 fixtures/build.py",
     "fixtures:validate": "python3 fixtures/validate.py",
-    "fixtures": "npm run fixtures:build && npm run fixtures:validate"
+    "fixtures": "npm run fixtures:build && npm run fixtures:validate",
+    "demo:gate": "tsx scripts/gate-demo.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.3",

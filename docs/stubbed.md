@@ -31,3 +31,21 @@ All five throw `AdapterNotImplemented` with a reason. None makes an SDK call.
 
 The synthetic fixture pack is incomplete: ten of its sixteen files are absent
 and its generator cannot rebuild them. See `docs/decisions.md` N6.
+
+## Phase 1 — demo adapters
+
+`src/lib/providers/demo.ts` stands in for providers so the pipeline runs
+end to end without API keys. What is honestly simulated, and what is not:
+
+| Adapter | Simulated | Honest limit |
+| --- | --- | --- |
+| `demo-translate` | Returns a `[lang]`-marked frame | **Does not translate.** Sound for the gate, because slots and glossary terms never reach a translation provider anyway |
+| `demo-tts` | Deterministic bytes, not audio | No speech is produced. Language coverage is asserted, not measured |
+| `demo-scribe` | Transcribes back on a 24-hour clock | The round-trip is a real re-parse, but it is not a real recogniser |
+| `demo-rewrite` | Easy read reading-level rewrite | Drift is a fixed −30 minutes rather than a model's actual failure mode |
+
+The round-trip gate is genuine in structure and simulated in substance: the
+transcript really is re-parsed and really can block, but a demo recogniser
+cannot tell you whether ElevenLabs Scribe would mishear a Somali speaker. That
+is what the accented-speech experiment (decisions D4) is for, and it has not
+been run yet.
