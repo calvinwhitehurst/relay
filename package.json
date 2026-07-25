@@ -2,12 +2,36 @@
   "name": "relay",
   "version": "0.0.0",
   "private": true,
-  "type": "module",
   "scripts": {
-    "validate:blueprint": "node scripts/validate-blueprint.mjs"
+    "dev": "next dev",
+    "build": "npm run generate:types && next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "npm run generate:types && tsc --noEmit",
+    "test": "vitest run",
+    "generate:types": "node scripts/generate-blueprint-types.mjs",
+    "generate:tokens": "tsx scripts/build-tokens.ts",
+    "validate:blueprint": "node scripts/validate-blueprint.mjs",
+    "validate:fixtures": "python3 fixtures/validate.py",
+    "check": "npm run validate:blueprint && npm run typecheck && npm run test"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.3",
+    "@supabase/supabase-js": "^2.110.8",
+    "next": "^16.2.12",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
   },
   "devDependencies": {
+    "@types/node": "^26.1.1",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
     "ajv": "^8.17.1",
-    "ajv-formats": "^3.0.1"
+    "ajv-formats": "^3.0.1",
+    "json-schema-to-typescript": "^15.0.4",
+    "server-only": "^0.0.1",
+    "tsx": "^4.23.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.10"
   }
 }

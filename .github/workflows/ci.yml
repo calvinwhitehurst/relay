@@ -1,12 +1,12 @@
-name: blueprint
+name: ci
 
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   pull_request:
 
 jobs:
-  validate:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,7 +15,15 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+
       # The blueprint is read at runtime by every service. A change that breaks
       # the schema, or leaves a dangling reference, is a breaking change to
       # every consumer — so it fails here rather than in a demo.
       - run: npm run validate:blueprint
+
+      # Types are generated from the schema, never hand-written.
+      - run: npm run generate:types
+      - run: npx tsc --noEmit
+
+      # The invariants are not preferences. Each one fails the build.
+      - run: npm test
