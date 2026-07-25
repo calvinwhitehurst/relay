@@ -426,6 +426,55 @@ Everything currently planned assumes sandbox with a synthetic cohort. Do not
 describe it as a pilot to anyone, because the first informed question is "under
 what information governance?" and there is no good answer.
 
+### N7 — The voice agent cannot speak four of the five demo languages
+
+**Discovered 26 July 2026, from the live API rather than the docs.**
+
+The ElevenLabs Agents platform rejects any language preset outside this list:
+
+    en zh es hi pt fr de ja ar ko id it nl tr pl ru sv tl ms ro uk el cs da
+    fi bg hr sk ta vi no hu pt-br fil
+
+From the demo set that leaves **English and Polish**. Urdu, Punjabi, Somali,
+Bengali and Sylheti are all rejected outright — this is a platform limit, not a
+quality band.
+
+**The distinction that saves the demo:** one-way synthesis is unaffected.
+`eleven_v3` covers all 74 languages including ur, pa, so and bn, and is
+available for direct text-to-speech on the Creator tier. Verified by generating
+Urdu audio successfully.
+
+So:
+
+| Capability | Urdu, Punjabi, Somali, Bengali |
+| --- | --- |
+| Audio rendition of a letter (one-way TTS) | **Works** — `eleven_v3` |
+| Two-way conversational agent | **Not available** at any tier setting we can reach |
+
+**Consequence, and it is the honest one:** a patient whose recorded language is
+Urdu cannot be served by the voice agent. That resolves to a **live
+interpreter** — a channel class change, structurally identical to BSL.
+Re-rendering cannot fix it, because the problem is not the format of the
+message but the absence of a machine that can hold the conversation.
+
+This is uncomfortable and it is also the product's own argument. Routing an
+Urdu speaker to an English agent and hoping is precisely the failure Relay
+exists to make visible. The demo is stronger for showing the boundary than it
+would be for hiding it.
+
+**Two further platform constraints found the same way:**
+
+- `eleven_v3` is blocked for agents on Creator tier (`feature_not_available`,
+  "Expressive TTS is not allowed"), though it works for direct TTS.
+- An English-language agent is *required* to use `eleven_turbo_v2` or
+  `eleven_flash_v2`. Non-English presets override to `eleven_flash_v2_5`.
+
+**Not yet decided:** Hindi (`hi`) *is* supported by the agent platform, and
+`CLAUDE.md` itself notes Urdu is spoken-identical to Hindi. A Hindi agent would
+be spoken-intelligible to an Urdu speaker. That is a real option and also
+exactly the conflation the product criticises. It needs a ruling rather than a
+quiet workaround.
+
 ### ~~N6 — The fixture pack is incomplete and cannot regenerate~~ — FIXED
 
 **Resolved 25 July 2026.** The three missing generator modules were rebuilt and
