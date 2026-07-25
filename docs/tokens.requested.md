@@ -53,3 +53,26 @@ ladder rules a rung out. These are shown next to a greyed rung on screen 6.
 The last three matter most. They are the difference between "we did not send
 this" and "this could never have worked", and a patient-facing surface should
 never make a sensory boundary read like a service failure.
+
+## Void statements — superseding contacts
+
+`guards.reconciliation_required` says a superseding contact must state, in the
+corrected language, that it replaces a previous one and which. These are the
+strings that do it, and they are prepended before any new content — a patient
+who stops reading after the first line must still learn the earlier message is
+void.
+
+Machine-drafted, none verified. Source: `src/lib/thread/thread.ts`.
+
+| Language | Status |
+| --- | --- |
+| `en` | unverified |
+| `ur` | unverified — native speaker |
+| `pl` | unverified — native speaker |
+| `so` | unverified — native speaker |
+| `pa` | unverified — native speaker, Gurmukhi |
+| `bn` | unverified — native speaker |
+
+No Sylheti statement, deliberately. `supersede()` throws for a language with no
+void statement rather than sending one the patient cannot read, which would be
+a second confusing contact rather than a correction.
