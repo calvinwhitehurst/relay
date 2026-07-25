@@ -48,6 +48,60 @@ audio, braille preview — and the translation slot is a labelled refusal, not a
 rendition. That is a stronger demo beat than a translated letter, and it is what
 the invariant requires.
 
+### D3 — BSL and interpreter routing stay in v0
+
+**Ruling (25 July 2026):** Phase 2 keeps BSL → video + interpreter, as the
+kickoff prompt has it. This overrides `relay-build-readiness.md` §2, which cuts
+video and interpreter routing from v0.
+
+It is the routing path rather than the rendering path, and it is what proves the
+architecture is right rather than merely productive. Video bridge stays stubbed
+and labelled; the pre-brief generation is the part that carries the argument.
+Per the walkthrough's cut line, cut the video stub before cutting the pre-brief,
+and cut screen 10 before screen 11.
+
+### D4 — Run the accented-speech experiment before building the voice path
+
+**Ruling (25 July 2026):** five to eight speakers, one short script, word error
+rate per speaker, before any voice code. Per `07` §4 hours 0–1 and
+`relay-build-readiness.md` §8.
+
+If accuracy is poor, SMS becomes the primary capture channel and voice becomes
+the accessibility option — a defensible design choice made while it is still
+cheap, rather than a retreat discovered at hour twenty.
+
+This produces the one genuine measurement in the specification set. Note that
+the fairness *panel* still shows instrumentation labelled synthetic — one WER
+number across eight speakers is not a per-cohort accuracy result, and presenting
+it as one would be the single most damaging claim in the demo.
+
+### D5 — The clinical escalation surface is out of demo scope
+
+**Ruling (25 July 2026):** `CL-01` to `CL-04` are not built. The demo runs
+record → render → gate → deliver → capture → correct → evidence.
+
+Escalation remains a routing destination in the data model and in the outcome
+router; it has no screen. The design package should stop naming `CL-01` as the
+first artefact to generate — see `00` and `08` §7, both of which lead with it.
+
+Consequence: `05-relay-content-guidelines.md` band copy ("Band 1 — route to
+on-call within 15 minutes") and the clinical language boundary still govern any
+string that names an outcome, even with no clinical screen present.
+
+### D6 — Staff surface uses Radix primitives with a Tailwind token layer
+
+**Ruling (25 July 2026):** the dual-surface strategy from `08` §3 is accepted.
+NHS design system patterns for the patient surface, extended with GOV.UK
+patterns where NHS has no equivalent. Radix + Tailwind for the staff surface.
+One shared token layer in Design Tokens Community Group format.
+
+Two things this commits us to:
+
+- The Tailwind theme is **generated from the token file**, never hand-configured.
+  Otherwise `CLAUDE.md`'s "no Tailwind colour literals" rule is unenforceable.
+- Radix gives primitives, not accessibility. Every staff component passes
+  Section 9 of `06-relay-accessibility-guidelines.md` on its own merits.
+
 ---
 
 ## Open — blocks Phase 0
