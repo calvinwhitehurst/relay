@@ -79,6 +79,68 @@ a second confusing contact rather than a correction.
 
 ---
 
+# V2 palette — AAA corrections
+
+The whole set, computed rather than eyeballed. Every value is the original
+darkened **along its own hue** until it clears **7:1 against its own tint and
+all three page surfaces** — the pill, and anywhere the ink might land as text.
+
+Nothing is re-hued. NHS blue moves `#005EB8` → `#00519E`, which is a shade of
+the same colour, not a different one.
+
+## Why AAA and not AA
+
+Your earlier token export settled A-06 explicitly: *"AAA everywhere. Patient
+and staff alike. Settles A-06 in favour of one rule instead of two."* The V2
+NHS palette reaches AA at best and two pairings failed even that, so meeting
+the commitment already made takes a correction rather than a new decision.
+
+## The set
+
+| Token | Now | AAA | Was | Now measures |
+| --- | --- | --- | --- | --- |
+| `--color-red` | `#DA291C` | **`#991D14`** | 4.13 ✗ | 7.02 on tint, 8.27 on white |
+| `--color-band-1` | `#DA291C` | **`#991D14`** | 4.13 ✗ | 7.02 / 8.27 |
+| `--color-amber` | `#D5821A` | **`#75480E`** | 2.72 ✗ | 7.11 / 7.81 |
+| `--color-band-2` | `#D5821A` | **`#75480E`** | 2.72 ✗ | 7.11 / 7.81 |
+| `--color-yellow` | `#FFB81C` | **`#6B4D0C`** | 1.63 ✗ | 7.34 / 7.80 |
+| `--color-green` | `#007F3B` | **`#005E2C`** | 4.56 (AA) | 7.09 / 7.96 |
+| `--color-band-3` | `#005EB8` | **`#004F9B`** | 5.55 (AA) | 7.05 / 8.10 |
+| `--color-band-4` | `#425563` | **`#3E505D`** | 6.56 (AA) | 7.08 / 8.37 |
+| `--color-nhs-blue` | `#005EB8` | **`#00519E`** | 6.38 (AA) | 7.86 on white |
+| `--color-nhs-bright-blue` | `#0072CE` | **`#005396`** | 4.68 (AA) | 7.84 on white |
+| `--color-grey-500` | `#768692` | **`#49535B`** | 3.75 ✗ | 7.86 on white |
+| `--color-grey-700` | `#425563` | **`#415462`** | 6.99 | 7.87 on white |
+
+Unchanged, because they already clear AAA: `purple`, `nhs-dark-blue`, `black`,
+`grey-900`, and every `-bg` tint.
+
+**Verified:** 16 inks × their tint and three surfaces, zero failures.
+
+## Two things this surfaces
+
+**The palette has one grey too many.** `grey-500` at AAA lands on `#49535B`,
+which is all but indistinguishable from `grey-700` at `#415462`. They read as
+one colour because at AAA on a light surface there is not much room between
+them. Either collapse them, or keep `grey-500` as a **non-text** token for
+borders and dividers and stop using it for metadata — several of your
+components currently set body and meta copy in it.
+
+**`nhs-light-blue` is not a text colour.** 2.32:1 on white. It works as the nav
+accent and the section dots, which is what it is doing, and it must not be
+reached for as type or as an icon carrying meaning alone. Left untouched.
+
+## How this is applied
+
+`scripts/build-tokens.ts` overlays these onto your file at build time. Your
+`global.css` is never edited. Each correction applies **only while the source
+still carries the failing value**, so the moment you change one the overlay
+becomes a no-op — and every build prints which are still in force.
+
+---
+
+# Superseded — the earlier AA-only proposal
+
 # V2 build — contrast blockers
 
 Measured from `Figma Build V2/src/styles/global.css`, ink against its own

@@ -64,28 +64,48 @@ for (const [, name, hex] of css.matchAll(/--(color-[a-z0-9-]+):\s*(#[0-9A-Fa-f]{
 }
 
 /**
- * Provisional AA corrections. The designer's file is never edited; these are an
- * overlay, exactly like `status-additions.ts`, and every one is logged in
+ * Contrast corrections.
+ *
+ * The designer's file is never edited; this is an overlay, exactly like
+ * `status-additions.ts`, and every entry is logged in
  * `docs/tokens.requested.md` for her to adopt or overrule.
  *
- * Three inks in the V2 palette are unreadable on their own tint — band-1 red at
- * 4.13:1, band-2 amber at 2.72:1, yellow at 1.63:1 — against an AA floor of
- * 4.5:1 that `CLAUDE.md` calls a hard requirement and annotation ACC-F1-09
- * states directly.
+ * The target is **AAA, 7:1** — not the AA floor. Her earlier token export
+ * settled A-06 that way explicitly: "AAA everywhere. Patient and staff alike."
+ * The V2 NHS palette reaches AA at best and two pairings fail even that, so
+ * meeting the original commitment takes a correction rather than a decision.
  *
  * Each replacement is the original darkened along its own hue until it clears
- * AA, so the palette still reads as NHS. They are the minimum change that makes
- * the pairing legible, not a redesign.
+ * 7:1 against **its own tint and all three page surfaces** — the pill, and
+ * anywhere the ink might land as text. Nothing is re-hued, so the palette still
+ * reads as NHS: NHS blue moves #005EB8 → #00519E, which is a shade, not a
+ * different colour.
  *
- * Removing an entry here is the correct move the moment the source is fixed —
- * the run reports which are still in force.
+ * Purple and dark blue are absent because they already clear AAA untouched.
+ *
+ * Each applies only while the source still carries the failing value, so the
+ * moment she fixes one this becomes a no-op rather than overriding her fix.
  */
 const AA_CORRECTIONS: Record<string, { from: string; to: string; measured: number }> = {
-  'band-1': { from: '#DA291C', to: '#CF271B', measured: 4.13 },
-  red: { from: '#DA291C', to: '#CF271B', measured: 4.13 },
-  'band-2': { from: '#D5821A', to: '#9E6013', measured: 2.72 },
-  amber: { from: '#D5821A', to: '#9E6013', measured: 2.72 },
-  yellow: { from: '#FFB81C', to: '#946B10', measured: 1.63 },
+  // Status inks, against their own tint.
+  'band-1': { from: '#DA291C', to: '#991D14', measured: 4.13 },
+  red: { from: '#DA291C', to: '#991D14', measured: 4.13 },
+  'band-2': { from: '#D5821A', to: '#75480E', measured: 2.72 },
+  amber: { from: '#D5821A', to: '#75480E', measured: 2.72 },
+  'band-3': { from: '#005EB8', to: '#004F9B', measured: 5.55 },
+  'band-4': { from: '#425563', to: '#3E505D', measured: 6.56 },
+  green: { from: '#007F3B', to: '#005E2C', measured: 4.56 },
+  yellow: { from: '#FFB81C', to: '#6B4D0C', measured: 1.63 },
+
+  // Brand and neutral inks, against the page surfaces they land on.
+  'nhs-blue': { from: '#005EB8', to: '#00519E', measured: 6.38 },
+  'nhs-bright-blue': { from: '#0072CE', to: '#005396', measured: 4.68 },
+  // grey-500 is the one most likely to be reached for by habit, because a mid
+  // grey means "secondary text" in most systems. At 3.75:1 on white it fails
+  // even AA. Darkened it lands close to grey-700 — see the note in
+  // docs/tokens.requested.md about the palette carrying one grey too many.
+  'grey-500': { from: '#768692', to: '#49535B', measured: 3.75 },
+  'grey-700': { from: '#425563', to: '#415462', measured: 6.99 },
 }
 
 const applied: string[] = []
@@ -218,6 +238,8 @@ for (const pair of pairs) {
         `Text at this pairing is unreadable for the people this product exists to reach.`,
     )
   } else if (measured < 7) {
+    // AAA is the target her export set, so a pairing that only reaches AA is
+    // reported rather than accepted quietly.
     warnings.push(
       `--color-${pair.name} on its tint measures ${measured.toFixed(2)}:1 — AA but not AAA`,
     )
@@ -458,7 +480,7 @@ writeFileSync(join(root, 'src/lib/design/tokens.ts'), ts)
 writeFileSync(join(root, 'src/lib/design/status-map.ts'), statusTs)
 
 if (applied.length) {
-  console.log(`\n  ${applied.length} provisional AA correction(s) in force — see docs/tokens.requested.md:`)
+  console.log(`\n  ${applied.length} contrast correction(s) in force, AAA target — see docs/tokens.requested.md:`)
   for (const line of applied) console.log(`    ${line}`)
   console.log('  These override the designer\'s file and should be removed once she fixes it.\n')
 }
