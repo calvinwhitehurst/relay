@@ -2,6 +2,27 @@
 
 ## Screens built
 
+All ten sit inside the designer's app shell, ported from `Figma Build V2`.
+Where a screen is hers it is byte-identical and only the data moved to props.
+
+| Route | Source | Data |
+| --- | --- | --- |
+| `/demo/admin` | Her `AdminDashboard` | Live — Postgres |
+| `/demo/thread` | Her `PatientSMS` | Live — thread engine, correction built by `supersede()` |
+| `/demo/comparison` | Her `ContentComparison` | Live — rendition pipeline per version |
+| `/demo/letter` | Her `AppointmentLetter` | **Placeholder** — labelled on screen |
+| `/demo/video` | Her `VideoCall` | **Placeholder** — labelled on screen |
+| `/demo/queue` | Her `NurseQueue` | **Placeholder** — out of scope per D5 |
+| `/demo/researcher` | Her `ResearcherBuilder` | **Placeholder** — Epic 9, V2-only |
+| `/demo/renditions` | Mine — no design exists | Live — pipeline at request time |
+| `/demo/ladder` | Mine — no design exists | Live — ladder resolver |
+| `/demo/correction` | Mine — no design exists | Live — correction orchestrator |
+
+The four placeholder screens carry a banner saying so. A demo that looks
+uniformly real teaches a visitor to trust the parts that are not.
+
+## Screens built — earlier note
+
 | Route | Walkthrough screen | Backed by |
 | --- | --- | --- |
 | `/demo` | Console | Blueprint loader |
