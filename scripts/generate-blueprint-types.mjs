@@ -1,5 +1,5 @@
 /**
- * Generates src/lib/blueprint/types.ts from docs/relay-blueprint.schema.json.
+ * Generates src/lib/blueprint/types.ts from blueprint/blueprint.schema.json.
  *
  * Never hand-write these types (CLAUDE.md). The generated file is gitignored so
  * that hand-editing it is not merely discouraged but impossible to commit.
@@ -12,7 +12,7 @@ import { dirname, join } from 'node:path'
 import { compile } from 'json-schema-to-typescript'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const schemaPath = join(root, 'docs/relay-blueprint.schema.json')
+const schemaPath = join(root, 'blueprint/blueprint.schema.json')
 const outPath = join(root, 'src/lib/blueprint/types.ts')
 
 const schema = JSON.parse(readFileSync(schemaPath, 'utf8'))
@@ -21,7 +21,7 @@ const banner = `/* eslint-disable */
 /**
  * GENERATED FILE — DO NOT EDIT.
  *
- * Source:    docs/relay-blueprint.schema.json
+ * Source:    blueprint/blueprint.schema.json
  * Generator: scripts/generate-blueprint-types.mjs
  * Regenerate: npm run generate:types
  *

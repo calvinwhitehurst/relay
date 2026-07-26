@@ -36,21 +36,20 @@ const walk = (dir: string): string[] => {
 }
 
 /**
- * Two sources, because the design system arrived in two halves.
+ * Two sources, both inputs and neither generated.
  *
- * BRANDING — `Figma Build V2/src/styles/global.css`. The live build, on the
- * official NHS palette with Plus Jakarta Sans. This supersedes the earlier
- * `Relay Tokens.dc.html` export, which used a different brand entirely.
+ * `tokens.source.css` is the palette, type scale and semantic tokens, on the
+ * NHS colours with Plus Jakarta Sans. It is passed through whole rather than
+ * reconstructed, so anything added to it arrives automatically.
  *
- * STRINGS — the earlier export, which is still the only place the A-01 status
- * mapping exists: twenty-four states with the exact word each must carry. V2
- * has the colours and none of the words.
+ * `status-map.json` is the status vocabulary: every state the product can be
+ * in, paired with the exact word it must carry on screen. Colour identifies the
+ * family; the word carries the distinction.
  */
-const BRAND_SOURCE = join(root, 'Figma Build V2/src/styles/global.css')
-const STRINGS_SOURCE = join(root, 'design/Relay Tokens.dc.html')
+const BRAND_SOURCE = join(root, 'design/tokens.source.css')
+const STATUS_SOURCE = join(root, 'design/status-map.json')
 
 const css = readFileSync(BRAND_SOURCE, 'utf8')
-const html = readFileSync(STRINGS_SOURCE, 'utf8')
 
 // ---------------------------------------------------------------- colours
 
@@ -177,11 +176,6 @@ const monoFamily =
 
 // ---------------------------------------------------------------- status map
 
-const C = '#0F4F26', P = '#5E4106', A = '#7C3303', F = '#9C1616', N = '#4A4A4A'
-const FAMILY: Record<string, string> = {
-  [C]: 'confirmed', [P]: 'provisional', [A]: 'attention', [F]: 'failed', [N]: 'none',
-}
-
 interface StatusRow {
   group: string
   value: string
@@ -190,19 +184,7 @@ interface StatusRow {
   family: string
 }
 
-const mappingBlock = html.match(/mapping = \[([\s\S]*?)\n\s*\]/)?.[1] ?? ''
-const statusRows: StatusRow[] = []
-const ROW_PATTERN = /row\(\s*'([^']*)',\s*'([^']*)',\s*'([^']*)',\s*'([^']*)',\s*([A-Z])\s*,/g
-for (const [, group, value, token, word, colourVar] of mappingBlock.matchAll(ROW_PATTERN)) {
-  const hex = { C, P, A, F, N }[colourVar as 'C' | 'P' | 'A' | 'F' | 'N']!
-  statusRows.push({
-    group: group!,
-    value: value!,
-    token: token === 'no token' ? null : token!,
-    word: word!,
-    family: FAMILY[hex]!,
-  })
-}
+const statusRows: StatusRow[] = JSON.parse(readFileSync(STATUS_SOURCE, 'utf8'))
 
 // ---------------------------------------------------------------- contrast
 
@@ -292,13 +274,12 @@ if (statusRows.length < 20) problems.push(`only ${statusRows.length} status rows
 const banner = (what: string) => `/*
  * GENERATED — DO NOT EDIT.
  *
- * Source:     design/Relay Tokens.dc.html
+ * Source:     design/tokens.source.css and design/status-map.json
  * Generator:  scripts/build-tokens.ts
  * Regenerate: npm run generate:tokens
  *
  * ${what}
- * Hand-editing this file puts it out of step with the designer's export, which
- * is replaced wholesale on her next one.
+ * Hand-editing it puts it out of step with the source it came from.
  */`
 
 /**
@@ -391,7 +372,7 @@ button, [role='button'], input, select, summary, a[data-action] {
 }
 `
 
-cssOut = `${banner('Passed through from the designer\'s stylesheet, with the edits noted below.')}\n\n${cssOut}\n${ADDITIONS}`
+cssOut = `${banner('Passed through from the token source, with the corrections noted below.')}\n\n${cssOut}\n${ADDITIONS}`
 
 const ts = `${banner('Typed token values, for logic that cannot read CSS.')}
 

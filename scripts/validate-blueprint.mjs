@@ -1,5 +1,5 @@
 /**
- * Validates docs/relay-service-blueprint.v1.json in two passes.
+ * Validates blueprint/service-blueprint.v1.json in two passes.
  *
  * Pass 1 — JSON Schema (draft 2020-12). Structural shape.
  * Pass 2 — referential integrity. The schema cannot express "this string names
@@ -18,8 +18,8 @@ import addFormats from 'ajv-formats'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const read = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'))
 
-const schema = read('docs/relay-blueprint.schema.json')
-const bp = read('docs/relay-service-blueprint.v1.json')
+const schema = read('blueprint/blueprint.schema.json')
+const bp = read('blueprint/service-blueprint.v1.json')
 
 const errors = []
 const warnings = []

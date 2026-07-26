@@ -1,0 +1,170 @@
+[
+  {
+    "group": "Delivery",
+    "value": "sent",
+    "token": "--state-confirmed",
+    "word": "Delivered",
+    "family": "confirmed"
+  },
+  {
+    "group": "Delivery",
+    "value": "descended",
+    "token": "--state-provisional",
+    "word": "Sent by SMS instead \u2014 format not available",
+    "family": "provisional"
+  },
+  {
+    "group": "Delivery",
+    "value": "failed",
+    "token": "--state-failed",
+    "word": "Failed",
+    "family": "failed"
+  },
+  {
+    "group": "Delivery",
+    "value": "non-response",
+    "token": "--state-provisional",
+    "word": "No response yet",
+    "family": "provisional"
+  },
+  {
+    "group": "Gate",
+    "value": "passed",
+    "token": "--state-confirmed",
+    "word": "Passed",
+    "family": "confirmed"
+  },
+  {
+    "group": "Gate",
+    "value": "blocked",
+    "token": "--state-attention",
+    "word": "Blocked \u2014 needs review",
+    "family": "attention"
+  },
+  {
+    "group": "Record",
+    "value": "confirmed",
+    "token": "--state-confirmed",
+    "word": "Confirmed",
+    "family": "confirmed"
+  },
+  {
+    "group": "Record",
+    "value": "provisional",
+    "token": "--state-provisional",
+    "word": "Provisional \u2014 awaiting confirmation",
+    "family": "provisional"
+  },
+  {
+    "group": "Record",
+    "value": "not recorded",
+    "token": null,
+    "word": "No communication need recorded",
+    "family": "none"
+  },
+  {
+    "group": "Confidence",
+    "value": "high",
+    "token": null,
+    "word": "No treatment \u2014 the unremarkable case",
+    "family": "none"
+  },
+  {
+    "group": "Confidence",
+    "value": "low",
+    "token": "--state-attention",
+    "word": "Low confidence \u2014 ask the patient",
+    "family": "attention"
+  },
+  {
+    "group": "Band",
+    "value": "1",
+    "token": "--state-attention",
+    "word": "Band 1 \u2014 route to on-call within 15 minutes",
+    "family": "attention"
+  },
+  {
+    "group": "Band",
+    "value": "2",
+    "token": "--state-attention",
+    "word": "Band 2 \u2014 route to on-call within 1 hour",
+    "family": "attention"
+  },
+  {
+    "group": "Band",
+    "value": "3",
+    "token": "--state-attention",
+    "word": "Band 3 \u2014 route to the day team within 4 hours",
+    "family": "attention"
+  },
+  {
+    "group": "Band",
+    "value": "4",
+    "token": "--state-attention",
+    "word": "Band 4 \u2014 route to the day team within 24 hours",
+    "family": "attention"
+  },
+  {
+    "group": "Correction",
+    "value": "corrected in session",
+    "token": "--state-confirmed",
+    "word": "Corrected in session",
+    "family": "confirmed"
+  },
+  {
+    "group": "Correction",
+    "value": "recalled",
+    "token": "--state-confirmed",
+    "word": "Recalled",
+    "family": "confirmed"
+  },
+  {
+    "group": "Correction",
+    "value": "superseded",
+    "token": "--state-provisional",
+    "word": "Superseded \u2014 replaces the letter sent 09:14",
+    "family": "provisional"
+  },
+  {
+    "group": "Correction",
+    "value": "unrecallable",
+    "token": "--state-failed",
+    "word": "Unrecallable \u2014 past the print batch cutoff",
+    "family": "failed"
+  },
+  {
+    "group": "Correction",
+    "value": "rebooking required",
+    "token": "--state-attention",
+    "word": "Rebooking required",
+    "family": "attention"
+  },
+  {
+    "group": "Correction",
+    "value": "held",
+    "token": "--state-provisional",
+    "word": "Held \u2014 blocked before dispatch",
+    "family": "provisional"
+  },
+  {
+    "group": "Suppression",
+    "value": "suppressed",
+    "token": null,
+    "word": "Suppressed \u2014 fewer than 5 patients",
+    "family": "none"
+  },
+  {
+    "group": "Suppression",
+    "value": "empty",
+    "token": null,
+    "word": "None recorded",
+    "family": "none"
+  },
+  {
+    "group": "Illustrative",
+    "value": "baseline",
+    "token": null,
+    "word": "Illustrative baseline",
+    "family": "none"
+  }
+]

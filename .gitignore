@@ -1,34 +1,52 @@
-node_modules/
-.next/
-out/
-build/
-dist/
-
+# ---------------------------------------------------------------- secrets
+# Never committed. .env.example is the template; anything real stays local.
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.json
+credentials.json
+service-account*.json
 
-.DS_Store
-*.log
-npm-debug.log*
-.vercel/
-.firebase/
-coverage/
-
-# Generated — never hand-edited, never committed as source of truth.
-# Gitignored so that hand-editing them cannot be committed at all.
+# ---------------------------------------------------------------- generated
+# Each of these is built from a source that IS in this repo, and is ignored so
+# that hand-editing one cannot be committed. The fix is always to change the
+# source and regenerate, never to edit the output.
+#
+#   src/lib/blueprint/types.ts    from blueprint/blueprint.schema.json
+#   src/styles/tokens.css         from design/tokens.source.css
+#   src/lib/design/tokens.ts      from design/tokens.source.css
+#   src/lib/design/status-map.ts  from design/status-map.json
+#   out/                          from fixtures/build.py
 src/lib/blueprint/types.ts
 src/styles/tokens.css
 src/lib/design/tokens.ts
 src/lib/design/status-map.ts
-
-.DS_Store
-
-# Regenerated from fixtures/build.py — but the generator is incomplete.
-# See docs/decisions.md N6. Do not delete the committed JSON.
 out/
 
+# ---------------------------------------------------------------- build
+node_modules/
 .next/
 next-env.d.ts
-
 tsconfig.tsbuildinfo
+build/
+dist/
+coverage/
+.vercel/
+.firebase/
+
+# ---------------------------------------------------------------- local
+# Design tooling and working documents. Not part of the running application.
+Figma Build/
+Figma Build V2/
+Figma build annotations/
+docs/
+*.docx
+*.zip
+
+.DS_Store
+*.log
+npm-debug.log*

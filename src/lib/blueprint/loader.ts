@@ -10,7 +10,7 @@
  * channel is a blueprint defect, and the failure should be loud and immediate
  * rather than a null propagating into a ladder resolution.
  */
-import blueprintJson from '../../../docs/relay-service-blueprint.v1.json' with { type: 'json' }
+import blueprintJson from '../../../blueprint/service-blueprint.v1.json' with { type: 'json' }
 import type { RelayBlueprint } from './types'
 
 // ---------------------------------------------------------------- shapes
