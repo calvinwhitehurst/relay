@@ -11,13 +11,13 @@ import '@/styles/tokens.css'
 import '@/styles/base.css'
 
 /**
- * Plus Jakarta Sans, four weights only — Regular, Medium, SemiBold, Bold. A
+ * Plus Jakarta Sans, four weights only, Regular, Medium, SemiBold, Bold. A
  * weight the family does not ship synthesises in-browser and degrades stroke
  * contrast (ACC-F1-16).
  *
  * This replaced Atkinson Hyperlegible Next when the V2 branding landed. Atkinson
  * is a legibility-first face designed with the Braille Institute, so for an
- * accessibility product that is a real trade — recorded in docs/decisions.md N8
+ * accessibility product that is a real trade, recorded in docs/decisions.md N8
  * rather than absorbed silently.
  *
  * Noto Sans covers the non-Latin scripts. Everything is self-hosted by
@@ -34,7 +34,7 @@ const ui = Plus_Jakarta_Sans({
 /**
  * One family per script, not one "Noto Sans" for all of them.
  *
- * Noto Sans does not carry Bengali, Perso-Arabic or Gurmukhi glyphs — the
+ * Noto Sans does not carry Bengali, Perso-Arabic or Gurmukhi glyphs, the
  * subsets are separate families. Loading the wrong one renders tofu, or worse,
  * silently falls back to a system face whose digits are Latin. Decision D7
  * requires an actual rendering check rather than an assumption that "Noto
@@ -70,7 +70,7 @@ const mono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: 'Relay',
-  description: 'Patient communications platform — synthetic demonstration environment',
+  description: 'Patient communications platform, synthetic demonstration environment',
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {

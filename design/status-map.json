@@ -10,7 +10,7 @@
     "group": "Delivery",
     "value": "descended",
     "token": "--state-provisional",
-    "word": "Sent by SMS instead \u2014 format not available",
+    "word": "Sent by SMS instead, format not available",
     "family": "provisional"
   },
   {
@@ -38,7 +38,7 @@
     "group": "Gate",
     "value": "blocked",
     "token": "--state-attention",
-    "word": "Blocked \u2014 needs review",
+    "word": "Blocked, needs review",
     "family": "attention"
   },
   {
@@ -52,7 +52,7 @@
     "group": "Record",
     "value": "provisional",
     "token": "--state-provisional",
-    "word": "Provisional \u2014 awaiting confirmation",
+    "word": "Provisional, awaiting confirmation",
     "family": "provisional"
   },
   {
@@ -66,42 +66,42 @@
     "group": "Confidence",
     "value": "high",
     "token": null,
-    "word": "No treatment \u2014 the unremarkable case",
+    "word": "No treatment, the unremarkable case",
     "family": "none"
   },
   {
     "group": "Confidence",
     "value": "low",
     "token": "--state-attention",
-    "word": "Low confidence \u2014 ask the patient",
+    "word": "Low confidence, ask the patient",
     "family": "attention"
   },
   {
     "group": "Band",
     "value": "1",
     "token": "--state-attention",
-    "word": "Band 1 \u2014 route to on-call within 15 minutes",
+    "word": "Band 1, route to on-call within 15 minutes",
     "family": "attention"
   },
   {
     "group": "Band",
     "value": "2",
     "token": "--state-attention",
-    "word": "Band 2 \u2014 route to on-call within 1 hour",
+    "word": "Band 2, route to on-call within 1 hour",
     "family": "attention"
   },
   {
     "group": "Band",
     "value": "3",
     "token": "--state-attention",
-    "word": "Band 3 \u2014 route to the day team within 4 hours",
+    "word": "Band 3, route to the day team within 4 hours",
     "family": "attention"
   },
   {
     "group": "Band",
     "value": "4",
     "token": "--state-attention",
-    "word": "Band 4 \u2014 route to the day team within 24 hours",
+    "word": "Band 4, route to the day team within 24 hours",
     "family": "attention"
   },
   {
@@ -122,14 +122,14 @@
     "group": "Correction",
     "value": "superseded",
     "token": "--state-provisional",
-    "word": "Superseded \u2014 replaces the letter sent 09:14",
+    "word": "Superseded, replaces the letter sent 09:14",
     "family": "provisional"
   },
   {
     "group": "Correction",
     "value": "unrecallable",
     "token": "--state-failed",
-    "word": "Unrecallable \u2014 past the print batch cutoff",
+    "word": "Unrecallable, past the print batch cutoff",
     "family": "failed"
   },
   {
@@ -143,14 +143,14 @@
     "group": "Correction",
     "value": "held",
     "token": "--state-provisional",
-    "word": "Held \u2014 blocked before dispatch",
+    "word": "Held, blocked before dispatch",
     "family": "provisional"
   },
   {
     "group": "Suppression",
     "value": "suppressed",
     "token": null,
-    "word": "Suppressed \u2014 fewer than 5 patients",
+    "word": "Suppressed, fewer than 5 patients",
     "family": "none"
   },
   {

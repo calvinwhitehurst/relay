@@ -10,7 +10,7 @@
  * The load-bearing rule here is `reconciliation_required`. A superseding
  * contact must state, in the corrected language, that it replaces a previous
  * contact and which one. Two unexplained appointment letters are a worse
- * failure than one wrong-language letter — so `supersede()` cannot construct a
+ * failure than one wrong-language letter, so `supersede()` cannot construct a
  * message without the reference and the void statement. It is not a convention
  * a caller can forget; there is no code path that omits it.
  */
@@ -54,7 +54,7 @@ export interface Thread {
  * Void statements, per language.
  *
  * Machine-drafted and unverified by a native speaker, which is the one thing
- * here that a designer could never have settled — see docs/first-messages.requested.md.
+ * here that a designer could never have settled, see docs/first-messages.requested.md.
  * A void statement a patient cannot read is not a reconciliation, it is a
  * second confusing message.
  */
@@ -82,7 +82,7 @@ export class NoVoidStatement extends Error {
 let counter = 0
 const nextId = (prefix: string) => `${prefix}-${String((counter += 1)).padStart(5, '0')}`
 
-/** Reset the id counter. Tests only — ids must be stable within a run. */
+/** Reset the id counter. Tests only, ids must be stable within a run. */
 export const resetIds = () => {
   counter = 0
 }
@@ -139,7 +139,7 @@ export interface ReceiveOptions {
  * Capture an inbound reply.
  *
  * The visitor can type in any language and it is captured verbatim. Detection
- * is recorded alongside rather than replacing the text — the utterance is the
+ * is recorded alongside rather than replacing the text, the utterance is the
  * evidence, and a transcript that has been tidied is not one.
  */
 export const receive = (thread: Thread, options: ReceiveOptions): Thread => ({
@@ -246,7 +246,7 @@ export const markDelivered = (thread: Thread, messageId: string, at: Date): Thre
   ),
 })
 
-/** Messages the patient can still act on — nothing voided. */
+/** Messages the patient can still act on, nothing voided. */
 export const active = (thread: Thread): readonly Message[] =>
   thread.messages.filter((m) => m.state !== 'superseded')
 

@@ -1,5 +1,5 @@
 """
-Relay fixture pack — integrity tests.
+Relay fixture pack, integrity tests.
 
 These are the rules that are easy to drop under time pressure and expensive to drop in
 public. Run this in CI against the generated pack, not just at authoring time.
@@ -16,7 +16,7 @@ def check(name, ok, detail=""):
     global checks
     checks += 1
     if not ok:
-        fails.append(f"{name} — {detail}")
+        fails.append(f"{name}, {detail}")
 
 blob = ""
 for fn in sorted(os.listdir(OUT)):

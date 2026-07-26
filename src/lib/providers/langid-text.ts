@@ -1,7 +1,7 @@
 /**
- * Written-language identification. Pluggable — LANGID_TEXT_PROVIDER.
+ * Written-language identification. Pluggable, LANGID_TEXT_PROVIDER.
  *
- * STUBBED — no SDK calls yet. See docs/stubbed.md.
+ * STUBBED, no SDK calls yet. See docs/stubbed.md.
  */
 import { AdapterNotImplemented, type LangIdTextAdapter, type LanguageDetection } from './types'
 

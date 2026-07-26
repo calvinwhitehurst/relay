@@ -1,10 +1,10 @@
 """
-Relay synthetic fixture pack — payloads, renditions, channel locks, the
+Relay synthetic fixture pack, payloads, renditions, channel locks, the
 illustrative red-flag ruleset and the outcome vocabulary.
 
 Reconstructed. Unlike part1 and part3, nothing here survived in the pack's
-output — `03-payloads.json` and `07-escalations.json` are both among the ten
-missing files — so this module is authored against the interface `build.py`
+output, `03-payloads.json` and `07-escalations.json` are both among the ten
+missing files, so this module is authored against the interface `build.py`
 uses and against the channel mutability model in the blueprint.
 
 Where a value had to be chosen, it is chosen to match
@@ -20,18 +20,18 @@ rng = P.rng
 # Index-addressed: build.py does C.OUTCOMES[code] with code 0..6, and
 # 14-metrics.json pins these exact labels. Order is load-bearing.
 OUTCOMES = [
-    "non_response",                 # 0 — three failed ladder attempts. A signal, not an absence.
-    "immediate_concern_clinician",  # 1 — routed to a named human, never assessed by the platform
-    "wrong_service_redirect",       # 2 — recorded as a finding, because a misroute is a service defect
-    "add_to_record",                # 3 — patient-reported, never overwriting a clinician entry
-    "connect_to_service",           # 4 — rebook, cancel, callback, interpreter
-    "service_learning",             # 5 — cohort-level only, never an individual score
-    "research_or_trial",            # 6 — research consent scope, separate from care
+    "non_response",                 # 0, three failed ladder attempts. A signal, not an absence.
+    "immediate_concern_clinician",  # 1, routed to a named human, never assessed by the platform
+    "wrong_service_redirect",       # 2, recorded as a finding, because a misroute is a service defect
+    "add_to_record",                # 3, patient-reported, never overwriting a clinician entry
+    "connect_to_service",           # 4, rebook, cancel, callback, interpreter
+    "service_learning",             # 5, cohort-level only, never an individual score
+    "research_or_trial",            # 6, research consent scope, separate from care
 ]
 
 # ---------------------------------------------------------------- ruleset
 # Illustrative, versioned and clinically owned in the real system. The match is
-# deterministic and the routing that follows is too — no model decides a band.
+# deterministic and the routing that follows is too, no model decides a band.
 #
 # `band` and `type` are read directly by build.py. Phrases are indicative only;
 # a real lexicon is clinical authoring work, not a fixture concern.
@@ -44,7 +44,7 @@ RULESET = {
     "note": (
         "ILLUSTRATIVE ONLY. Not a validated clinical rule set and must never be "
         "presented as one. Its purpose in the pack is to show that banding is "
-        "rule-based, versioned and auditable — not to be clinically correct."
+        "rule-based, versioned and auditable, not to be clinically correct."
     ),
     "rules": [
         {"id": "RF-BLEED-01", "type": "phrase", "band": "band_1",
@@ -94,7 +94,7 @@ DELIVERY_LOCKS = {
     "sms": {
         "lock_event": "DELIVERY_DISPATCHED", "recall_window_h": 0,
         "mode": "supersede", "cost": "low", "recallable": False,
-        "note": "Cannot be unsent. A corrected message is cheap and immediate, but the patient now holds two — which is why reconciliation is a guard and not a nicety.",
+        "note": "Cannot be unsent. A corrected message is cheap and immediate, but the patient now holds two, which is why reconciliation is a guard and not a nicety.",
     },
     "email": {
         "lock_event": "DELIVERY_DISPATCHED", "recall_window_h": 0,
@@ -133,7 +133,7 @@ DELIVERY_LOCKS = {
 # ---------------------------------------------------------------- renditions
 # What gets produced for a given recorded format. Every list includes
 # plain_language because the plain-language rendition is the source the others
-# derive from — and it is what the audio is voiced from.
+# derive from, and it is what the audio is voiced from.
 RENDITION_TARGETS = {
     "standard_print": ["plain_language"],
     "easy_read": ["plain_language", "easy_read"],
@@ -166,7 +166,7 @@ def make_rendition(rid, target, need_fmt, need_lang, need_ver):
     Two things here are deliberate rather than incidental.
 
     The gate blocks at a low but non-zero rate. A pack with a zero block rate
-    would be a pack in which the gate is not working — 14-metrics.json says
+    would be a pack in which the gate is not working, 14-metrics.json says
     exactly that about gate_block_rate having no target.
 
     Easy read never releases without human approval. A corrected easy read
@@ -178,7 +178,7 @@ def make_rendition(rid, target, need_fmt, need_lang, need_ver):
 
     # Entity drift is more likely where a translation happened, because that is
     # where the numerals change script. An Urdu rendition writes 2:30pm as
-    # ۲:۳۰ — no shared characters, so a string comparison would either block
+    # ۲:۳۰, no shared characters, so a string comparison would either block
     # everything or nothing. The gate compares normalised semantic values.
     block_p = 0.055 if translated else 0.02
     blocked = rng.random() < block_p

@@ -6,7 +6,7 @@
  * present. This component is the third condition.
  *
  * Showing a plausible-looking Urdu string without saying it is unchecked would
- * be the exact thing this product criticises — treating a rendition that looks
+ * be the exact thing this product criticises, treating a rendition that looks
  * served as a need that was met.
  */
 export const UnverifiedTranslation = ({ languages }: { languages: readonly string[] }) => (

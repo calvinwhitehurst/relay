@@ -1,9 +1,9 @@
 /**
- * Translation. Pluggable — selected by TRANSLATION_PROVIDER.
+ * Translation. Pluggable, selected by TRANSLATION_PROVIDER.
  *
  * Must be swappable without touching a screen or a service.
  *
- * STUBBED — no SDK calls yet. See docs/stubbed.md.
+ * STUBBED, no SDK calls yet. See docs/stubbed.md.
  */
 import {
   AdapterNotImplemented,

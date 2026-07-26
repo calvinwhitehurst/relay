@@ -2,7 +2,7 @@
  * Server-side Supabase clients.
  *
  * The service role key appears only in route handlers and Edge Functions. It
- * never reaches a client component — `import 'server-only'` makes that a build
+ * never reaches a client component, `import 'server-only'` makes that a build
  * error rather than a code review question.
  */
 import 'server-only'
@@ -31,7 +31,7 @@ export const sessionClient = (demoSessionId: string) => {
 
 /**
  * Service-role client. Bypasses RLS, so it is used only where a route handler
- * genuinely needs to act across sessions — seeding and reset. Never for a read
+ * genuinely needs to act across sessions, seeding and reset. Never for a read
  * that could be session-scoped instead.
  */
 export const serviceClient = () => {

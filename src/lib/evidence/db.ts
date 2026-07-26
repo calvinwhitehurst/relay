@@ -8,7 +8,7 @@
  *
  * Every query is scoped by `demo_session_id` explicitly rather than relying on
  * RLS alone. The service-role client bypasses RLS, so a forgotten predicate
- * here would silently return another session's rows — and the whole point of a
+ * here would silently return another session's rows, and the whole point of a
  * shareable sandbox is that two visitors never see each other's data.
  */
 import 'server-only'
@@ -25,7 +25,7 @@ const SUPPRESSION_THRESHOLD = 5
 
 /**
  * Supabase caps a single select at 1,000 rows by default, and the pack has
- * 1,939 deliveries. Paging is not an optimisation here — without it the reach
+ * 1,939 deliveries. Paging is not an optimisation here, without it the reach
  * report would quietly under-count by half and still look plausible.
  */
 const all = async <T>(
@@ -159,7 +159,7 @@ export const dbThemes = async (
   )
 
   // Keyed by external_ref rather than the row uuid. A finding id a person can
-  // read — FD-TH-ANTICOAG-RESTART — is one they can search for, cite in a
+  // read, FD-TH-ANTICOAG-RESTART, is one they can search for, cite in a
   // meeting and match against an owner list. A uuid is none of those.
   const refById = new Map(themes.map((t) => [t.id, t.external_ref]))
 
@@ -256,9 +256,9 @@ export const dbLanguageResponse = async (
         suppressed,
         unmeasurable,
         word: suppressed
-          ? `Suppressed — fewer than ${SUPPRESSION_THRESHOLD} patients`
+          ? `Suppressed, fewer than ${SUPPRESSION_THRESHOLD} patients`
           : unmeasurable
-            ? 'Suppressed — data unmeasurable'
+            ? 'Suppressed, data unmeasurable'
             : `${rate}%`,
       }
     })

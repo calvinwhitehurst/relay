@@ -2,7 +2,7 @@
  * The append-only audit log.
  *
  * Emit blueprint events by name; every event lands here. The tests that matter
- * are the ones proving the log cannot be lied to — a mistyped event, a
+ * are the ones proving the log cannot be lied to, a mistyped event, a
  * misattributed service, or a flow that quietly stops emitting.
  */
 import { describe, expect, it } from 'vitest'
@@ -34,7 +34,7 @@ describe('emitting', () => {
     // A caller cannot attribute an event to the wrong service.
     const sink = new MemoryAuditSink()
     await new AuditLog(sink).emit('RENDITION_BLOCKED', {
-      // @ts-expect-error — deliberately probing for an override
+      // @ts-expect-error, deliberately probing for an override
       emittedBy: 'not-the-safety-gate',
     })
     expect(sink.all()[0]!.emittedBy).toBe('safety-gate')
@@ -115,7 +115,7 @@ describe('the correction flow emits what the blueprint declares', () => {
 
   it('emits every event the flow step list names', async () => {
     // The blueprint's flow says which events each step emits. This checks the
-    // code actually emitted them — the difference between a documented event
+    // code actually emitted them, the difference between a documented event
     // and an audited one.
     const result = resolveCorrection({
       patientId: 'SYN-P1',

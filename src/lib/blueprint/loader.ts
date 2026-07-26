@@ -1,9 +1,9 @@
 /**
  * The blueprint loader.
  *
- * `docs/relay-service-blueprint.v1.json` is canonical and is read at runtime.
+ * `blueprint/service-blueprint.v1.json` is canonical and is read at runtime.
  * Everything downstream reads through this module. Nothing hardcodes a channel,
- * a lock event, a language class or a KPI id — if you find yourself typing a
+ * a lock event, a language class or a KPI id, if you find yourself typing a
  * string literal that names one, use an accessor here instead.
  *
  * Accessors throw on an unknown id rather than returning undefined. A missing
@@ -55,7 +55,7 @@ const require_ = <T>(map: Map<string, T>, id: string, kind: string): T => {
     throw new Error(
       `blueprint: no ${kind} with id "${id}". ` +
         `Known: ${[...map.keys()].sort().join(', ')}. ` +
-        `This is a blueprint defect, not a runtime condition — see docs/decisions.md.`,
+        `This is a blueprint defect, not a runtime condition, see docs/decisions.md.`,
     )
   }
   return found
@@ -95,7 +95,7 @@ export const supports = (id: ChannelId, name: string): boolean => {
 // ---------------------------------------------------------------- lock events
 
 /**
- * The lock event for a channel — the event after which correction in place is
+ * The lock event for a channel, the event after which correction in place is
  * no longer possible. Resolved through the events index so that a lock event
  * naming an undeclared event throws here rather than silently failing to fire.
  */
@@ -117,7 +117,7 @@ export const getLanguageClass = (id: string): LanguageClass =>
 
 /**
  * Whether a language class can be fixed by re-rendering. When this is false the
- * fix is a channel class change and the text path must be abandoned entirely —
+ * fix is a channel class change and the text path must be abandoned entirely,
  * a consumer that treats a signed language as a translation target has misread
  * the spec (README, consumption contract).
  */

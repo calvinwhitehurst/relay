@@ -1,5 +1,5 @@
 /**
- * The reach report — the join between the needs flag and the send log.
+ * The reach report, the join between the needs flag and the send log.
  *
  * This is the unclaimed position. A director of patient experience evidencing
  * AIS compliance today exports flags from the EPR, exports sends from the
@@ -33,7 +33,7 @@ export interface DeliveryRow {
   needLanguage: string | null
   sentFormat: string | null
   sentLanguage: string | null
-  /** Null where no need was recorded — undefined is not the same as unmatched. */
+  /** Null where no need was recorded, undefined is not the same as unmatched. */
   formatMatched: boolean | null
   reachedInFormat: boolean | null
   delivered: boolean
@@ -63,7 +63,7 @@ export interface ReachCounts {
 }
 
 /**
- * The reach chain — four counts, presented as a visible join (ANN-F1-02).
+ * The reach chain, four counts, presented as a visible join (ANN-F1-02).
  *
  * It starts from the **whole population**, not from the people with a record.
  * That ordering is the argument: reporting against the smaller denominator
@@ -179,7 +179,7 @@ export interface CohortRow {
   reachedInFormatPct: number | null
   /**
    * How a consumer must render this row. `absent` means the cohort genuinely
-   * has no recorded need, so a rate is undefined — not zero.
+   * has no recorded need, so a rate is undefined, not zero.
    */
   renderAs: 'value' | 'absent' | 'suppressed'
   /** Shown on screen. Never a bare code. */
@@ -207,7 +207,7 @@ const pct = (numerator: number, denominator: number): number | null =>
  * Strict tri-state read of a match flag.
  *
  * Never truthy-tests. An upstream generator once emitted `[]` where `false`
- * belonged, and an empty array is truthy in JavaScript — so 28 unmatched sends
+ * belonged, and an empty array is truthy in JavaScript, so 28 unmatched sends
  * counted as matched and every cohort reported a 100% format-match rate. Two
  * defects compounding into precisely the flattering number this report exists
  * to replace.
@@ -221,7 +221,7 @@ const matchFlag = (value: unknown, field: string, id: string): boolean | null =>
   if (typeof value === 'boolean') return value
   throw new Error(
     `delivery ${id}: ${field} is ${JSON.stringify(value)}, which is neither a boolean nor null. ` +
-      'A match flag must be true, false, or null where no need was recorded — ' +
+      'A match flag must be true, false, or null where no need was recorded, ' +
       'never a value that merely evaluates as one.',
   )
 }
@@ -233,7 +233,7 @@ const matchFlag = (value: unknown, field: string, id: string): boolean | null =>
  * argument. Measure response against the *record* and the failure disappears,
  * because the record is wrong or empty for exactly the people who did not
  * answer. A consumer that quietly switches produces a flattering number and
- * does not know why — so the choice is recorded on the report itself.
+ * does not know why, so the choice is recorded on the report itself.
  */
 export const buildReachReport = (
   patients: readonly PatientRow[],
@@ -284,7 +284,7 @@ export const buildReachReport = (
       b.patients.add(patient.id)
       if (delivery.delivered) b.delivered += 1
       // Null propagates. A patient with no recorded need contributes to sends
-      // and to delivered, and to neither match count — because there is nothing
+      // and to delivered, and to neither match count, because there is nothing
       // to match against, not because the match failed.
       if (b.formatMatched !== null && matchFlag(delivery.formatMatched, 'formatMatched', delivery.id) === true) {
         b.formatMatched += 1
@@ -323,7 +323,7 @@ export const buildReachReport = (
         word: !b.hasNeed
           ? 'No communication need recorded'
           : suppressed
-            ? `Suppressed — fewer than ${SUPPRESSION_THRESHOLD} patients`
+            ? `Suppressed, fewer than ${SUPPRESSION_THRESHOLD} patients`
             : 'Reached in the recorded format',
         patients: b.patients.size,
       }
@@ -356,7 +356,7 @@ export const buildReachReport = (
         ? 'Measured against the language the patient actually speaks. Measuring against the ' +
           'record hides the failure, because the record is wrong or empty for exactly the ' +
           'people who did not answer.'
-        : 'Measured against the language on the record. This flatters the result — the record ' +
+        : 'Measured against the language on the record. This flatters the result, the record ' +
           'is wrong or empty for exactly the people who did not answer.',
   }
 }

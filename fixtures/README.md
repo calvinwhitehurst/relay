@@ -1,4 +1,4 @@
-# Relay — synthetic fixture pack v1.0.0
+# Relay, synthetic fixture pack v1.0.0
 
 Test and demonstration data for the patient communications layer described in
 `PRD-patient-comms-layer.md`, shaped to the objects in §10 and the KPI ids in
@@ -13,7 +13,7 @@ Test and demonstration data for the patient communications layer described in
 Every figure in this pack is **manufactured to make a mechanism visible**. None of it is
 measured, and none of it should be quoted to a commissioner, an auditor, a funder or a
 journalist. The pack exists so you can watch suppression hold, watch a lock window close,
-watch a validated instrument refuse to be reworded — not so you can produce a chart.
+watch a validated instrument refuse to be reworded, not so you can produce a chart.
 
 Three claims would be actively damaging if made from this data, and the pack is built so
 that making them is awkward:
@@ -23,7 +23,7 @@ that making them is awkward:
    numbers are synthetic and say so in the object itself.
 2. **A measured reach or format-match rate.** `baseline_is_illustrative` is set on the pack
    and on the blueprint KPIs. The PRD's 74% and 66% baselines are flagged in the blueprint as
-   *unusable* — published evidence points much lower — so the honest position is to measure
+   *unusable*, published evidence points much lower, so the honest position is to measure
    from zero at first deployment.
 3. **Anything about an individual.** No individual risk score exists in this pack. The field
    appears on every escalation as an explicit `null` with a note, so that its absence is
@@ -57,7 +57,7 @@ that making them is awkward:
 
 ## 3. Why 325 patients and not 5
 
-The demo cohort in the environment spec is five people, and it should stay five people —
+The demo cohort in the environment spec is five people, and it should stay five people,
 they are a script, not a sample. But **five patients cannot demonstrate the three things the
 product is actually sold on**: small-number suppression has nothing to suppress, theme
 clustering has nothing to cluster, and a representativeness gap between language cohorts
@@ -65,9 +65,9 @@ cannot exist.
 
 So the pack is two tiers:
 
-- **Tier 1 — the five heroes** (`SYN-P1` to `SYN-P5`), hand-authored, unchanged from the
+- **Tier 1, the five heroes** (`SYN-P1` to `SYN-P5`), hand-authored, unchanged from the
   environment spec. Rukhsana, Daniel, Margaret, Tomas, and Alex R. with nothing recorded.
-- **Tier 2 — 320 background patients**, generated, existing only to give the aggregate views
+- **Tier 2, 320 background patients**, generated, existing only to give the aggregate views
   enough n to be real.
 
 The console shows tier 1. The evidence view shows tier 1 and 2 together. Nobody should ever
@@ -96,8 +96,8 @@ problem with a face on it.
 Each of these is a specific thing to click on, not a claim in a deck.
 
 **The reach join.** `05-deliveries.json` carries `need_format`, `sent_format`,
-`format_matched` and `reached_in_format` on every row. `format_matched` is `null` — never
-`false`, never `0` — for patients with no recorded need, and `14-metrics.json` marks those
+`format_matched` and `reached_in_format` on every row. `format_matched` is `null`, never
+`false`, never `0`, for patients with no recorded need, and `14-metrics.json` marks those
 rows `render_as: "absent"`. An empty row is the honest picture. A zero is a lie that reads
 as a low score.
 
@@ -122,7 +122,7 @@ one pathway. That breaks the reporting cycle and escalates immediately rather th
 approved translations for Bengali and Urdu only. Requests to render it in Polish, or as easy
 read, appear in `12-instrument-responses.json` as blocked rows with a reason code, a
 substitution offer, and `recorded_as: "access_limitation"`. The gap is recorded, not papered
-over — which is the difference between a safety boundary and a silent degradation.
+over, which is the difference between a safety boundary and a silent degradation.
 
 **The poll as the cheap ask.** `INS-POLL-01` is the instrument that reaches cohorts an open
 question misses, because it runs on a letter reply slip. Its answers write back to the needs
@@ -132,13 +132,13 @@ evidence about a preference; it is not a person telling you who they are.
 **The correction fan-out.** `13-correction-case.json` holds five in-flight contacts at the
 moment a language mismatch is detected: corrected in session, superseded, recalled *or*
 unrecallable depending on the clock, held before dispatch, and rebooking required. The letter
-row carries both answers — `resolution_at_T_plus_0h` and `resolution_at_T_plus_4h` — so the
+row carries both answers, `resolution_at_T_plus_0h` and `resolution_at_T_plus_4h`, so the
 same code returns a different result when you advance the clock.
 
 **The re-ask that works, and the one that does not.** Wave 2 changes channel and format for
 under-represented cohorts and lifts most of them substantially. The BSL cohort stays flat at
 zero, deliberately. Changing channel cannot manufacture interpreter supply. PRD open question
-Q8 shows up in this dataset as a flat line, and a flat line is the honest answer — leaving it
+Q8 shows up in this dataset as a flat line, and a flat line is the honest answer, leaving it
 in is worth more than the uplift chart it spoils.
 
 ---
@@ -176,9 +176,9 @@ If you change the generator and a check fails, the check is probably right.
   cohort terms in it. It is not a model of behaviour and must not be presented as one.
 - **ASR confidence is a stand-in for word error rate.** Real fairness measurement needs
   transcribed reference audio, which no fixture can supply.
-- **Cohort labels assume consent this pack does not model.** PRD open question Q6 —
+- **Cohort labels assume consent this pack does not model.** PRD open question Q6,
   whether per-cohort measurement is achievable without collecting characteristics patients
-  have not agreed to share — is unresolved, and the pack sidesteps rather than answers it.
+  have not agreed to share, is unresolved, and the pack sidesteps rather than answers it.
 - **Free text is a placeholder.** Every transcript and open answer reads
   `[synthetic free text]`. Writing plausible patient words at volume would produce a corpus
   that looks like evidence, and someone would eventually quote it.

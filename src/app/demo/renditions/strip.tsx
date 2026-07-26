@@ -4,7 +4,7 @@
  * The rendition strip, with cross-rendition entity highlighting.
  *
  * Hovering a value highlights the same entity in every other rendition. The
- * link is the slot id, never the text — "2:30pm" and "۲:۳۰" are the same
+ * link is the slot id, never the text, "2:30pm" and "۲:۳۰" are the same
  * entity and share not one character, which is the whole reason the gate
  * compares normalised values rather than strings.
  */
@@ -82,7 +82,7 @@ export const RenditionStrip = ({ payload, results }: { payload: Payload; results
               <>
                 {/* A refusal is correct behaviour, not a failure to render. It
                     is deliberately styled differently from a gate block. */}
-                <p className={styles.cardMeta}>Not rendered — channel class change</p>
+                <p className={styles.cardMeta}>Not rendered, channel class change</p>
                 <p className={styles.refusal}>{outcome.refused.message}</p>
                 <p className={styles.reasonCode}>{outcome.refused.reasonCode}</p>
               </>
@@ -122,7 +122,7 @@ export const RenditionStrip = ({ payload, results }: { payload: Payload; results
                 {outcome.rendition!.humanReview.required && (
                   /* Never present an unapproved easy read as finished. */
                   <p className={styles.review}>
-                    <span aria-hidden="true">◷</span> Awaiting human approval — a correction never
+                    <span aria-hidden="true">◷</span> Awaiting human approval, a correction never
                     inherits a prior approval
                   </p>
                 )}
@@ -139,7 +139,7 @@ export const RenditionStrip = ({ payload, results }: { payload: Payload; results
                     </div>
                     <div>
                       <dt>Seed</dt>
-                      <dd>{outcome.rendition!.audio.seed ?? '—'}</dd>
+                      <dd>{outcome.rendition!.audio.seed ?? '–'}</dd>
                     </div>
                     <div>
                       <dt>Text hash</dt>

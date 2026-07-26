@@ -56,7 +56,7 @@ describe('channel capabilities', () => {
   })
 })
 
-describe('invariant 1 — signed and tactile are a channel class change', () => {
+describe('invariant 1, signed and tactile are a channel class change', () => {
   it('marks signed and tactile as not rendition-correctable', () => {
     for (const lc of allLanguageClasses()) {
       if (lc.id === 'written_spoken') continue
@@ -88,7 +88,7 @@ describe('invariant 1 — signed and tactile are a channel class change', () => 
   })
 })
 
-describe('invariant 4 — two-track correction', () => {
+describe('invariant 4, two-track correction', () => {
   it('never lets a non-asserted trigger update the record', () => {
     for (const trigger of correctionPolicy().trigger_sources) {
       if (trigger.confidence !== 'asserted') {
@@ -106,7 +106,7 @@ describe('invariant 4 — two-track correction', () => {
   })
 })
 
-describe('invariant 7 — illustrative baselines are flagged', () => {
+describe('invariant 7, illustrative baselines are flagged', () => {
   it('flags every KPI that carries a baseline', () => {
     for (const kpi of allKpis()) {
       if (kpi.baseline != null) {

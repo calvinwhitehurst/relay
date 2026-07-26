@@ -49,7 +49,7 @@ export interface TtsAdapter {
   readonly name: string
   synthesise(request: SpeechRequest): Promise<SpeechResult>
   /** Languages this provider can actually voice. Verified against the provider,
-   *  not assumed — a language in the demo set with no voice is a finding. */
+   *  not assumed, a language in the demo set with no voice is a finding. */
   supportedLanguages(): Promise<readonly LanguageTag[]>
 }
 
@@ -68,7 +68,7 @@ export interface TranscriptionRequest {
 
 export interface TranscriptionResult {
   transcript: string
-  /** Recognition confidence. Never conflated with extraction confidence — they
+  /** Recognition confidence. Never conflated with extraction confidence, they
    *  are separate columns on separate tables for exactly this reason. */
   asrConfidence: number
   engine: string
@@ -85,7 +85,7 @@ export interface SttAdapter {
 
 export interface TranslationRequest {
   /**
-   * The frame only. Typed slots are never sent to a translation provider —
+   * The frame only. Typed slots are never sent to a translation provider,
    * dates, times, doses and phone numbers are substituted after translation.
    * That is what lets the safety gate pass by construction rather than by luck.
    */

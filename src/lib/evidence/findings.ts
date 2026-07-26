@@ -1,5 +1,5 @@
 /**
- * Findings — themes turned into named causes with owners and dates.
+ * Findings, themes turned into named causes with owners and dates.
  *
  * This is the difference from every survey incumbent, and it is a difference in
  * kind rather than degree. A decile tells a board that experience got worse. A
@@ -171,7 +171,7 @@ export const buildFindings = (
  * The sentence.
  *
  * A cause with a count and a timeframe. Never a rating, never a trend arrow,
- * never a comparison to a peer group — those are the shapes that turn a finding
+ * never a comparison to a peer group, those are the shapes that turn a finding
  * back into a score.
  */
 const statementFor = (
@@ -182,7 +182,7 @@ const statementFor = (
   windowWeeks: number,
 ): string => {
   if (suppressed) {
-    return `Suppressed — fewer than ${SUPPRESSION_THRESHOLD} patients.`
+    return `Suppressed, fewer than ${SUPPRESSION_THRESHOLD} patients.`
   }
   if (nRecent >= SUPPRESSION_THRESHOLD) {
     return `${nRecent} patients this week: ${lowerFirst(theme.label)}.`
@@ -203,7 +203,7 @@ const lowerFirst = (label: string): string =>
 /**
  * Reject anything score-shaped before it reaches a screen or an export.
  *
- * Not defensive programming — a product rule. Net Promoter, star ratings,
+ * Not defensive programming, a product rule. Net Promoter, star ratings,
  * satisfaction percentages and decile rankings are the category this product
  * exists outside of, and one of them appearing anywhere collapses the argument.
  */

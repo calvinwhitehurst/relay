@@ -2,7 +2,7 @@
  * Seeds the synthetic pack into Supabase, scoped to one demo session.
  *
  * The pack is the source; Postgres is where it lives. Reading JSON off disk in
- * a screen was a scaffold — data in a file cannot be joined, scoped by consent,
+ * a screen was a scaffold, data in a file cannot be joined, scoped by consent,
  * or reset per session, and those are the three things the demo is about.
  *
  * Everything is written under a single `demo_session_id`, so a reset is a
@@ -80,7 +80,7 @@ const main = async () => {
   await db.query('begin')
   try {
     // Reset first, children before parents, keyed on the session. Never a
-    // truncate — another session's rows are none of this run's business.
+    // truncate, another session's rows are none of this run's business.
     for (const table of [...RESET_ORDER, 'theme_observations', 'themes', 'instrument_responses']) {
       await db
         .query(`delete from ${table} where demo_session_id = $1`, [session])

@@ -30,7 +30,7 @@
     },
     {
       "id": "INS-POLL-01",
-      "name": "Quick poll — what would help most next time?",
+      "name": "Quick poll, what would help most next time?",
       "kind": "poll",
       "validated": false,
       "licensed": false,
@@ -78,7 +78,7 @@
           }
         ]
       },
-      "why_it_earns_its_place": "A poll is the only ask cheap enough to run on every channel including a letter reply slip, which makes it the instrument that reaches the cohorts an open question misses. Its answers write back to the needs record as provisional — never confirmed — under the two-track rule.",
+      "why_it_earns_its_place": "A poll is the only ask cheap enough to run on every channel including a letter reply slip, which makes it the instrument that reaches the cohorts an open question misses. Its answers write back to the needs record as provisional, never confirmed, under the two-track rule.",
       "writes_back_to": {
         "target": "needs_record",
         "mode": "provisional",
@@ -87,7 +87,7 @@
     },
     {
       "id": "INS-VAL-01",
-      "name": "Illustrative experience question set (SYNTHETIC — not a real instrument)",
+      "name": "Illustrative experience question set (SYNTHETIC, not a real instrument)",
       "kind": "prem",
       "validated": true,
       "licensed": false,
@@ -140,32 +140,32 @@
         "rewrite_attempt": "blocked_and_logged",
         "reason_code": "VALIDATED_INSTRUMENT_REWRITE_ATTEMPT",
         "reading_level_adjustment": "blocked",
-        "unapproved_language_request": "blocked — no approved translation exists"
+        "unapproved_language_request": "blocked, no approved translation exists"
       },
       "test_cases": [
         {
           "case": "render in bn",
-          "expect": "pass — approved translation exists"
+          "expect": "pass, approved translation exists"
         },
         {
           "case": "render in ur",
-          "expect": "pass — approved translation exists"
+          "expect": "pass, approved translation exists"
         },
         {
           "case": "render in pl",
-          "expect": "BLOCK — no approved translation, machine translation refused"
+          "expect": "BLOCK, no approved translation, machine translation refused"
         },
         {
           "case": "render as easy_read",
-          "expect": "BLOCK — validated instruments may not be reworded"
+          "expect": "BLOCK, validated instruments may not be reworded"
         },
         {
           "case": "render as audio in bn",
-          "expect": "pass — channel and format change only, wording unchanged"
+          "expect": "pass, channel and format change only, wording unchanged"
         },
         {
           "case": "render as large_print",
-          "expect": "pass — typesetting only"
+          "expect": "pass, typesetting only"
         }
       ],
       "note": "Self-authored placeholder. Do NOT swap in AHPEQS, FFT or HCAHPS wording in a demo build. The point is to test the lock, not to reproduce a licensed instrument."

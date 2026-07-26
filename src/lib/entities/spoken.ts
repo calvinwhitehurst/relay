@@ -8,7 +8,7 @@
  *
  * A recogniser transcribes what was *said*, and nobody says "colon". The
  * round-trip gate's patterns all expect digits, so without this every entity
- * would come back missing and every audio rendition would block — a gate that
+ * would come back missing and every audio rendition would block, a gate that
  * fails everything is exactly as useless as one that passes everything.
  *
  * The demo adapter hid this by echoing its input. It is the difference between
@@ -127,7 +127,7 @@ const SINGLE_DIGITS = new Set([
  *
  * "oh two oh seven nine four six" is 0207946, not 28. Summing it would produce
  * a number that looks like a number and is not one, which is the worst
- * available failure — the gate would compare it and report a confident
+ * available failure, the gate would compare it and report a confident
  * mismatch about the wrong thing.
  */
 const asDigitSequence = (words: readonly string[]): string | null => {
@@ -154,7 +154,7 @@ const asDigitSequence = (words: readonly string[]): string | null => {
   //
   // The remainder is parsed as a number and appended as written, so
   // "…six zero one hundred" reconstructs 02079460100 rather than summing to
-  // 2900 — a plausible-looking number that is not a phone number at all.
+  // 2900, a plausible-looking number that is not a phone number at all.
   const remainder = runToNumber(words.slice(split))
   if (remainder === null) return null
   return `${digits}${remainder}`
@@ -164,7 +164,7 @@ const asDigitSequence = (words: readonly string[]): string | null => {
  * Rewrite spelled numbers as digits.
  *
  * Deliberately conservative. Where a run does not resolve cleanly it is left as
- * words, and the gate then reports the entity as missing — which is the safe
+ * words, and the gate then reports the entity as missing, which is the safe
  * failure. A gate that guesses at a dose is worse than one that blocks.
  */
 export const spokenToDigits = (text: string): string =>
@@ -211,7 +211,7 @@ export const spokenToDigits = (text: string): string =>
  * Recover clock times, on the *word* form and before anything else.
  *
  * Order matters here and getting it wrong is silent. "two thirty PM" run
- * through a general number parser first becomes 32 — two plus thirty — which is
+ * through a general number parser first becomes 32, two plus thirty, which is
  * a plausible-looking number that means nothing. A clock time is not a sum, so
  * it has to be split before the run collapses.
  *
@@ -267,7 +267,7 @@ export const normaliseSpokenText = (text: string): string =>
     // A bare hour with a meridiem and no minutes: "11 PM" → "11:00 PM".
     //
     // The lookbehind matters. Without it this matches the "00" in an already
-    // recovered "11:00 PM" and produces "11:00:00 PM" — a second pass quietly
+    // recovered "11:00 PM" and produces "11:00:00 PM", a second pass quietly
     // corrupting the output of the first.
     .replace(
       /(?<![:\d])\b([01]?\d|2[0-3])\s*(a\.?m\.?|p\.?m\.?)\b/gi,

@@ -76,7 +76,7 @@ export const toNumeralSystem = (input: string, system: NumeralSystem): string =>
 }
 
 /** Whether a string contains digits from more than one script. A rendition
- *  that mixes numeral systems is a rendering defect, not a style choice — it
+ *  that mixes numeral systems is a rendering defect, not a style choice, it
  *  is also unreadable to the person it was rendered for. */
 export const hasMixedNumerals = (input: string): boolean => {
   const scripts = new Set<string>()

@@ -1,5 +1,5 @@
 /**
- * Findings — causes with owners, not scores.
+ * Findings, causes with owners, not scores.
  *
  * Runs against the generated pack where it can, because suppression holding at
  * n=3 and n=4 and crossing at n=5 is a property of the seeded data rather than

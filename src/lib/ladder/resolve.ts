@@ -3,7 +3,7 @@
  *
  * Orders the permitted channels for a patient from the needs record, filters
  * them by consent and quiet hours, and reports the lock event, recall window
- * and marginal cost of each rung — all read from the blueprint, never
+ * and marginal cost of each rung, all read from the blueprint, never
  * hardcoded.
  *
  * Every rung is returned, including the excluded ones, with the reason it was
@@ -89,7 +89,7 @@ export interface Rung {
   locksAt: Date | null
   correctionMode: string
   marginalCost: string
-  /** True where re-rendering could never fix this rung — the text path for a
+  /** True where re-rendering could never fix this rung, the text path for a
    *  signed language. Rendered greyed and labelled, never silently hidden. */
   reRenderingCannotFix: boolean
 }
@@ -114,11 +114,11 @@ const REASON_WORDS: Record<ExclusionReason, string> = {
   consent_expired: 'Consent has expired',
   quiet_hours: 'Outside the hours you agreed',
   capability_missing: 'This channel cannot carry this message',
-  blocked_by_language_class: 'Blocked — video cannot be used for hands-on interpreting',
-  requires_sight: 'Blocked — this cannot be read without sight',
-  requires_hearing: 'Blocked — this cannot be heard',
+  blocked_by_language_class: 'Blocked, video cannot be used for hands-on interpreting',
+  requires_sight: 'Blocked, this cannot be read without sight',
+  requires_hearing: 'Blocked, this cannot be heard',
   requires_channel_class_change: 'Re-rendering cannot fix this',
-  interpreter_unavailable: 'No interpreter available — supply, not preference',
+  interpreter_unavailable: 'No interpreter available, supply, not preference',
 }
 
 /** Consent scope required per channel. Voice and video are calls; the rest are
@@ -226,7 +226,7 @@ export const resolveLadder = (record: NeedsRecord, options: ResolveOptions): Res
      * level does not produce it. Every text rung is labelled accordingly.
      *
      * For a *tactile* language the reader is deafblind, and braille is not a
-     * failed substitute for speech — it is how they read. Blocking it would be
+     * failed substitute for speech, it is how they read. Blocking it would be
      * the same error in the opposite direction. So only the channels the class
      * explicitly blocks, plus the ones that need hearing, are excluded; the
      * rest rank normally.
@@ -244,7 +244,7 @@ export const resolveLadder = (record: NeedsRecord, options: ResolveOptions): Res
     const exclusionFor = (id: string): ExclusionReason | null => {
       // Supply first. An interpreter channel with no interpreter is unavailable
       // whatever the language class resolves to, and saying so is the honest
-      // answer — Q8 in the risk register asks whether better routing improves
+      // answer, Q8 in the risk register asks whether better routing improves
       // access or merely redistributes a shortage.
       if (options.interpreterAvailable === false && interpreterChannels.has(id)) {
         return 'interpreter_unavailable'
@@ -271,14 +271,14 @@ export const resolveLadder = (record: NeedsRecord, options: ResolveOptions): Res
 
     /**
      * A conversation resolves to the interpreter channel. A one-way letter does
-     * not need one — a deafblind patient reads the braille copy, and booking an
+     * not need one, a deafblind patient reads the braille copy, and booking an
      * in-person interpreter to hand it over would waste the scarcest resource
      * in the system.
      */
     const conversational = payloadType !== 'inform'
     /**
      * A one-way contact prefers a permitted channel the patient can use
-     * unaided — braille for a deafblind reader — and falls back to the
+     * unaided, braille for a deafblind reader, and falls back to the
      * interpreter channel where none exists, which is the BSL case: no text
      * rendition is valid at any reading level, so even a letter goes by video.
      *
@@ -339,7 +339,7 @@ export const resolveLadder = (record: NeedsRecord, options: ResolveOptions): Res
 
 const supportsPayload = (channelId: string, needed: string): boolean => {
   const value = capability(channelId, needed)
-  // A qualified mode is still support — a letter carries ask_structured as
+  // A qualified mode is still support, a letter carries ask_structured as
   // "reply_by_code_or_qr", which is a real if narrow capability.
   return value !== null && value !== false
 }

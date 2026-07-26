@@ -115,9 +115,9 @@ describe('the reconciliation guard', () => {
   })
 
   it('cannot be constructed without a reference', () => {
-    // There is no code path that omits it — `replaces` is required.
+    // There is no code path that omits it, `replaces` is required.
     const { thread } = seeded()
-    // @ts-expect-error — deliberately probing for an optional reference
+    // @ts-expect-error, deliberately probing for an optional reference
     expect(() => supersede(thread, { language: 'en', body: 'x', sentAt: at(30) })).toThrow()
   })
 

@@ -1,5 +1,5 @@
 /**
- * Demo layout — the designer's shell and the four demo controls around every
+ * Demo layout, the designer's shell and the four demo controls around every
  * sandbox screen.
  */
 import type { ReactNode } from 'react'

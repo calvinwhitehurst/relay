@@ -1,9 +1,9 @@
 /**
- * Correction console — walkthrough screen 11. The payoff.
+ * Correction console, walkthrough screen 11. The payoff.
  *
  * Advance the clock and the same code returns a different answer: at T+0 the
  * letter recalls, past the print batch cutoff it does not. The clock is a query
- * parameter so the state is shareable and the whole page is server-rendered —
+ * parameter so the state is shareable and the whole page is server-rendered,
  * there is no client-side clock to drift out of step with the outcome.
  */
 import type { Metadata } from 'next'
@@ -16,7 +16,7 @@ import {
 import styles from './correction.module.css'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'Correction console — Relay' }
+export const metadata: Metadata = { title: 'Correction console, Relay' }
 
 /** Rukhsana's contacts at the moment the mismatch is detected. */
 const T0 = new Date('2026-08-01T09:00:00Z')
@@ -51,7 +51,7 @@ const ICON: Record<CorrectionOutcome, string> = {
 }
 
 const duration = (ms: number | null): string => {
-  if (ms === null) return '—'
+  if (ms === null) return '–'
   if (ms <= 0) return 'closed'
   const hours = Math.floor(ms / 3_600_000)
   const minutes = Math.round((ms % 3_600_000) / 60_000)
@@ -117,7 +117,7 @@ export default async function CorrectionConsole({
         </p>
       </section>
 
-      {/* The clock. A control, not a simulation — it moves the value the
+      {/* The clock. A control, not a simulation, it moves the value the
           resolver reads, and every outcome below is recomputed from it. */}
       <section aria-labelledby="clock">
         <h2 className={styles.h2} id="clock">
@@ -205,7 +205,7 @@ export default async function CorrectionConsole({
         <dl className={styles.meta}>
           <div>
             <dt>Language field</dt>
-            <dd>Bengali — not overwritten</dd>
+            <dd>Bengali, not overwritten</dd>
           </div>
           <div>
             <dt>Written as</dt>
@@ -232,7 +232,7 @@ export default async function CorrectionConsole({
       </ul>
       <p className={styles.note}>
         Every one lands in the append-only audit log. An unrecallable send is recorded, never
-        dropped — that is what makes the failure reportable rather than invisible.
+        dropped, that is what makes the failure reportable rather than invisible.
       </p>
     </div>
   )

@@ -1,7 +1,7 @@
 /**
  * The designer's NurseQueue, ported verbatim from `Figma Build V2`.
  *
- * Unchanged. Its content is placeholder rather than live — see the banner the
+ * Unchanged. Its content is placeholder rather than live, see the banner the
  * route renders above it.
  */
 'use client'
@@ -42,7 +42,7 @@ const ESCALATIONS: Escalation[] = [
     band: 1,
     waitMinutes: 22,
     patient: 'Amara Okafor',
-    reason: 'Wound warmth reported — AI check-in call flagged concern over 24 hours',
+    reason: 'Wound warmth reported, AI check-in call flagged concern over 24 hours',
     assignedTo: 'You',
     acknowledged: false,
     overdue: true,
@@ -65,7 +65,7 @@ const ESCALATIONS: Escalation[] = [
     band: 2,
     waitMinutes: 31,
     patient: 'Bridget Nwosu',
-    reason: 'Unable to understand medication instructions — interpreter needed',
+    reason: 'Unable to understand medication instructions, interpreter needed',
     assignedTo: 'J. Parsons',
     acknowledged: false,
     overdue: false,
@@ -75,7 +75,7 @@ const ESCALATIONS: Escalation[] = [
     band: 3,
     waitMinutes: 118,
     patient: 'Hector Villanueva',
-    reason: 'Did not confirm attendance — third attempt, no response',
+    reason: 'Did not confirm attendance, third attempt, no response',
     assignedTo: 'You',
     acknowledged: true,
     overdue: false,
@@ -85,7 +85,7 @@ const ESCALATIONS: Escalation[] = [
 const BACKLOG = [
   { id: 'b1', patient: 'Suki Patel', reason: 'Pain level 7 reported post-op' },
   { id: 'b2', patient: 'James Fielding', reason: 'Missed medication dose reported' },
-  { id: 'b3', patient: 'Razia Begum', reason: 'Transport not arranged — interpreter session at risk' },
+  { id: 'b3', patient: 'Razia Begum', reason: 'Transport not arranged, interpreter session at risk' },
 ]
 
 const BAND_LABELS: Record<number, { label: string; target: string }> = {
@@ -287,7 +287,7 @@ export default function NurseQueue({ onOpenPatient = () => {} }: NurseQueueProps
                 >
                   <AlertTriangle size={14} color="var(--color-red)" />
                   <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-red)', fontWeight: 'var(--font-weight-semibold)' }}>
-                    Auto-escalated to {e.autoEscalatedTo} at {e.autoEscalatedAt} — target time passed
+                    Auto-escalated to {e.autoEscalatedTo} at {e.autoEscalatedAt}, target time passed
                   </span>
                 </div>
               )}
@@ -426,7 +426,7 @@ export default function NurseQueue({ onOpenPatient = () => {} }: NurseQueueProps
                       Reassign
                     </button>
 
-                    {/* View button — opens patient thread for Amara, plain expand for others */}
+                    {/* View button, opens patient thread for Amara, plain expand for others */}
                     {isAmara ? (
                       <button
                         onClick={onOpenPatient}
@@ -532,7 +532,7 @@ export default function NurseQueue({ onOpenPatient = () => {} }: NurseQueueProps
           }}
         >
           <span style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', fontSize: 'var(--font-size-sm)', fontWeight: 'var(--font-weight-semibold)', color: 'var(--color-grey-700)' }}>
-            Backlog — outcome logging needed
+            Backlog, outcome logging needed
             <span
               style={{
                 background: 'var(--color-grey-100)',

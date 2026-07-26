@@ -17,7 +17,7 @@ const OUT = join(process.cwd(), 'out')
 export class FixturePackMissing extends Error {
   constructor(file: string) {
     super(
-      `${file} is missing from out/. The synthetic pack is generated, not committed — ` +
+      `${file} is missing from out/. The synthetic pack is generated, not committed, ` +
         'run `npm run fixtures` first.',
     )
     this.name = 'FixturePackMissing'
@@ -81,7 +81,7 @@ export const loadThemes = (): { themes: ThemeDefinition[]; observations: ThemeOb
  * ASR samples for the fairness apparatus.
  *
  * Built from responses that carry a confidence, joined to their patient's
- * cohort labels. There is no ground truth in the pack — deliberately — so the
+ * cohort labels. There is no ground truth in the pack, deliberately, so the
  * panel reports a proxy and says so.
  */
 export const loadUtterances = (): UtteranceSample[] => {
@@ -142,7 +142,7 @@ export const loadLanguageResponse = (): LanguageResponseRow[] => {
     .map(([language, bucket]) => {
       const suppressed = bucket.eligible < SUPPRESSION_THRESHOLD
       // A cohort that responded through no instrument at all is not a low
-      // score — there is nothing measured. A hatched bar is visually a bar and
+      // score, there is nothing measured. A hatched bar is visually a bar and
       // must never be read as a value, so it carries none.
       const unmeasurable = !suppressed && bucket.responded === 0
       return {
@@ -156,9 +156,9 @@ export const loadLanguageResponse = (): LanguageResponseRow[] => {
         suppressed,
         unmeasurable,
         word: suppressed
-          ? `Suppressed — fewer than ${SUPPRESSION_THRESHOLD} patients`
+          ? `Suppressed, fewer than ${SUPPRESSION_THRESHOLD} patients`
           : unmeasurable
-            ? 'Suppressed — data unmeasurable'
+            ? 'Suppressed, data unmeasurable'
             : `${Math.round((1000 * bucket.responded) / bucket.eligible) / 10}%`,
       }
     })

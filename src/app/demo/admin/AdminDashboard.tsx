@@ -6,7 +6,7 @@
  * interpretation of it. Only the data changed: the constants she hardcoded now
  * arrive as props, computed from Postgres.
  *
- * When she re-exports, re-copy this file and re-apply the same two edits — the
+ * When she re-exports, re-copy this file and re-apply the same two edits, the
  * props signature, and deleting the constants below it.
  */
 'use client'
@@ -80,7 +80,7 @@ function StatusPill({ status }: { status: string }) {
   }
   // noUncheckedIndexedAccess: an unmapped status must not crash the screen,
   // and falling back to Open would mislabel it. Unassigned is the honest
-  // default — an unrecognised status has no owner we can vouch for.
+  // default, an unrecognised status has no owner we can vouch for.
   const { bg, color, icon } = map[status] ?? map.Unassigned!
   return (
     <span
@@ -178,7 +178,7 @@ export default function AdminDashboard({
             }}
           >
             <Download size={14} />
-            Export — PDF or CSV
+            Export, PDF or CSV
           </button>
         </div>
       </div>
@@ -197,7 +197,7 @@ export default function AdminDashboard({
         {(
           [
             { id: 'reach' as Tab, label: 'Reach chain', icon: <BarChart2 size={14} /> },
-            { id: 'fairness' as Tab, label: 'Fairness — the apparatus', icon: <Eye size={14} /> },
+            { id: 'fairness' as Tab, label: 'Fairness: the apparatus', icon: <Eye size={14} /> },
             { id: 'findings' as Tab, label: `Findings (${FINDINGS.length})`, icon: <Flag size={14} /> },
           ]
         ).map((tab) => (
@@ -248,7 +248,7 @@ export default function AdminDashboard({
             >
               <Info size={16} color="var(--color-nhs-blue)" style={{ marginTop: '1px', flexShrink: 0 }} />
               <p style={{ margin: 0, fontSize: 'var(--font-size-sm)', color: 'var(--color-grey-700)', lineHeight: 'var(--line-height-relaxed)' }}>
-                These are four conceptually distinct counts, not one percentage. A single percentage hides where in the join patients were lost. The needs_record and send_log are joined on patient_id — any mismatch appears here.
+                These are four conceptually distinct counts, not one percentage. A single percentage hides where in the join patients were lost. The needs_record and send_log are joined on patient_id, any mismatch appears here.
               </p>
             </div>
 
@@ -322,7 +322,7 @@ export default function AdminDashboard({
                 ))}
               </div>
               <p style={{ margin: 'var(--space-3) 0 0', fontSize: 'var(--font-size-xs)', color: 'var(--color-grey-500)', fontStyle: 'italic' }}>
-                Every count is clickable — click to see individual records behind it.
+                Every count is clickable, click to see individual records behind it.
               </p>
             </div>
 
@@ -373,7 +373,7 @@ export default function AdminDashboard({
             {/* Cohort breakdown table */}
             <div>
               <h2 style={{ margin: '0 0 var(--space-3)', fontSize: 'var(--font-size-md)', fontWeight: 'var(--font-weight-semibold)', color: 'var(--color-grey-900)' }}>
-                Reach by patient group — six largest need cohorts
+                Reach by patient group, six largest need cohorts
               </h2>
               <div
                 style={{
@@ -419,10 +419,10 @@ export default function AdminDashboard({
                         {noData && <AlertTriangle size={13} color="var(--color-amber)" />}
                         {row.group}
                       </span>
-                      <span style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-grey-900)' }}>{noData ? '—' : row.flagged}</span>
-                      <span style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-grey-900)' }}>{noData ? '—' : row.sent}</span>
-                      <span style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-grey-900)' }}>{noData ? '—' : row.match}</span>
-                      <span style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-grey-900)' }}>{noData ? '—' : row.reached}</span>
+                      <span style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-grey-900)' }}>{noData ? '–' : row.flagged}</span>
+                      <span style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-grey-900)' }}>{noData ? '–' : row.sent}</span>
+                      <span style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-grey-900)' }}>{noData ? '–' : row.match}</span>
+                      <span style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-grey-900)' }}>{noData ? '–' : row.reached}</span>
                       <ReachPct pct={row.pct} />
                     </div>
                   )
@@ -439,7 +439,7 @@ export default function AdminDashboard({
                 >
                   <Info size={13} color="var(--color-grey-400)" />
                   <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-grey-500)', fontStyle: 'italic' }}>
-                    11 further cohorts — fewer than 5 patients each — suppressed to protect identifiability
+                    11 further cohorts, fewer than 5 patients each, suppressed to protect identifiability
                   </span>
                 </div>
               </div>
@@ -547,7 +547,7 @@ export default function AdminDashboard({
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-1)' }}>
                       <div style={{ width: '16px', height: '10px', backgroundImage: 'repeating-linear-gradient(45deg, var(--color-grey-300) 0px, var(--color-grey-300) 2px, var(--color-grey-100) 2px, var(--color-grey-100) 8px)', borderRadius: '2px' }} />
-                      <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-grey-500)' }}>Not yet measurable — fewer than 5 patients</span>
+                      <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-grey-500)' }}>Not yet measurable, fewer than 5 patients</span>
                     </div>
                   </div>
                 </div>
@@ -555,7 +555,7 @@ export default function AdminDashboard({
                 {/* 5 access criteria */}
                 <div>
                   <h2 style={{ margin: '0 0 var(--space-3)', fontSize: 'var(--font-size-md)', fontWeight: 'var(--font-weight-semibold)', color: 'var(--color-grey-900)' }}>
-                    Five access criteria — what is and is not measured
+                    Five access criteria, what is and is not measured
                   </h2>
                   <div
                     style={{
@@ -597,7 +597,7 @@ export default function AdminDashboard({
                         <span style={{ fontSize: 'var(--font-size-sm)', fontWeight: 'var(--font-weight-semibold)', color: 'var(--color-grey-900)' }}>{row.label}</span>
                         <span style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-grey-700)' }}>{row.measures}</span>
                         <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-grey-500)', fontStyle: row.caveat ? 'italic' : 'normal' }}>
-                          {row.caveat ?? '—'}
+                          {row.caveat ?? '–'}
                         </span>
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: 'var(--font-size-xs)', color: 'var(--color-green)', fontWeight: 'var(--font-weight-semibold)' }}>
                           <CheckCircle2 size={12} />
@@ -676,7 +676,7 @@ export default function AdminDashboard({
                         {row.gap === 0 ? 'Baseline' : `${row.gap}pp`}
                       </span>
                       <span style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-grey-700)' }}>
-                        {row.alert ? 'Unassigned' : '—'}
+                        {row.alert ? 'Unassigned' : '–'}
                       </span>
                     </div>
                   ))}
@@ -718,7 +718,7 @@ export default function AdminDashboard({
                   >
                     <AlertTriangle size={14} color="var(--color-amber)" />
                     <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-amber)', fontWeight: 'var(--font-weight-semibold)' }}>
-                      No owner assigned — this finding will not be actioned until one is set. Unassigned for 21+ days.
+                      No owner assigned, this finding will not be actioned until one is set. Unassigned for 21+ days.
                     </span>
                   </div>
                 )}

@@ -1,5 +1,5 @@
 /**
- * Rendition viewer and safety gate — walkthrough screens 4 and 5.
+ * Rendition viewer and safety gate, walkthrough screens 4 and 5.
  *
  * The credibility beat. Everything here is produced by running the real
  * pipeline at request time: renditions are rendered, gated and either released
@@ -18,7 +18,7 @@ import styles from './renditions.module.css'
 
 export const dynamic = 'force-dynamic'
 
-export const metadata: Metadata = { title: 'Renditions and the safety gate — Relay' }
+export const metadata: Metadata = { title: 'Renditions and the safety gate, Relay' }
 
 interface Job {
   target: RenditionTarget
@@ -78,7 +78,7 @@ export default async function RenditionsPage() {
       <h1 className={styles.h1}>Renditions and the safety gate</h1>
       <p className={styles.lede}>
         One payload, {JOBS.length} attempted renditions. Generation is model-based; validation never
-        is. Hover or focus any highlighted value to see it in every rendition at once — the match is
+        is. Hover or focus any highlighted value to see it in every rendition at once, the match is
         by entity id, not by text, because an Urdu rendition and its English source share no digits.
       </p>
 
@@ -86,7 +86,7 @@ export default async function RenditionsPage() {
         <UnverifiedTranslation languages={['Urdu', 'Polish', 'Somali', 'Punjabi']} />
       </div>
 
-      {/* The strip's cards are h3, so it needs its own h2 — a skipped level is
+      {/* The strip's cards are h3, so it needs its own h2, a skipped level is
           a broken outline for anyone navigating by heading. */}
       <h2 className={styles.h2} id="renditions">
         Renditions

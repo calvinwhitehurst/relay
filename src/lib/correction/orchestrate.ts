@@ -54,7 +54,7 @@ export interface ResolvedContact {
   /** Every state carries a word. Never colour alone, and never a bare code. */
   word: string
   lockEvent: string
-  /** Null where the channel has no window — a live session, or a channel that
+  /** Null where the channel has no window, a live session, or a channel that
    *  locks the instant it dispatches. */
   locksAt: Date | null
   windowRemainingMs: number | null
@@ -113,10 +113,10 @@ export interface CorrectionResult {
 const WORDS: Record<CorrectionOutcome, string> = {
   corrected_in_session: 'Corrected in session',
   recalled: 'Recalled',
-  superseded: 'Superseded — replaces the earlier contact',
-  unrecallable: 'Unrecallable — past the print batch cutoff',
+  superseded: 'Superseded, replaces the earlier contact',
+  unrecallable: 'Unrecallable, past the print batch cutoff',
   rebooking_required: 'Rebooking required',
-  held: 'Held — blocked before dispatch',
+  held: 'Held, blocked before dispatch',
 }
 
 /** Arrival lag per channel, for the cost of a physical reissue. */
@@ -178,7 +178,7 @@ export const resolveCorrection = (input: CorrectionInput): CorrectionResult => {
 
   for (const resolved of contacts) {
     if (resolved.outcome === 'unrecallable') {
-      // Never dropped from the audit trail — guards.no_silent_discard.
+      // Never dropped from the audit trail, guards.no_silent_discard.
       events.push('UNRECALLABLE_SEND', 'REISSUE_REQUIRED')
     } else if (resolved.outcome !== 'held') {
       events.push('CORRECTION_APPLIED')
@@ -200,7 +200,7 @@ export const resolveCorrection = (input: CorrectionInput): CorrectionResult => {
         }
       : {
           action: 'written_provisional',
-          word: 'Provisional — awaiting confirmation',
+          word: 'Provisional, awaiting confirmation',
           requiresAssertion: true,
           why:
             'A single detected utterance is weak evidence about a person. A daughter may have ' +
@@ -235,7 +235,7 @@ const resolveOne = (
     marginalCost: m.marginal_cost,
     correctionMode: m.correction_mode,
     arrivalLagDays: ARRIVAL_LAG_DAYS[contact.channel] ?? null,
-    // guards.safety_gate_still_applies — urgency does not bypass entity fidelity.
+    // guards.safety_gate_still_applies, urgency does not bypass entity fidelity.
     requiresGate: true,
     requiresReview: reviewFormats.has(contact.format ?? ''),
   }
@@ -293,7 +293,7 @@ const resolveOne = (
         `${m.lock_event} has passed. The contact is on its way and cannot be pulled back. ` +
           `Reissue costs ${m.marginal_cost} and arrives in ${ARRIVAL_LAG_DAYS[contact.channel] ?? '?'} days.`,
         {
-          // guards.budget_guard — a high or very high cost reissue needs a
+          // guards.budget_guard, a high or very high cost reissue needs a
           // named approver.
           approverRequired: m.marginal_cost === 'high' || m.marginal_cost === 'very_high',
         },
@@ -304,7 +304,7 @@ const resolveOne = (
       return outcome(
         'superseded',
         'Nothing can be unsent. The superseding message opens by naming and voiding the earlier ' +
-          'one, in the corrected language — two unexplained appointment letters are a worse ' +
+          'one, in the corrected language, two unexplained appointment letters are a worse ' +
           'failure than one wrong-language letter.',
       )
 

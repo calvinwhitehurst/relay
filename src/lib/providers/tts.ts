@@ -1,7 +1,7 @@
 /**
  * Text to speech. ElevenLabs is the default for speech.
  *
- * STUBBED — no SDK calls yet. See docs/stubbed.md.
+ * STUBBED, no SDK calls yet. See docs/stubbed.md.
  */
 import { AdapterNotImplemented, type SpeechRequest, type SpeechResult, type TtsAdapter } from './types'
 

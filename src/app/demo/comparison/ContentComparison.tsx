@@ -42,7 +42,7 @@ export default function ContentComparison({ MESSAGE_VERSIONS }: { MESSAGE_VERSIO
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 'var(--space-4)', flexWrap: 'wrap' }}>
           <div>
             <h1 style={{ margin: 0, fontSize: 'var(--font-size-2xl)', fontWeight: 'var(--font-weight-bold)', color: 'var(--color-grey-900)', lineHeight: 'var(--line-height-tight)' }}>
-              Appointment letter — eye surgery
+              Appointment letter, eye surgery
             </h1>
             <p style={{ margin: 'var(--space-1) 0 0', fontSize: 'var(--font-size-sm)', color: 'var(--color-grey-500)' }}>
               Payload ID: #7742 · 5 versions · Created 24 Jul 2026
@@ -95,7 +95,7 @@ export default function ContentComparison({ MESSAGE_VERSIONS }: { MESSAGE_VERSIO
         >
           <ShieldCheck size={16} color="var(--color-green)" />
           <p style={{ margin: 0, fontSize: 'var(--font-size-sm)', color: 'var(--color-grey-900)' }}>
-            <strong>Critical details automatically verified as identical across all versions:</strong> date (Tue 12 Aug), time (7:30am), location (Day Surgery Unit, Level 2, St. Thomas's Hospital), telephone (020 7188 7188). Your job is to review tone, warmth, and clarity — not to fact-check.
+            <strong>Critical details automatically verified as identical across all versions:</strong> date (Tue 12 Aug), time (7:30am), location (Day Surgery Unit, Level 2, St. Thomas's Hospital), telephone (020 7188 7188). Your job is to review tone, warmth, and clarity, not to fact-check.
           </p>
         </div>
       </div>
@@ -188,7 +188,7 @@ export default function ContentComparison({ MESSAGE_VERSIONS }: { MESSAGE_VERSIO
                 {flagging === v.key && (
                   <div style={{ padding: 'var(--space-3) var(--space-4)', borderBottom: `var(--border-width-sm) solid var(--border-color-default)`, background: 'var(--color-amber-light)' }}>
                     <p style={{ margin: '0 0 var(--space-2)', fontSize: 'var(--font-size-xs)', fontWeight: 'var(--font-weight-semibold)', color: 'var(--color-grey-900)' }}>
-                      Flag for review — note what needs improving:
+                      Flag for review, note what needs improving:
                     </p>
                     <textarea
                       value={commentDraft}

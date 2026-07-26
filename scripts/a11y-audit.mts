@@ -38,7 +38,7 @@ const attr = (tag: string, name: string): string | null =>
 /**
  * Text between an opening tag and the next matching close.
  *
- * Approximate — it does not handle nesting of the same element. That is fine
+ * Approximate, it does not handle nesting of the same element. That is fine
  * for what this checks, which is whether an accessible name exists at all.
  */
 const innerText = (html: string, openTag: string, name: string): string => {
@@ -71,7 +71,7 @@ const audit = (route: string, raw: string): Finding[] => {
   if (!/<main\b/i.test(html)) add('landmark', 'no <main>')
   if (!/<h1\b/i.test(html)) add('heading', 'no <h1>')
   const h1s = tags(html, 'h1').length
-  if (h1s > 1) add('heading', `${h1s} <h1> elements — a page has one`)
+  if (h1s > 1) add('heading', `${h1s} <h1> elements, a page has one`)
   if (!/<html[^>]*lang="[a-z]{2}/i.test(html)) add('lang', 'no lang on <html>')
   if (!/skip-link|Skip to main/i.test(html)) add('skip-link', 'no skip link')
 

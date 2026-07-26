@@ -2,8 +2,8 @@
  * The v0 fixture letter (docs/decisions.md D9).
  *
  * An appointment and preparation letter, because it carries every entity class
- * the gate checks — a date, a time, a location, a dose, a quantity and a phone
- * number — and because the persona set and the 60-second film both put the
+ * the gate checks, a date, a time, a location, a dose, a quantity and a phone
+ * number, and because the persona set and the 60-second film both put the
  * hero patient on a pre-operative pathway.
  *
  * Everything is visibly synthetic. No plausible NHS number, no real trust name.
@@ -51,7 +51,7 @@ export const APPOINTMENT_LETTER: Payload = {
         pl: 'lek rozrzedzający krew',
         so: 'dawada dhiigga khafiifisa',
         // Punjabi is deliberately absent. A term with no approved translation
-        // is not free-translated — the rendition blocks and routes to a human.
+        // is not free-translated, the rendition blocks and routes to a human.
         // This is the guard being visible rather than theoretical.
       },
     },

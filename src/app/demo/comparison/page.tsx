@@ -1,5 +1,5 @@
 /**
- * Content comparison — the designer's screen, fed by the rendition pipeline.
+ * Content comparison, the designer's screen, fed by the rendition pipeline.
  *
  * The versions are not transcribed. Each one is rendered from the same payload
  * at request time, which is the claim the screen exists to make: one authored
@@ -13,7 +13,7 @@ import { APPOINTMENT_LETTER } from '@/lib/fixtures/appointment-letter'
 import type { RenditionTarget } from '@/lib/rendition/render'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'Content comparison — Relay' }
+export const metadata: Metadata = { title: 'Content comparison, Relay' }
 
 const VERSIONS: { key: string; label: string; lang: string; target: RenditionTarget }[] = [
   { key: 'plain', label: 'Plain language', lang: 'en', target: 'plain_language' },

@@ -1,7 +1,7 @@
 /**
  * The designer's ResearcherBuilder, ported verbatim from `Figma Build V2`.
  *
- * Unchanged. Its content is placeholder rather than live — see the banner the
+ * Unchanged. Its content is placeholder rather than live, see the banner the
  * route renders above it.
  */
 'use client'
@@ -30,7 +30,7 @@ import {
 const COHORT_COUNTS = [
   { n: 746, label: 'On post-operative wound care pathway', sublabel: null },
   { n: 746, label: 'Meet clinical and capability criteria', sublabel: null },
-  { n: 570, label: 'Consented to research contact', sublabel: '176 removed — care contact only' },
+  { n: 570, label: 'Consented to research contact', sublabel: '176 removed, care contact only' },
   { n: 493, label: 'Can be sent an approved rendition', sublabel: '77 eligible and consented but unserved' },
 ]
 
@@ -70,7 +70,7 @@ const CRITERIA_DATA: Criterion[] = [
     type: 'capability',
     state: 'not-applied',
     impact: '175 patients would be removed if applied',
-    warning: 'Most common and damaging exclusion criterion in published trials. Not applied — multilingual renditions used instead.',
+    warning: 'Most common and damaging exclusion criterion in published trials. Not applied, multilingual renditions used instead.',
     dangerous: true,
   },
   {
@@ -79,7 +79,7 @@ const CRITERIA_DATA: Criterion[] = [
     type: 'capability',
     state: 'not-applied',
     impact: '43 patients need braille, audio, or interpreter',
-    warning: 'Not applied — alternative channels used to reach these patients.',
+    warning: 'Not applied, alternative channels used to reach these patients.',
     dangerous: true,
   },
 ]
@@ -96,15 +96,15 @@ interface RenditionRow {
 }
 
 const RENDITIONS: RenditionRow[] = [
-  { lang: 'English', patients: 429, status: 'ready', detail: 'All formats approved — standard, easy read, large print, audio, braille' },
+  { lang: 'English', patients: 429, status: 'ready', detail: 'All formats approved, standard, easy read, large print, audio, braille' },
   { lang: 'Bengali', patients: 71, status: 'blocked', detail: 'Easy read: no approved translation of validated instrument' },
   { lang: 'Urdu', patients: 30, status: 'blocked', detail: 'Easy read: no approved translation of validated instrument' },
   { lang: 'Polish', patients: 14, status: 'ready', detail: 'Standard approved' },
   { lang: 'Romanian', patients: 11, status: 'blocked', detail: 'No approved translation of validated instrument' },
-  { lang: 'British Sign Language', patients: 19, status: 'partial', detail: 'Interpreter routing needed — 3 registered, booking not raised' },
-  { lang: 'Language not recorded', patients: 142, status: 'note', detail: 'Default English — no communication need recorded (not blocking)' },
-  { lang: 'Somali', patients: null, status: 'suppressed', detail: 'Fewer than 5 patients — suppressed' },
-  { lang: '11 further languages', patients: 26, status: 'blocked', detail: 'No approved translations — 37 patients affected across all' },
+  { lang: 'British Sign Language', patients: 19, status: 'partial', detail: 'Interpreter routing needed, 3 registered, booking not raised' },
+  { lang: 'Language not recorded', patients: 142, status: 'note', detail: 'Default English, no communication need recorded (not blocking)' },
+  { lang: 'Somali', patients: null, status: 'suppressed', detail: 'Fewer than 5 patients, suppressed' },
+  { lang: '11 further languages', patients: 26, status: 'blocked', detail: 'No approved translations, 37 patients affected across all' },
 ]
 
 // ── Pre-launch gate ───────────────────────────────────────────────────────────
@@ -119,19 +119,19 @@ const GATE_BLOCKERS = [
   {
     id: 'b2',
     label: 'Romanian + 11 further languages',
-    detail: 'No approved translations — 37 patients affected',
+    detail: 'No approved translations, 37 patients affected',
     patients: 37,
   },
   {
     id: 'b3',
-    label: 'British Sign Language — interpreter booking',
+    label: 'British Sign Language, interpreter booking',
     detail: '19 patients need interpreter routing. 3 interpreters registered but no booking raised.',
     patients: 19,
   },
   {
     id: 'b4',
     label: 'English easy read',
-    detail: 'Awaiting human approval — cannot be sent in draft status',
+    detail: 'Awaiting human approval, cannot be sent in draft status',
     patients: null,
   },
 ]
@@ -153,7 +153,7 @@ const QUESTIONS = [
     text: 'Have you noticed any redness, swelling, or warmth around the wound in the last 24 hours?',
     locked: true,
     senseFlag: true,
-    senseFlagNote: 'Requires sight — substitute recorded for low vision and blind patients.',
+    senseFlagNote: 'Requires sight, substitute recorded for low vision and blind patients.',
     renditionsReady: true,
   },
   {
@@ -233,7 +233,7 @@ export default function ResearcherBuilder() {
       >
         <FlaskConical size={14} color="rgba(255,255,255,0.7)" />
         <span style={{ fontSize: 'var(--font-size-xs)', color: 'rgba(255,255,255,0.85)', fontFamily: 'var(--font-family-base)' }}>
-          Coming soon — in development. This screen is a design concept, not a live feature.
+          Coming soon, in development. This screen is a design concept, not a live feature.
         </span>
       </div>
 
@@ -283,7 +283,7 @@ export default function ResearcherBuilder() {
             }}
           >
             {hasBlockers ? <XCircle size={14} /> : <CheckCircle2 size={14} />}
-            {hasBlockers ? `Launch disabled — ${GATE_BLOCKERS.length} blockers` : 'Launch instrument'}
+            {hasBlockers ? `Launch disabled, ${GATE_BLOCKERS.length} blockers` : 'Launch instrument'}
           </button>
         </div>
       </div>
@@ -352,7 +352,7 @@ export default function ResearcherBuilder() {
             >
               <Info size={16} color="var(--color-purple)" style={{ marginTop: '1px', flexShrink: 0 }} />
               <p style={{ margin: 0, fontSize: 'var(--font-size-sm)', color: 'var(--color-grey-700)', lineHeight: 'var(--line-height-relaxed)' }}>
-                Counts recompute live as criteria change. Count 4 is smaller than Count 3 because some consented patients cannot yet be reached — renditions for their language or format are still blocked.
+                Counts recompute live as criteria change. Count 4 is smaller than Count 3 because some consented patients cannot yet be reached, renditions for their language or format are still blocked.
               </p>
             </div>
 
@@ -518,7 +518,7 @@ export default function ResearcherBuilder() {
               )}
             </div>
 
-            {/* Capability criteria — with warning */}
+            {/* Capability criteria, with warning */}
             <div>
               <div
                 style={{
@@ -532,7 +532,7 @@ export default function ResearcherBuilder() {
               >
                 <AlertTriangle size={14} color="white" />
                 <span style={{ fontSize: 'var(--font-size-sm)', fontWeight: 'var(--font-weight-semibold)', color: 'white', fontFamily: 'var(--font-family-base)' }}>
-                  Capability criteria — high-risk exclusions
+                  Capability criteria, high-risk exclusions
                 </span>
               </div>
               <div
@@ -551,7 +551,7 @@ export default function ResearcherBuilder() {
                   }}
                 >
                   <p style={{ margin: 0, fontSize: 'var(--font-size-xs)', color: 'var(--color-red)', lineHeight: 'var(--line-height-relaxed)', fontWeight: 'var(--font-weight-medium)' }}>
-                    These are the most common and damaging exclusion criteria in published trials. They systematically exclude patients with access needs — the very group this instrument is designed to reach. Neither is applied here.
+                    These are the most common and damaging exclusion criteria in published trials. They systematically exclude patients with access needs, the very group this instrument is designed to reach. Neither is applied here.
                   </p>
                 </div>
                 {CRITERIA_DATA.filter((c) => c.type === 'capability').map((c, i) => (
@@ -606,7 +606,7 @@ export default function ResearcherBuilder() {
                 }}
               >
                 <span style={{ fontSize: 'var(--font-size-sm)', fontWeight: 'var(--font-weight-semibold)', color: 'var(--color-grey-700)' }}>
-                  Exclusion ledger — every patient removed, tracked
+                  Exclusion ledger, every patient removed, tracked
                 </span>
                 {exclusionOpen ? <ChevronUp size={16} color="var(--color-grey-500)" /> : <ChevronDown size={16} color="var(--color-grey-500)" />}
               </button>
@@ -647,7 +647,7 @@ export default function ResearcherBuilder() {
                   >
                     <span style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-grey-900)' }}>Research contact consent</span>
                     <span style={{ fontSize: 'var(--font-size-sm)', fontWeight: 'var(--font-weight-bold)', color: 'var(--color-red)' }}>176</span>
-                    <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-grey-700)' }}>Consented to care contact only — not research</span>
+                    <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-grey-700)' }}>Consented to care contact only, not research</span>
                   </div>
                   <div
                     style={{
@@ -657,7 +657,7 @@ export default function ResearcherBuilder() {
                     }}
                   >
                     <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-grey-500)', fontStyle: 'italic' }}>
-                      Capability criteria not applied — no patients removed on those grounds
+                      Capability criteria not applied, no patients removed on those grounds
                     </span>
                   </div>
                 </div>
@@ -681,7 +681,7 @@ export default function ResearcherBuilder() {
               <div style={{ padding: 'var(--space-4) var(--space-5)', display: 'flex', alignItems: 'center', gap: 'var(--space-2)', borderBottom: `var(--border-width-sm) solid var(--color-red)` }}>
                 <XCircle size={16} color="var(--color-red)" />
                 <span style={{ fontSize: 'var(--font-size-sm)', fontWeight: 'var(--font-weight-bold)', color: 'var(--color-red)' }}>
-                  Pre-launch gate — {GATE_BLOCKERS.length} blockers must be resolved before launch
+                  Pre-launch gate, {GATE_BLOCKERS.length} blockers must be resolved before launch
                 </span>
               </div>
               <div style={{ padding: 'var(--space-3) var(--space-5)', display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
@@ -802,7 +802,7 @@ export default function ResearcherBuilder() {
                   Two things this screen does not resolve
                 </p>
                 <p style={{ margin: 'var(--space-1) 0 0', fontSize: 'var(--font-size-xs)', color: 'var(--color-grey-700)', lineHeight: 'var(--line-height-relaxed)' }}>
-                  1. Licensing is not modelled — many validated instruments require permission to reproduce or translate. AHPEQS licensing not confirmed.<br />
+                  1. Licensing is not modelled, many validated instruments require permission to reproduce or translate. AHPEQS licensing not confirmed.<br />
                   2. The pre-launch gate may be resented by researchers under deadline pressure. Escalation path not yet defined.
                 </p>
               </div>
@@ -847,7 +847,7 @@ export default function ResearcherBuilder() {
                   }}
                 >
                   <Lock size={11} />
-                  Wording locked — format, language and channel can vary
+                  Wording locked, format, language and channel can vary
                 </div>
               </div>
             </div>
@@ -868,7 +868,7 @@ export default function ResearcherBuilder() {
               >
                 <div style={{ padding: 'var(--space-3) var(--space-4)', borderBottom: `var(--border-width-sm) solid var(--border-color-default)`, background: 'var(--color-grey-50)' }}>
                   <span style={{ fontSize: 'var(--font-size-xs)', fontWeight: 'var(--font-weight-semibold)', color: 'var(--color-grey-500)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                    Questions — showing 3 of 12
+                    Questions, showing 3 of 12
                   </span>
                 </div>
                 {QUESTIONS.map((q, i) => (
@@ -940,7 +940,7 @@ export default function ResearcherBuilder() {
                         )}
                         {q.senseFlag && (
                           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontSize: 'var(--font-size-xs)', color: 'var(--color-amber)', background: 'var(--color-amber-light)', padding: '2px 8px', borderRadius: 'var(--radius-full)', fontWeight: 'var(--font-weight-semibold)' }}>
-                            <AlertTriangle size={11} /> Requires sight — substitute recorded
+                            <AlertTriangle size={11} /> Requires sight, substitute recorded
                           </span>
                         )}
                       </div>
@@ -977,7 +977,7 @@ export default function ResearcherBuilder() {
                         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--space-2)', padding: 'var(--space-2) var(--space-3)', background: 'var(--color-grey-50)', borderRadius: 'var(--radius-md)' }}>
                           <Lock size={12} color="var(--color-grey-400)" style={{ marginTop: '1px', flexShrink: 0 }} />
                           <p style={{ margin: 0, fontSize: 'var(--font-size-xs)', color: 'var(--color-grey-500)', lineHeight: 'var(--line-height-snug)' }}>
-                            This question is locked and validated. Wording cannot be edited or auto-translated — only format, language, and channel can vary.
+                            This question is locked and validated. Wording cannot be edited or auto-translated, only format, language, and channel can vary.
                           </p>
                         </div>
                       )}
@@ -1021,7 +1021,7 @@ export default function ResearcherBuilder() {
                           {[
                             { label: 'Plain text', icon: <FileText size={14} />, content: q.text, ready: true },
                             { label: 'Easy read', icon: <CheckCircle2 size={14} />, content: q.renditionsReady ? q.text : null, ready: q.renditionsReady },
-                            { label: 'Audio — transcript', icon: <Headphones size={14} />, content: q.renditionsReady ? q.text : null, ready: q.renditionsReady },
+                            { label: 'Audio, transcript', icon: <Headphones size={14} />, content: q.renditionsReady ? q.text : null, ready: q.renditionsReady },
                             { label: 'Bengali translation', icon: <Languages size={14} />, content: q.renditionsReady ? q.text : null, ready: q.renditionsReady },
                           ].map((col, ci) => (
                             <div
@@ -1039,7 +1039,7 @@ export default function ResearcherBuilder() {
                                 <p style={{ margin: 0, fontSize: 'var(--font-size-xs)', color: 'var(--color-grey-700)', lineHeight: 'var(--line-height-relaxed)' }}>{col.content}</p>
                               ) : (
                                 <p style={{ margin: 0, fontSize: 'var(--font-size-xs)', color: 'var(--color-amber)', fontStyle: 'italic', lineHeight: 'var(--line-height-snug)' }}>
-                                  ⚠ No rendition yet — required before launch.
+                                  ⚠ No rendition yet, required before launch.
                                 </p>
                               )}
                             </div>

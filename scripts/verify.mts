@@ -156,12 +156,12 @@ const main = async () => {
      * gate_block is counted rather than matched.
      *
      * The easy read always goes through the drifting rewriter, so a block is
-     * always on the screen — that is the planted failure and it is meant to be
+     * always on the screen, that is the planted failure and it is meant to be
      * there. The fault drifts every rendition, so what changes is how many
      * block, not whether any do.
      */
     const blocks = async () =>
-      ((await text('/demo/renditions')).match(/Blocked — needs review/g) ?? []).length
+      ((await text('/demo/renditions')).match(/Blocked, needs review/g) ?? []).length
     await setFaults([])
     const baseline = await blocks()
     await setFaults(['gate_block'])

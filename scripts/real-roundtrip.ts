@@ -21,7 +21,7 @@ const red = (s: string) => `\x1b[31m${s}\x1b[0m`
 const dim = (s: string) => `\x1b[2m${s}\x1b[0m`
 
 const main = async () => {
-  console.log(`\n\x1b[1mReal round-trip — ElevenLabs eleven_v3 → Scribe v2\x1b[0m\n${'─'.repeat(76)}`)
+  console.log(`\n\x1b[1mReal round-trip, ElevenLabs eleven_v3 → Scribe v2\x1b[0m\n${'─'.repeat(76)}`)
 
   const outcome = await runRendition(APPOINTMENT_LETTER, {
     target: 'audio',

@@ -1,7 +1,7 @@
 /**
  * The designer's AppointmentLetter, ported verbatim from `Figma Build V2`.
  *
- * Unchanged. Its content is placeholder rather than live — see the banner the
+ * Unchanged. Its content is placeholder rather than live, see the banner the
  * route renders above it.
  */
 'use client'
@@ -65,7 +65,7 @@ function LetterNormal() {
         </div>
       </div>
 
-      {/* Key information — large print, leading content */}
+      {/* Key information, large print, leading content */}
       <div
         style={{
           background: 'var(--color-grey-50)',
@@ -247,7 +247,7 @@ function LetterCorrection() {
         </div>
       </div>
 
-      {/* Correction notice — must come first */}
+      {/* Correction notice, must come first */}
       <div
         style={{
           background: 'var(--color-red-light)',
@@ -368,7 +368,7 @@ export default function AppointmentLetter() {
             Relay · Patient-facing · Letter
           </p>
           <h1 style={{ margin: 0, fontSize: 'var(--font-size-2xl)', fontWeight: 'var(--font-weight-bold)', color: 'var(--color-grey-900)' }}>
-            Appointment letter — Bengali, large print
+            Appointment letter, Bengali, large print
           </h1>
           <p style={{ margin: 'var(--space-1) 0 0', fontSize: 'var(--font-size-sm)', color: 'var(--color-grey-500)' }}>
             Patient: Amara Okafor · Format: Bengali + large print · Channel: Royal Mail

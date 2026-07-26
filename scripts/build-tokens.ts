@@ -1,10 +1,10 @@
 /**
  * Generates the design token layer from the designer's export.
  *
- * Source:  design/Relay Tokens.dc.html   — never edited, replaced wholesale
- * Emits:   src/styles/tokens.css         — CSS custom properties
- *          src/lib/design/tokens.ts      — typed values for logic
- *          src/lib/design/status-map.ts  — the A-01 status mapping
+ * Source:  design/Relay Tokens.dc.html  , never edited, replaced wholesale
+ * Emits:   src/styles/tokens.css        , CSS custom properties
+ *          src/lib/design/tokens.ts     , typed values for logic
+ *          src/lib/design/status-map.ts , the A-01 status mapping
  *
  * Run: npm run generate:tokens
  *
@@ -15,7 +15,7 @@
  *
  * This script also re-measures every contrast pair rather than trusting the
  * figures printed on the page. Her export says the same thing about its own
- * numbers — "measured from the hex pairs on this page, not quoted" — and a
+ * numbers, "measured from the hex pairs on this page, not quoted", and a
  * token set that silently drifts below AAA is worse than one that fails loudly.
  */
 import { readdirSync, readFileSync, statSync, writeFileSync, mkdirSync } from 'node:fs'
@@ -67,7 +67,7 @@ for (const [, name, hex] of css.matchAll(/--(color-[a-z0-9-]+):\s*(#[0-9A-Fa-f]{
  *
  * The designer's work is finished, so these are owned here rather than held as
  * a temporary overlay waiting for her to rule. Her `global.css` is still never
- * edited — a re-export would drop straight in — but the reasoning below is the
+ * edited, a re-export would drop straight in, but the reasoning below is the
  * decision, not a placeholder for one.
  *
  * The target is **AAA, 7:1**. Her first token export settled A-06 that way and
@@ -96,7 +96,7 @@ const AA_CORRECTIONS: Record<string, { from: string; to: string; measured: numbe
    * The cost is that grey-500 and grey-700 now measure 7.86 and 7.87 on white
    * and are the same colour to a reader. There is not room for two greys above
    * 7:1 on a light surface. Hierarchy in secondary text has to come from size
-   * and weight from here on, not from a second grey — which is the better
+   * and weight from here on, not from a second grey, which is the better
    * mechanism anyway, since it survives greyscale and low vision.
    */
   'grey-500': { from: '#768692', to: '#49535B', measured: 3.75 },
@@ -105,7 +105,7 @@ const AA_CORRECTIONS: Record<string, { from: string; to: string; measured: numbe
   /**
    * The four clinical bands collapse to one ink.
    *
-   * V2 gave them four — red, amber, blue, grey — reversing her first export,
+   * V2 gave them four, red, amber, blue, grey, reversing her first export,
    * which ruled the opposite and argued it: "four bands in four colours is a
    * severity ramp, which Principle 03 forbids and which no amount of labelling
    * undoes."
@@ -223,7 +223,7 @@ if (!type.size) problems.push('no type scale parsed from the V2 build')
 /**
  * Contrast.
  *
- * AA (4.5:1) is a hard floor — `CLAUDE.md` calls it a hard requirement, and
+ * AA (4.5:1) is a hard floor, `CLAUDE.md` calls it a hard requirement, and
  * the annotations specify ≥ 4.5:1 for pill text on its own background
  * (ACC-F1-09). Anything below fails the build.
  *
@@ -244,7 +244,7 @@ for (const pair of pairs) {
     // AAA is the target her export set, so a pairing that only reaches AA is
     // reported rather than accepted quietly.
     warnings.push(
-      `--color-${pair.name} on its tint measures ${measured.toFixed(2)}:1 — AA but not AAA`,
+      `--color-${pair.name} on its tint measures ${measured.toFixed(2)}:1, AA but not AAA`,
     )
   }
 }
@@ -256,7 +256,7 @@ for (const [name, hex] of colours) {
     const measured = ratio(hex, surface.hex)
     if (measured < 4.5) {
       warnings.push(
-        `--color-${name} on ${surface.label} measures ${measured.toFixed(2)}:1 — not usable as text there`,
+        `--color-${name} on ${surface.label} measures ${measured.toFixed(2)}:1, not usable as text there`,
       )
     }
   }
@@ -272,7 +272,7 @@ if (statusRows.length < 20) problems.push(`only ${statusRows.length} status rows
 // ---------------------------------------------------------------- emit
 
 const banner = (what: string) => `/*
- * GENERATED — DO NOT EDIT.
+ * GENERATED, DO NOT EDIT.
  *
  * Source:     design/tokens.source.css and design/status-map.json
  * Generator:  scripts/build-tokens.ts
@@ -285,7 +285,7 @@ const banner = (what: string) => `/*
 /**
  * The stylesheet is passed through whole, not reconstructed.
  *
- * An earlier version of this script rebuilt a subset — colours and type — and
+ * An earlier version of this script rebuilt a subset, colours and type, and
  * dropped her radii, shadows, spacing scale and semantic tokens
  * (`--interactive-*`, `--surface-*`, `--border-color-*`) on the floor. Screens
  * built against that subset could not look like her design, because half the
@@ -315,7 +315,7 @@ const ADDITIONS = `
 :root { --border-color-strong: var(--color-grey-300); }
 
 /* ------------------------------------------------------------------
- * Added by scripts/build-tokens.ts. Not in the designer's file yet —
+ * Added by scripts/build-tokens.ts. Not in the designer's file yet,
  * every one is logged in docs/palette.md.
  * ------------------------------------------------------------------ */
 :root {
@@ -396,7 +396,7 @@ const statusTs = `${banner('The A-01 status mapping. Every screen reads its stri
 
 /**
  * Four colours across eight groups. Colour carries the family; the required
- * word carries the distinction. No state exists without its word — that is
+ * word carries the distinction. No state exists without its word, that is
  * invariant 6, and it starts here rather than in a component.
  *
  * The four clinical bands deliberately share one colour. Four bands in four
@@ -445,7 +445,7 @@ export const statusGroups = (): readonly string[] => [...new Set(STATUS_MAP.map(
 // ---------------------------------------------------------------- consumers
 //
 // Every var() a stylesheet references must resolve. A missing token does not
-// error in CSS — it silently falls back to the browser default, so a screen
+// error in CSS, it silently falls back to the browser default, so a screen
 // keeps rendering while quietly losing its type scale, its spacing and its
 // radii. That is exactly how these screens drifted away from the design
 // without anything failing.
@@ -496,7 +496,7 @@ if (applied.length) {
 }
 
 console.log(
-  `tokens ok — ${colours.size} colours, ${type.size} type steps, ` +
+  `tokens ok, ${colours.size} colours, ${type.size} type steps, ` +
     `${statusRows.length} status rows, ${pairs.length} ink/tint pairs` +
     `\n  source: Figma Build V2 (branding) + Relay Tokens.dc.html (status strings)` +
     (warnings.length ? `\n  ${warnings.length} pairing(s) meet AA but not AAA` : ''),

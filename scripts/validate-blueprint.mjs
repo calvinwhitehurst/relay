@@ -1,8 +1,8 @@
 /**
  * Validates blueprint/service-blueprint.v1.json in two passes.
  *
- * Pass 1 — JSON Schema (draft 2020-12). Structural shape.
- * Pass 2 — referential integrity. The schema cannot express "this string names
+ * Pass 1, JSON Schema (draft 2020-12). Structural shape.
+ * Pass 2, referential integrity. The schema cannot express "this string names
  *          a channel that exists", and every one of those dangling references
  *          becomes a runtime failure in a consumer that trusted the blueprint.
  *
@@ -154,7 +154,7 @@ if (errors.length) {
   process.exit(1)
 }
 console.log(
-  `blueprint ok — spec_version ${bp.spec_version}, ` +
+  `blueprint ok, spec_version ${bp.spec_version}, ` +
     `${bp.stages.length} stages, ${bp.services.length} services, ` +
     `${bp.channels.length} channels, ${bp.events.length} events, ${bp.kpis.length} kpis` +
     (warnings.length ? ` (${warnings.length} warning(s))` : ''),

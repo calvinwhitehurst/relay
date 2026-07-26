@@ -38,12 +38,12 @@ const deliveries: DeliveryRow[] = load('05-deliveries.json').map((d: any) => ({
 
 const report = buildReachReport(patients, deliveries)
 
-rule('Reach, by spoken language — the join, not a proxy')
+rule('Reach, by spoken language, the join, not a proxy')
 console.log(
   dim('  cohort         patients   sends  delivered  matched  reached   match%  reach%'),
 )
 for (const row of report.rows.filter((r) => r.dimension === 'language')) {
-  const n = (v: number | null | 'suppressed') => (v === null ? '—' : String(v))
+  const n = (v: number | null | 'suppressed') => (v === null ? '–' : String(v))
   console.log(
     `  ${row.cohort.padEnd(14)} ${String(row.patients).padStart(8)} ${String(row.counts.sends).padStart(7)} ` +
       `${String(row.counts.delivered).padStart(10)} ${n(row.counts.formatMatched).padStart(8)} ` +
@@ -57,17 +57,17 @@ rule('The row everyone will want to delete')
 const cold = report.rows.find((r) => r.dimension === 'no_need_recorded')!
 console.log(`  ${bold(cold.word)}`)
 console.log(`  patients: ${cold.patients}   sends: ${cold.counts.sends}   delivered: ${cold.counts.delivered}`)
-console.log(`  format matched: ${cold.counts.formatMatched === null ? red('— undefined, not zero') : cold.counts.formatMatched}`)
+console.log(`  format matched: ${cold.counts.formatMatched === null ? red('– undefined, not zero') : cold.counts.formatMatched}`)
 console.log(`  render as:      ${cold.renderAs}`)
 console.log(
   dim(
-    '\n  A zero here reads as a low score. It is not a low score — there is nothing\n' +
+    '\n  A zero here reads as a low score. It is not a low score, there is nothing\n' +
       '  to score against. This is the honest picture of every trust today, and it is\n' +
       '  the thing the product exists to fix.',
   ),
 )
 
-rule('Measured against the record instead — the flattering number')
+rule('Measured against the record instead, the flattering number')
 const flattering = buildReachReport(patients, deliveries, { measuredAgainst: 'needs_record.language' })
 const langRows = (r: typeof report) => r.rows.filter((x) => x.dimension === 'language')
 console.log(`  cohorts visible by spoken language: ${langRows(report).length}`)

@@ -1,5 +1,5 @@
 /**
- * Demo console — the front door.
+ * Demo console, the front door.
  *
  * Four verbs rather than a menu. People arriving at a sandbox do not know what
  * they want to look at; naming what the product does gets them into a screen in
@@ -12,7 +12,7 @@ import { packExists } from '@/lib/evidence/load'
 import styles from './demo.module.css'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'Relay — demonstration sandbox' }
+export const metadata: Metadata = { title: 'Relay, demonstration sandbox' }
 
 const DOORS = [
   {
@@ -84,7 +84,7 @@ export default function DemoHome() {
         </div>
         <div>
           <dt>Fixture pack</dt>
-          <dd>{packExists() ? 'Generated' : 'Not generated — run npm run fixtures'}</dd>
+          <dd>{packExists() ? 'Generated' : 'Not generated, run npm run fixtures'}</dd>
         </div>
       </dl>
 
@@ -97,8 +97,9 @@ export default function DemoHome() {
         <li>Clinical rules. The red-flag lexicon is illustrative and versioned.</li>
       </ul>
       <p className={styles.note}>
-        A demo that hides what it fakes is not a demo, it is a claim. The full list lives in
-        docs/stubbed.md and is kept current.
+        A demo that hides what it fakes is not a demo, it is a claim. Every stub above sits
+        behind an adapter in src/lib/providers/, and swapping one for a real provider changes
+        nothing else.
       </p>
     </div>
   )

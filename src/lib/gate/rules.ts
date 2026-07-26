@@ -89,7 +89,7 @@ const RULES: readonly Rule[] = [
     kind: 'structural',
     reasonCode: 'ENTITY_UNPARSEABLE',
     description:
-      'An entity in this rendition could not be parsed, so it cannot be compared. Unparseable blocks — a gate that cannot read a value must never assume it is correct.',
+      'An entity in this rendition could not be parsed, so it cannot be compared. Unparseable blocks, a gate that cannot read a value must never assume it is correct.',
   },
   {
     id: 'GATE-NUMERAL-01',

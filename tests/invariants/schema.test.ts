@@ -2,8 +2,8 @@
  * The invariants that live in the database.
  *
  * These assert against the migration SQL rather than a live Postgres, so they
- * run in CI without a database. That is a real limitation — a constraint can be
- * present in the file and dropped by a later migration — so each check names
+ * run in CI without a database. That is a real limitation, a constraint can be
+ * present in the file and dropped by a later migration, so each check names
  * the constraint rather than matching loose text, and a later migration that
  * drops one should add a test that says so deliberately.
  */
@@ -31,7 +31,7 @@ const code = sql
   .map((line) => line.replace(/--.*$/, ''))
   .join('\n')
 
-describe('invariant 1 — no speech synthesis for signed or tactile languages', () => {
+describe('invariant 1, no speech synthesis for signed or tactile languages', () => {
   it('is a database check constraint, not application code', () => {
     expect(hasConstraint('renditions_no_speech_for_signed_or_tactile')).toBe(true)
   })
@@ -47,7 +47,7 @@ describe('invariant 1 — no speech synthesis for signed or tactile languages', 
     expect(body).toContain("'audio'")
   })
 
-  it('permits braille for tactile — a deafblind patient reading braille is legitimate', () => {
+  it('permits braille for tactile, a deafblind patient reading braille is legitimate', () => {
     const match = sql.match(/constraint\s+renditions_no_speech_for_signed_or_tactile\s+check\s*\(([^;]+?)\)\s*,/is)
     expect(match![1]!).not.toContain("'braille'")
   })
@@ -58,7 +58,7 @@ describe('invariant 1 — no speech synthesis for signed or tactile languages', 
   })
 })
 
-describe('invariant 2 — the safety gate is rule-based, never model-based', () => {
+describe('invariant 2, the safety gate is rule-based, never model-based', () => {
   it('requires a rule id and a ruleset version on every result', () => {
     expect(hasConstraint('gate_results_requires_rule_provenance')).toBe(true)
   })
@@ -69,13 +69,13 @@ describe('invariant 2 — the safety gate is rule-based, never model-based', () 
   })
 })
 
-describe('invariant 3 — no individual risk scoring exists', () => {
+describe('invariant 3, no individual risk scoring exists', () => {
   it('has no risk score column anywhere in the schema', () => {
     expect(code).not.toMatch(/risk_score|risk_band|deterioration|triage_score/i)
   })
 })
 
-describe('invariant 4 — two-track language correction', () => {
+describe('invariant 4, two-track language correction', () => {
   it('only an asserted source may write the needs record', () => {
     expect(hasConstraint('corrections_record_write_requires_assertion')).toBe(true)
   })
@@ -92,7 +92,7 @@ describe('invariant 4 — two-track language correction', () => {
   })
 })
 
-describe('invariant 9 — verbatim transcripts', () => {
+describe('invariant 9, verbatim transcripts', () => {
   it('forbids no_verbatim at the database level', () => {
     expect(hasConstraint('utterances_verbatim_only')).toBe(true)
   })

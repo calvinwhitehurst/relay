@@ -29,7 +29,7 @@ export interface RenderedSlot {
   /** Carried so that a rewrite which changes the text can re-locate this slot
    *  by entity kind and ordinal position rather than by matching its shape. */
   kind: EntityKind
-  /** As it appears in this rendition — Eastern Arabic digits for Urdu. */
+  /** As it appears in this rendition, Eastern Arabic digits for Urdu. */
   rendered: string
   /** Character offsets into the rendition text, for the highlight interaction. */
   start: number
@@ -84,7 +84,7 @@ const LOCALES: Record<string, { numerals: NumeralSystem; direction: 'ltr' | 'rtl
   so: { numerals: 'latn', direction: 'ltr' },
   // Eastern Arabic numerals, per docs/decisions.md D7.
   ur: { numerals: 'arab', direction: 'rtl' },
-  // Punjabi in Gurmukhi. Shahmukhi would be arab/rtl — one language, two
+  // Punjabi in Gurmukhi. Shahmukhi would be arab/rtl, one language, two
   // scripts, which is why script is a rendition parameter and not derived
   // from the language tag alone.
   pa: { numerals: 'guru', direction: 'ltr' },
@@ -100,7 +100,7 @@ const SIGNED = new Set(['sgn-gb', 'bsl'])
 export interface RenderOptions {
   target: RenditionTarget
   language: string
-  /** Supplied by the translation adapter. Frame only — slots and glossary
+  /** Supplied by the translation adapter. Frame only, slots and glossary
    *  terms never reach the provider. */
   translatedFrame?: string
   idSuffix?: string
@@ -110,7 +110,7 @@ export interface RenderOptions {
  * Produce one rendition.
  *
  * Refuses rather than degrades. A signed language does not get a text
- * rendition, and Sylheti does not get a written one — those are channel class
+ * rendition, and Sylheti does not get a written one, those are channel class
  * changes, and returning a best-effort rendition would hide that.
  */
 export const render = (payload: Payload, options: RenderOptions): Rendition => {
@@ -217,7 +217,7 @@ const renderSlot = (slot: Slot, numerals: NumeralSystem, target: RenditionTarget
 /**
  * Easy read structural transform: one idea per line, short sentences.
  *
- * This is deliberately mechanical and deliberately not finished — every easy
+ * This is deliberately mechanical and deliberately not finished, every easy
  * read rendition goes to human approval, and this produces a draft for a person
  * to work on rather than something to send. Presenting an unapproved easy read
  * as finished is the failure this is shaped to avoid.

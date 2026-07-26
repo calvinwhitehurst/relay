@@ -1,5 +1,5 @@
 """
-Relay synthetic fixture pack — builder.
+Relay synthetic fixture pack, builder.
 
 Run:  python3 build.py
 Out:  ../out/*.json, ../out/csv/*.csv
@@ -123,7 +123,7 @@ def build_contacts():
             fmt_sent = need_fmt if released else "standard_print"
             lang_sent = need_lang if released else "en-GB"
             # bool() around `released` matters. It is a list, and Python's `and`
-            # returns the last operand — so an empty list yields [] rather than
+            # returns the last operand, so an empty list yields [] rather than
             # False, which serialises as [] in JSON and reads as *truthy* in
             # JavaScript. The result was a 100% format-match rate: the exact
             # flattering number this product exists to criticise.
@@ -272,7 +272,7 @@ def make_response(p, thread_id, payload, sent_at, channel, rec):
     return {
         "id": nid("RS"), "thread_id": thread_id, "patient_id": p["id"],
         "payload_id": payload["id"], "channel": channel, "at": P.iso(at),
-        "transcript": "[synthetic transcript withheld from fixture — reference only]",
+        "transcript": "[synthetic transcript withheld from fixture, reference only]",
         "language_on_record": lang, "language_detected": detected,
         "asr_confidence": asr_conf,
         "extracted_fields": fields, "themes": themes, "outcome": outcome,
@@ -523,7 +523,7 @@ def build_instrument_responses():
             ev("NEEDS_LANGUAGE_PROVISIONAL", T0, patient_id=p["id"],
                source="poll_INS-POLL-01", mode="provisional", requires_assertion=True)
 
-    # Wave 1 — asked the way the service asks today.
+    # Wave 1, asked the way the service asks today.
     for p in patients:
         spoken = p["cohort"].get("spoken_language", "en-GB")
         base = rates.get(spoken, 0.10)
@@ -534,7 +534,7 @@ def build_instrument_responses():
         if rng.random() < base * 0.8:
             emit(p, "INS-OPEN-01", "wave_1")
 
-    # Wave 2 — adaptive re-ask. Only the under-represented cohorts are contacted again,
+    # Wave 2, adaptive re-ask. Only the under-represented cohorts are contacted again,
     # on a different channel and in a different format. English is not re-asked.
     # People already heard from in wave 1 carry forward; the re-ask adds, it does not replace.
     wave1_responders = {ir["patient_id"] for ir in instrument_responses
@@ -618,7 +618,7 @@ def pct(a, b):
 
 def build_metrics():
     m = {"generated": P.iso(T0), "window_weeks": WEEKS,
-         "measurement_status": "SYNTHETIC — instrumentation demonstrated, no measured result claimed",
+         "measurement_status": "SYNTHETIC, instrumentation demonstrated, no measured result claimed",
          "baseline_is_illustrative": True}
 
     # Reach, by cohort. Cold-start patients render as absent, never as zero.
@@ -653,7 +653,7 @@ def build_metrics():
                      "Render the row as absent." if no_need else None),
         })
 
-    # Fairness — instrumentation only.
+    # Fairness, instrumentation only.
     asr = collections.defaultdict(list)
     for r in responses:
         if r.get("asr_confidence") is None:
@@ -674,7 +674,7 @@ def build_metrics():
     gap = round(max(r["mean_confidence"] for r in published) -
                 min(r["mean_confidence"] for r in published), 3) if published else None
     m["fairness"] = {
-        "measurement_status": "SYNTHETIC — apparatus only. Claiming a measured fairness result off a synthetic cohort would be the single most damaging thing in this pack.",
+        "measurement_status": "SYNTHETIC, apparatus only. Claiming a measured fairness result off a synthetic cohort would be the single most damaging thing in this pack.",
         "metric": "mean per-utterance ASR confidence (proxy for word error rate in the fixture)",
         "threshold_pp": 5.0, "alert_owner_id": "SYN-S3",
         "observed_gap_pp": None if gap is None else round(gap * 100, 1),
@@ -683,7 +683,7 @@ def build_metrics():
         "adaptive_action": "Where a cohort is served materially worse by one capture channel, the default capture channel changes for that cohort. The system adapts, not the patient.",
     }
 
-    # Representativeness — the RACGP / CQC requirement made measurable.
+    # Representativeness, the RACGP / CQC requirement made measurable.
     # Measured against the language the patient actually speaks, not the one on the record.
     THRESH = L.SUPPRESSION["threshold"]
 
@@ -802,7 +802,7 @@ def build_findings():
             "published": not suppressed,
             "suppressed_reason": "below small-number threshold" if suppressed else None,
             "statement": (f"{n} patients in the last {WEEKS} weeks: {t['label'].lower()}."
-                          if not suppressed else "Suppressed — below threshold."),
+                          if not suppressed else "Suppressed, below threshold."),
             "owner_id": owner,
             "due_offset_days": 14 if owner else None,
             "governance_flag": None if owner else "finding_without_owner_is_a_governance_failure",

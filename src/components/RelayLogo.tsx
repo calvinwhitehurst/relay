@@ -1,19 +1,19 @@
 /**
- * RelayLogo — multi-channel signal mark + wordmark.
+ * RelayLogo, multi-channel signal mark + wordmark.
  *
  * The mark shows a central node (the Relay hub) with signal arcs
  * radiating inward from the left (patient channels) and outward to
  * the right (system / hospital). Bidirectional relay of communication.
  *
  * Variants:
- *   full      — mark + "Relay" wordmark + ": Demo" label (sidebar, login)
- *   mark-only — just the SVG mark (collapsed sidebar, favicons)
- *   inline    — small mark + "Relay" on one line (breadcrumbs, headers)
+ *   full     , mark + "Relay" wordmark + ": Demo" label (sidebar, login)
+ *   mark-only, just the SVG mark (collapsed sidebar, favicons)
+ *   inline   , small mark + "Relay" on one line (breadcrumbs, headers)
  */
 
 interface RelayLogoProps {
   variant?: 'full' | 'mark-only' | 'inline'
-  /** Background context — changes mark colours */
+  /** Background context, changes mark colours */
   on?: 'dark' | 'light'
   size?: 'sm' | 'md' | 'lg'
 }
@@ -40,7 +40,7 @@ function RelayMark({ size, on }: { size: number; on: 'dark' | 'light' }) {
       aria-hidden="true"
       style={{ flexShrink: 0 }}
     >
-      {/* ── Incoming arcs (left side — patient channels) ── */}
+      {/* ── Incoming arcs (left side, patient channels) ── */}
       {/* Closest arc */}
       <path
         d="M11.5 10 A5 5 0 0 0 11.5 18"
@@ -69,7 +69,7 @@ function RelayMark({ size, on }: { size: number; on: 'dark' | 'light' }) {
       {/* ── Centre node ── */}
       <circle cx="14" cy="14" r="3" fill={c} />
 
-      {/* ── Outgoing arcs (right side — system / hospital) ── */}
+      {/* ── Outgoing arcs (right side, system / hospital) ── */}
       {/* Closest arc */}
       <path
         d="M16.5 10 A5 5 0 0 1 16.5 18"

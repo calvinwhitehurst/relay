@@ -1,5 +1,5 @@
 /**
- * SMS conversation — the designer's PatientSMS with real threads.
+ * SMS conversation, the designer's PatientSMS with real threads.
  *
  * Both threads are produced by the thread engine rather than typed out, so the
  * correction message is the one `supersede()` actually builds: void statement
@@ -13,7 +13,7 @@ import { readSession } from '@/lib/demo/store'
 import { statusWord } from '@/lib/design/status'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'SMS conversation — Relay' }
+export const metadata: Metadata = { title: 'SMS conversation, Relay' }
 
 const T0 = new Date('2026-08-05T09:14:00Z')
 const at = (minutes: number) => new Date(T0.getTime() + minutes * 60_000)
@@ -41,7 +41,7 @@ const normalThread = (lowConfidence: boolean, mismatch: boolean, bounce: boolean
 
   /**
    * A bounce descends the ladder. The next rung carries the same payload and
-   * says why it arrived by a different route — a patient who receives a letter
+   * says why it arrived by a different route, a patient who receives a letter
    * they did not expect, with no explanation, has been given a second puzzle
    * rather than a delivery.
    */
@@ -70,7 +70,7 @@ const normalThread = (lowConfidence: boolean, mismatch: boolean, bounce: boolean
         // never writes a low-confidence guess.
         'Sorry, we did not catch that. Please reply YES to confirm, or CALL to speak to someone.'
       : mismatch
-        ? 'Sorry — we will call you. Your record says Bengali and this reply looks like Urdu, so we are checking rather than guessing.'
+        ? 'Sorry, we will call you. Your record says Bengali and this reply looks like Urdu, so we are checking rather than guessing.'
         : 'Thank you. Your appointment is confirmed.\n\nIf anything changes, reply CALL or phone 020 7188 7188.',
     sentAt: at(27),
   })
@@ -87,7 +87,7 @@ const normalThread = (lowConfidence: boolean, mismatch: boolean, bounce: boolean
  * The correction path. The wrong time goes out, the patient confirms it, and a
  * superseding message voids it.
  *
- * The correction text is not written here — `supersede()` prepends the void
+ * The correction text is not written here, `supersede()` prepends the void
  * statement, which is the guard being demonstrated rather than described.
  */
 const correctionThread = (): Message[] => {
@@ -105,7 +105,7 @@ const correctionThread = (): Message[] => {
     language: 'en',
     reference: 'Tuesday',
     body:
-      'Your operation is Tue 12 Aug at 7:30am — not 9:30am.' +
+      'Your operation is Tue 12 Aug at 7:30am, not 9:30am.' +
       '\n\nDo not eat or drink after midnight on Mon 11 Aug.' +
       '\n\nReply YES to confirm the correct time, or CALL to speak to someone.',
     sentAt: at(1733),

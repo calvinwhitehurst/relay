@@ -2,7 +2,7 @@ import type { NextConfig } from 'next'
 
 /**
  * Portability rule (CLAUDE.md): nothing may depend on a host-specific
- * primitive. No Vercel or Firebase adapters here — host-specific config lives
+ * primitive. No Vercel or Firebase adapters here, host-specific config lives
  * in firebase.json or vercel.json only.
  *
  * Every route handler runs on the Node runtime. There is no `edge` runtime

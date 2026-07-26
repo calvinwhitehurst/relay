@@ -3,7 +3,7 @@
  *
  * Done in code rather than through the dashboard so that the per-language
  * disclosure is versioned, reviewable and reproducible. Invariant 5 says the
- * agent identifies itself as automated in its first sentence every time — a
+ * agent identifies itself as automated in its first sentence every time, a
  * setting clicked into a UI cannot be code-reviewed, and cannot be asserted on
  * in a test.
  *
@@ -22,7 +22,7 @@ import {
   unverifiedDisclosures,
 } from '../src/lib/voice/first-messages'
 
-const AGENT_NAME = 'Relay — patient contact (SYNTHETIC DEMO)'
+const AGENT_NAME = 'Relay, patient contact (SYNTHETIC DEMO)'
 const API = 'https://api.elevenlabs.io/v1'
 
 const env = () => {
@@ -113,7 +113,7 @@ const main = async () => {
       tts: {
         // NOT eleven_v3, despite it being the only model that genuinely covers
         // the demo language set. v3 ("Expressive TTS") is blocked for agents on
-        // the Creator tier — the API returns feature_not_available — while
+        // the Creator tier, the API returns feature_not_available, while
         // remaining available for direct text-to-speech.
         //
         // So the audio *renditions* can be voiced in Urdu, Punjabi, Somali and
@@ -123,7 +123,7 @@ const main = async () => {
         // not the same as correct pronunciation.
         //
         // See docs/decisions.md N7.
-        // An English-language agent is required to use turbo or flash v2 —
+        // An English-language agent is required to use turbo or flash v2,
         // the API rejects anything else outright. Non-English presets override
         // this to flash v2.5 below.
         model_id: 'eleven_flash_v2',
@@ -147,7 +147,7 @@ const main = async () => {
   console.log(`  tts model: eleven_flash_v2_5`)
   console.log(
     `\n  ${AGENT_UNSUPPORTED.join(', ')} are not supported by the agent platform and` +
-      '\n  resolve to a live interpreter — a channel class change, like BSL.',
+      '\n  resolve to a live interpreter, a channel class change, like BSL.',
   )
 
   const unverified = unverifiedDisclosures()

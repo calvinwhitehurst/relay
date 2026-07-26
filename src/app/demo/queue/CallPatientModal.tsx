@@ -223,7 +223,7 @@ export default function CallPatientModal({ patientName, onClose }: CallPatientMo
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`Patient record and call — ${patientName}`}
+      aria-label={`Patient record and call, ${patientName}`}
       style={{
         position: 'fixed',
         inset: 0,
@@ -420,7 +420,7 @@ export default function CallPatientModal({ patientName, onClose }: CallPatientMo
             Band 1 escalation:
           </span>
           <span style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-grey-900)', fontFamily: 'var(--font-family-base)' }}>
-            Wound warmth reported — AI check-in call flagged concern over 24 hours
+            Wound warmth reported, AI check-in call flagged concern over 24 hours
           </span>
         </div>
 
@@ -456,7 +456,7 @@ export default function CallPatientModal({ patientName, onClose }: CallPatientMo
                 Amara Okafor
               </p>
               <p style={{ margin: '2px 0 0', fontSize: 'var(--font-size-xs)', color: 'var(--color-grey-500)', fontFamily: 'var(--font-family-base)' }}>
-                DOB 14 Mar 1962 · Ref OKA-2026-7742 · Eye surgery — cataract (right)
+                DOB 14 Mar 1962 · Ref OKA-2026-7742 · Eye surgery, cataract (right)
               </p>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-1)' }}>
@@ -467,9 +467,9 @@ export default function CallPatientModal({ patientName, onClose }: CallPatientMo
             </div>
           </div>
 
-          {/* AI call summary — most important first */}
+          {/* AI call summary, most important first */}
           <RecordSection
-            title="AI call summary — 23 Jul 2026, 08:45"
+            title="AI call summary, 23 Jul 2026, 08:45"
             icon={<FileText size={14} />}
             defaultOpen
             alert
@@ -498,7 +498,7 @@ export default function CallPatientModal({ patientName, onClose }: CallPatientMo
                 {[
                   { label: 'Symptom reported', value: 'Warmth around wound site' },
                   { label: 'Duration', value: 'Since yesterday (approx)' },
-                  { label: 'Pain level', value: 'Not severe — noticeable warmth' },
+                  { label: 'Pain level', value: 'Not severe, noticeable warmth' },
                   { label: 'Trigger rule', value: 'Post-surgical wound · Rule 14 · Warmth >24h → Band 1' },
                 ].map((r) => <DataRow key={r.label} label={r.label} value={r.value} />)}
               </div>
@@ -543,7 +543,7 @@ export default function CallPatientModal({ patientName, onClose }: CallPatientMo
                 />
                 <BlurredPhoto
                   label="Full lower leg"
-                  description="Comparison — day 3"
+                  description="Comparison, day 3"
                   timestamp="22 Jul · 09:02"
                   onZoom={() => setPhotosUnlocked((n) => n + 1)}
                 />
@@ -551,7 +551,7 @@ export default function CallPatientModal({ patientName, onClose }: CallPatientMo
               {photosUnlocked > 0 && (
                 <p style={{ margin: 'var(--space-1) 0 0', fontSize: 'var(--font-size-xs)', color: 'var(--color-amber)', fontFamily: 'var(--font-family-base)', display: 'flex', alignItems: 'center', gap: 'var(--space-1)' }}>
                   <Info size={11} />
-                  {photosUnlocked} photo{photosUnlocked > 1 ? 's' : ''} revealed — recorded in audit log
+                  {photosUnlocked} photo{photosUnlocked > 1 ? 's' : ''} revealed, recorded in audit log
                 </p>
               )}
             </div>
@@ -559,7 +559,7 @@ export default function CallPatientModal({ patientName, onClose }: CallPatientMo
 
           {/* Clinical record */}
           <RecordSection
-            title="Clinical record — synthesised"
+            title="Clinical record, synthesised"
             icon={<FileText size={14} />}
             defaultOpen={false}
           >
@@ -580,7 +580,7 @@ export default function CallPatientModal({ patientName, onClose }: CallPatientMo
                 </p>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-1)', marginTop: 'var(--space-1)' }}>
-                <DataRow label="Procedure" value="Right cataract extraction — phacoemulsification" />
+                <DataRow label="Procedure" value="Right cataract extraction, phacoemulsification" />
                 <DataRow label="Operation date" value="19 Jul 2026" />
                 <DataRow label="Surgeon" value="Mr. Kolade Adeyemi" />
                 <DataRow label="Ward" value="7B · Day Surgery" />
@@ -603,9 +603,9 @@ export default function CallPatientModal({ patientName, onClose }: CallPatientMo
                   Current medications
                 </p>
                 {[
-                  'Chloramphenicol 0.5% eye drops — 4× daily × 7 days',
-                  'Dexamethasone 0.1% eye drops — taper per protocol',
-                  'Metformin 500mg — pre-existing, continued',
+                  'Chloramphenicol 0.5% eye drops, 4× daily × 7 days',
+                  'Dexamethasone 0.1% eye drops, taper per protocol',
+                  'Metformin 500mg, pre-existing, continued',
                 ].map((m) => (
                   <p key={m} style={{ margin: '3px 0', fontSize: 'var(--font-size-xs)', color: 'var(--color-grey-900)', fontFamily: 'var(--font-family-base)' }}>
                     · {m}
@@ -624,7 +624,7 @@ export default function CallPatientModal({ patientName, onClose }: CallPatientMo
                   ⚠ Allergy recorded
                 </p>
                 <p style={{ margin: 0, fontSize: 'var(--font-size-xs)', color: 'var(--color-grey-900)', fontFamily: 'var(--font-family-base)' }}>
-                  Penicillin — rash. Recorded 2019. Verified by GP.
+                  Penicillin, rash. Recorded 2019. Verified by GP.
                 </p>
               </div>
             </div>
@@ -701,7 +701,7 @@ export default function CallPatientModal({ patientName, onClose }: CallPatientMo
             </div>
           </div>
 
-          {/* Call ended — outcome logging */}
+          {/* Call ended, outcome logging */}
           {callState === 'ended' && (
             <div
               style={{
@@ -713,10 +713,10 @@ export default function CallPatientModal({ patientName, onClose }: CallPatientMo
             >
               <p style={{ margin: '0 0 var(--space-3)', fontSize: 'var(--font-size-sm)', fontWeight: 'var(--font-weight-semibold)', color: 'var(--color-green)', fontFamily: 'var(--font-family-base)', display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                 <CheckCircle2 size={15} />
-                Call ended — log the outcome
+                Call ended, log the outcome
               </p>
               <div style={{ display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
-                {['Referred to GP', 'Booked urgent review', 'Reassured — monitoring', 'Escalated to on-call'].map((o) => (
+                {['Referred to GP', 'Booked urgent review', 'Reassured, monitoring', 'Escalated to on-call'].map((o) => (
                   <button
                     key={o}
                     style={{
@@ -758,7 +758,7 @@ export default function CallPatientModal({ patientName, onClose }: CallPatientMo
             <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', flex: 1 }}>
               <Clock size={14} color="var(--color-grey-500)" />
               <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-grey-500)', fontFamily: 'var(--font-family-base)' }}>
-                Band 1 target: respond within 15 min · Waiting 22m — overdue
+                Band 1 target: respond within 15 min · Waiting 22m, overdue
               </span>
             </div>
             <button

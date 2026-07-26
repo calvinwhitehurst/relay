@@ -1,7 +1,7 @@
 /**
- * Spoken-language identification. Pluggable — LANGID_AUDIO_PROVIDER.
+ * Spoken-language identification. Pluggable, LANGID_AUDIO_PROVIDER.
  *
- * STUBBED — no SDK calls yet. See docs/stubbed.md.
+ * STUBBED, no SDK calls yet. See docs/stubbed.md.
  */
 import { AdapterNotImplemented, type LangIdAudioAdapter, type LanguageDetection } from './types'
 

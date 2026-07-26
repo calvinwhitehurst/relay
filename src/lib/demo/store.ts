@@ -84,8 +84,8 @@ export const setFaults = async (id: string, faults: readonly Fault[]) =>
 /**
  * Reset.
  *
- * Clock, persona and faults only. The cohort is read-only in this build —
- * nothing on any screen mutates patient data — so there is nothing to reseed,
+ * Clock, persona and faults only. The cohort is read-only in this build,
+ * nothing on any screen mutates patient data, so there is nothing to reseed,
  * and claiming otherwise in a control label would be a small lie about a big
  * thing. Reseeding is `npm run db:seed`, an operator command.
  */

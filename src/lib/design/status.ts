@@ -3,7 +3,7 @@
  *
  * Two sources exist because one is generated from the designer's export and
  * cannot be edited, and the other holds strings her export does not carry.
- * Callers should not have to know which is which — a screen asking for the word
+ * Callers should not have to know which is which, a screen asking for the word
  * for a state should get it or fail, not get it from one place and silently
  * miss it in the other.
  *
@@ -24,7 +24,7 @@ const index = new Map(ALL_STATUSES.map((entry) => [`${entry.group}:${entry.value
  *
  * Throws rather than falling back. A fallback would render a state as colour
  * alone, which is the one thing invariant 6 forbids, and it would do it
- * silently — the screen would look finished and mean nothing.
+ * silently, the screen would look finished and mean nothing.
  */
 export const statusWord = (group: string, value: string): string => {
   const entry = index.get(`${group}:${value}`)

@@ -37,7 +37,7 @@ export const toCohorts = (report: ReachReport): CohortRow[] =>
       group:
         row.dimension === 'no_need_recorded'
           ? 'No communication need recorded'
-          : `${name(row.cohort)} — spoken`,
+          : `${name(row.cohort)}, spoken`,
       flagged: row.patients,
       sent: row.counts.sends,
       match: row.counts.formatMatched ?? 0,
@@ -84,18 +84,18 @@ export const toFindings = (report: FindingsReport): FindingRow[] =>
         ? 'Open'
         : 'Unassigned',
     statusNote: finding.governanceFlag
-      ? 'Governance failure — no owner assigned'
+      ? 'Governance failure, no owner assigned'
       : finding.escalatedImmediately
-        ? 'Urgent safety — escalated immediately'
+        ? 'Urgent safety, escalated immediately'
         : finding.suppressed
-          ? 'Suppressed — below threshold'
+          ? 'Suppressed, below threshold'
           : 'Needs review',
     due: finding.dueAt
       ? finding.dueAt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
       : null,
   }))
 
-/** Five access criteria. Static — they describe the instrument, not the data. */
+/** Five access criteria. Static, they describe the instrument, not the data. */
 export const ACCESS_CRITERIA = [
   {
     label: 'Approachability',

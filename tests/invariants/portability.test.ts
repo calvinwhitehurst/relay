@@ -3,7 +3,7 @@
  *
  * The deployment target is not settled. Nothing may depend on a host-specific
  * primitive. These are grep-level checks over app source because that is
- * exactly the level the failures occur at — someone adds `export const runtime
+ * exactly the level the failures occur at, someone adds `export const runtime
  * = 'edge'` to make a cold start faster and the Node-only assumptions elsewhere
  * quietly stop holding.
  */

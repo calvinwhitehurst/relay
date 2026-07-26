@@ -1,5 +1,5 @@
 /**
- * Channel ladder resolver — walkthrough screen 6.
+ * Channel ladder resolver, walkthrough screen 6.
  *
  * Where the logic is legible. Every rung is shown, including the ones ruled
  * out, with the reason. A ladder that silently drops a rung cannot evidence
@@ -12,7 +12,7 @@ import { readSession } from '@/lib/demo/store'
 import styles from './ladder.module.css'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'Channel ladder — Relay' }
+export const metadata: Metadata = { title: 'Channel ladder, Relay' }
 
 const T0 = new Date('2026-08-01T12:00:00Z')
 
@@ -44,7 +44,7 @@ const PERSONAS: Persona[] = [
   },
   {
     id: 'rukhsana-quiet',
-    name: 'Rukhsana B. — at 3am',
+    name: 'Rukhsana B., at 3am',
     summary: 'Same record, inside quiet hours',
     payloadType: 'inform',
     quietHours: { from: 21, to: 8 },
@@ -111,7 +111,7 @@ export default async function LadderPage({
     payloadType: persona.payloadType,
     now,
     quietHours: persona.quietHours,
-    // The fault changes the input — supply — rather than the outcome. The
+    // The fault changes the input, supply, rather than the outcome. The
     // ladder then does its ordinary job and reaches an honest conclusion.
     interpreterAvailable: !session.faults.includes('interpreter_unavailable'),
   })
@@ -125,7 +125,7 @@ export default async function LadderPage({
       <h1 className={styles.h1}>Channel ladder</h1>
       <p className={styles.lede}>
         Channel is derived from the recorded need, not from a preference for digital. Every rung is
-        shown — including the ones ruled out, and why. Voice and post ranking above app is
+        shown, including the ones ruled out, and why. Voice and post ranking above app is
         deliberate and visible.
       </p>
 
@@ -163,7 +163,7 @@ export default async function LadderPage({
       {!selected && (
         <p className={styles.classChange} role="status">
           <strong>Nothing resolves.</strong> No permitted channel can carry this contact for this
-          patient. That is the honest answer rather than a fallback to something they cannot use —
+          patient. That is the honest answer rather than a fallback to something they cannot use,
           risk Q8 asks whether better routing improves access or merely redistributes a shortage,
           and a silent downgrade would answer it dishonestly.
         </p>
@@ -205,7 +205,7 @@ export default async function LadderPage({
                 </div>
                 <div>
                   <dt>Recall window</dt>
-                  <dd className={styles.mono}>{rung.recallWindow ?? '—'}</dd>
+                  <dd className={styles.mono}>{rung.recallWindow ?? '–'}</dd>
                 </div>
                 <div>
                   <dt>Still recallable</dt>

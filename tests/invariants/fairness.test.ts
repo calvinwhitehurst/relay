@@ -50,7 +50,7 @@ describe('a measured result cannot be claimed by accident', () => {
     // The status is derived from the presence of ground truth. There is no
     // parameter a caller could pass to assert one.
     const panel = buildFairnessPanel(utterances, {
-      // @ts-expect-error — deliberately probing for an escape hatch
+      // @ts-expect-error, deliberately probing for an escape hatch
       measurementStatus: 'measured_word_error_rate',
     })
     expect(panel.measurementStatus).toBe('synthetic_instrumentation')

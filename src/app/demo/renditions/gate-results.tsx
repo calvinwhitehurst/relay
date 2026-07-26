@@ -1,5 +1,5 @@
 /**
- * Gate results and the exception queue — walkthrough screen 5.
+ * Gate results and the exception queue, walkthrough screen 5.
  *
  * Passes collapse. A failure expands with the source value beside the rendered
  * one, the reason code, the rule version and the named owner it routed to.
@@ -34,7 +34,7 @@ export const GateResults = ({ results }: { results: Result[] }) => {
             <summary className={styles.gateSummary}>
               <span className={styles.pill} data-family={blocked ? 'attention' : 'confirmed'}>
                 <span aria-hidden="true">{blocked ? '▲' : '●'}</span>{' '}
-                {blocked ? 'Blocked — needs review' : 'Passed'}
+                {blocked ? 'Blocked, needs review' : 'Passed'}
               </span>
               <span className={styles.gateLabel}>{job.label}</span>
               <span className={styles.gatePasses}>
@@ -45,7 +45,7 @@ export const GateResults = ({ results }: { results: Result[] }) => {
             {outcome.gateResults.map((result) => (
               <section key={result.pass} className={styles.pass}>
                 <h3 className={styles.passTitle}>
-                  {result.pass === 'pre_synthesis' ? 'Pass 1 — before synthesis' : 'Pass 2 — round trip'}
+                  {result.pass === 'pre_synthesis' ? 'Pass 1, before synthesis' : 'Pass 2, round trip'}
                 </h3>
 
                 <div className={styles.tableScroll}>
@@ -71,7 +71,7 @@ export const GateResults = ({ results }: { results: Result[] }) => {
                             {c.renditionNormalised ?? <span className={styles.absent}>absent</span>}
                           </td>
                           <td>
-                            {/* Icon, text and colour together — colour alone
+                            {/* Icon, text and colour together, colour alone
                                 cannot carry this. */}
                             <span
                               className={styles.pill}

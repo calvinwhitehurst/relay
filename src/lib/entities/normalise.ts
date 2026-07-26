@@ -1,5 +1,5 @@
 /**
- * Entity normalisation — the core of the safety gate.
+ * Entity normalisation, the core of the safety gate.
  *
  * Every entity class the gate checks is parsed to a canonical semantic value.
  * Comparison happens on that value and never on text. This is deterministic:
@@ -99,7 +99,7 @@ const MONTHS: Record<string, number> = {
 const parseDate = (raw: string): Normalised => {
   const text = toAsciiDigits(raw).toLowerCase().trim()
 
-  // ISO first — unambiguous, so it never reaches the day/month guesswork below.
+  // ISO first, unambiguous, so it never reaches the day/month guesswork below.
   const iso = text.match(/(\d{4})-(\d{2})-(\d{2})/)
   if (iso) return { kind: 'date', iso: `${iso[1]}-${iso[2]}-${iso[3]}` }
 
@@ -121,7 +121,7 @@ const parseDate = (raw: string): Normalised => {
 
   // Numeric. Day-first only: this is a UK health service and 12/08 is
   // 12 August. Interpreting it as December 8th would be a silent, plausible,
-  // four-month error — exactly the class of failure this gate exists to catch.
+  // four-month error, exactly the class of failure this gate exists to catch.
   const numeric = text.match(/(\d{1,2})\s*[/\-.]\s*(\d{1,2})\s*[/\-.]\s*(\d{2,4})/)
   if (numeric) {
     const day = Number(numeric[1])
@@ -187,7 +187,7 @@ const parsePhone = (raw: string): Normalised => {
 // ---------------------------------------------------------------- text
 
 /**
- * Names and locations are never translated — they are typed slots, substituted
+ * Names and locations are never translated, they are typed slots, substituted
  * after translation. So the comparison is a fold of case, whitespace and
  * accents rather than anything semantic.
  */

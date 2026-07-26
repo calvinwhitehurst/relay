@@ -23,7 +23,7 @@ const showComparisons = (comparisons: readonly { slotId: string; sourceNormalise
 
 const main = async () => {
   // ---------------------------------------------------------------- 1
-  rule('1. Round-trip passes — audio, English')
+  rule('1. Round-trip passes, audio, English')
   const audio = await runRendition(APPOINTMENT_LETTER, { target: 'audio', language: 'en-GB' })
   const roundTrip = audio.gateResults.find((r) => r.pass === 'round_trip')!
   console.log(`  passes run: ${audio.gateResults.map((r) => r.pass).join(', ')}`)
@@ -35,7 +35,7 @@ const main = async () => {
   console.log(`\n  reproducible from: model=${audio.rendition!.audio!.modelId} voice=${audio.rendition!.audio!.voiceId} seed=${audio.rendition!.audio!.seed}`)
 
   // ---------------------------------------------------------------- 2
-  rule('2. A genuine block — easy read, drifted by the rewriter')
+  rule('2. A genuine block, easy read, drifted by the rewriter')
   const drifted = await runRendition(APPOINTMENT_LETTER, {
     target: 'easy_read',
     language: 'en-GB',
@@ -51,7 +51,7 @@ const main = async () => {
   console.log(`\n  synthesis skipped: ${drifted.rendition!.audio === undefined}  (no provider call spent on a known-bad rendition)`)
 
   // ---------------------------------------------------------------- 3
-  rule('3. The block is genuine, not hardcoded — change the source time')
+  rule('3. The block is genuine, not hardcoded, change the source time')
   for (const time of ['2:30pm', '9:15am', '12:20am', '4:45pm']) {
     const payload: Payload = {
       ...APPOINTMENT_LETTER,

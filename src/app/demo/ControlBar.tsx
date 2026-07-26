@@ -5,7 +5,7 @@
  * try to break it; letting them, cheaply, is the point.
  *
  * Server-rendered forms rather than client state. The clock a screen renders
- * against has to be the clock stored for the session — a client-held one would
+ * against has to be the clock stored for the session, a client-held one would
  * drift out of step with the outcomes it produces.
  */
 import { FAULTS, FAULT_LABELS, type Fault, type Persona } from '@/lib/demo/session'

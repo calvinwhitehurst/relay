@@ -197,10 +197,10 @@ export default function PatientSMS({ THREAD_NORMAL, THREAD_CORRECTION }: { THREA
           Relay · Patient-facing · SMS
         </p>
         <h1 style={{ margin: 0, fontSize: 'var(--font-size-2xl)', fontWeight: 'var(--font-weight-bold)', color: 'var(--color-grey-900)' }}>
-          SMS conversation — phone mockup
+          SMS conversation, phone mockup
         </h1>
         <p style={{ margin: 'var(--space-2) 0 0', fontSize: 'var(--font-size-sm)', color: 'var(--color-grey-500)' }}>
-          Patient: Amara Okafor · Eye surgery pathway · Same appointment, same patient — demonstrating two scenarios
+          Patient: Amara Okafor · Eye surgery pathway · Same appointment, same patient, demonstrating two scenarios
         </p>
       </div>
 
@@ -255,10 +255,10 @@ export default function PatientSMS({ THREAD_NORMAL, THREAD_CORRECTION }: { THREA
             <ul style={{ margin: 0, padding: '0 0 0 var(--space-5)', display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
               {[
                 'Action-first: the appointment date and time lead. No greeting, no preamble.',
-                'Sender is a named, recognisable contact — "St. Thomas\'s Hospital" — not an anonymous short code.',
+                'Sender is a named, recognisable contact, "St. Thomas\'s Hospital", not an anonymous short code.',
                 'Each message is a single short action, not a paragraph.',
                 'A clear path to a real person is in every service message: "Reply CALL to speak to someone."',
-                'The patient\'s reply (YES) triggers an immediate confirmation — the loop is closed.',
+                'The patient\'s reply (YES) triggers an immediate confirmation, the loop is closed.',
               ].map((point) => (
                 <li key={point} style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-grey-700)', lineHeight: 'var(--line-height-snug)' }}>
                   {point}
@@ -268,10 +268,10 @@ export default function PatientSMS({ THREAD_NORMAL, THREAD_CORRECTION }: { THREA
           ) : (
             <ul style={{ margin: 0, padding: '0 0 0 var(--space-5)', display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
               {[
-                'The correction opens with "CORRECTION:" — the word is first, not buried.',
+                'The correction opens with "CORRECTION:", the word is first, not buried.',
                 'It names the original wrong message by date ("Tuesday") so the patient can identify it.',
                 'It says explicitly "please ignore it" before giving the correct information.',
-                'The correct information is repeated in full — the patient does not need to remember the original.',
+                'The correct information is repeated in full, the patient does not need to remember the original.',
                 'The patient\'s reconfirmation ("Yes confirmed") triggers a fresh confirmation of the corrected time.',
               ].map((point) => (
                 <li key={point} style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-grey-700)', lineHeight: 'var(--line-height-snug)' }}>
@@ -292,7 +292,7 @@ export default function PatientSMS({ THREAD_NORMAL, THREAD_CORRECTION }: { THREA
           >
             <p style={{ margin: '0 0 var(--space-1)', fontSize: 'var(--font-size-xs)', fontWeight: 'var(--font-weight-semibold)', color: 'var(--color-grey-700)' }}>Channel: SMS</p>
             <p style={{ margin: '0 0 var(--space-1)', fontSize: 'var(--font-size-xs)', color: 'var(--color-grey-500)' }}>Rendered from: Plain language (auto)</p>
-            <p style={{ margin: '0 0 var(--space-1)', fontSize: 'var(--font-size-xs)', color: 'var(--color-grey-500)' }}>Safety gate: Pass — all entities verified</p>
+            <p style={{ margin: '0 0 var(--space-1)', fontSize: 'var(--font-size-xs)', color: 'var(--color-grey-500)' }}>Safety gate: Pass, all entities verified</p>
             <p style={{ margin: 0, fontSize: 'var(--font-size-xs)', color: 'var(--color-grey-500)' }}>Patient: Amara Okafor · No recorded communication adjustment</p>
           </div>
         </div>

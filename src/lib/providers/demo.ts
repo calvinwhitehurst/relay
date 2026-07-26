@@ -2,18 +2,18 @@
  * Demo-mode adapters.
  *
  * `RELAY_MODE=demo` swaps adapters at the edges only. Same code, same services,
- * same events in both modes — these stand in for the provider, not for the
+ * same events in both modes, these stand in for the provider, not for the
  * pipeline.
  *
  * What is honestly simulated and what is not:
  *
- *   Translation — returns a marked frame. It does NOT translate. That is
+ *   Translation, returns a marked frame. It does NOT translate. That is
  *   sound for the gate's purposes, because slots and glossary terms never
  *   reach a translation provider anyway, so the gate's job is unchanged.
  *
- *   Text to speech — returns a deterministic byte string, not audio.
+ *   Text to speech, returns a deterministic byte string, not audio.
  *
- *   Speech to text — the interesting one. It transcribes what was "spoken"
+ *   Speech to text, the interesting one. It transcribes what was "spoken"
  *   back into a DIFFERENT surface form: a 24-hour clock where the source used
  *   12-hour. A round-trip that returned the input unchanged would be a
  *   tautology and would prove nothing. Re-parsing a genuinely different string
@@ -80,7 +80,7 @@ const toTwentyFourHour = (text: string): string =>
 
 export interface DemoSttOptions {
   /**
-   * Simulates a synthesiser or recogniser losing a value — the failure pass 1
+   * Simulates a synthesiser or recogniser losing a value, the failure pass 1
    * structurally cannot catch, because the text was correct before it was
    * spoken. Applied as a transform on the recovered transcript.
    */
@@ -117,7 +117,7 @@ class DemoTranslate implements TranslateAdapter {
   readonly name = 'demo-translate'
 
   async translateFrame(request: TranslationRequest): Promise<TranslationResult> {
-    // Placeholders must survive verbatim — they are substituted after this
+    // Placeholders must survive verbatim, they are substituted after this
     // returns. A provider that mangled them would be caught by the gate as a
     // missing entity, which is the correct failure.
     return {
@@ -163,7 +163,7 @@ class DemoLangIdText implements LangIdTextAdapter {
  *
  * The demo rewriter reproduces that failure honestly: it shifts every time it
  * finds back by 30 minutes. The drift is COMPUTED FROM THE SOURCE, not
- * hardcoded — change the fixture's appointment time and the drifted value moves
+ * hardcoded, change the fixture's appointment time and the drifted value moves
  * with it, and the gate still blocks. A planted failure that only works for one
  * hardcoded value proves nothing.
  */

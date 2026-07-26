@@ -71,7 +71,7 @@ for (const c of t0.contacts) {
 rule('Advance the clock four hours. Same code.')
 console.log(dim('  channel   outcome                                      cost'))
 show(at(4))
-console.log(dim('\n  Nothing changed yet — the print batch closes at 18 hours.'))
+console.log(dim('\n  Nothing changed yet, the print batch closes at 18 hours.'))
 
 rule('Advance to T+19h. The batch has closed.')
 console.log(dim('  channel   outcome                                      cost'))
@@ -81,7 +81,7 @@ console.log(
 )
 console.log(dim('  It is reported, not hidden. Every vendor demo hides its failures.'))
 
-rule('The needs record — track B')
+rule('The needs record, track B')
 console.log(`  action:  ${t0.needsRecord.action}`)
 console.log(`  shown:   ${amber(t0.needsRecord.word)}`)
 console.log(dim(`\n  ${t0.needsRecord.why}`))

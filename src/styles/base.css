@@ -1,7 +1,7 @@
 /*
  * Base layer. Consumes the generated tokens; declares no values of its own.
  *
- * Logical properties throughout — margin-inline-start, not margin-left. Urdu is
+ * Logical properties throughout, margin-inline-start, not margin-left. Urdu is
  * in the demo set and the layout mirrors under dir="rtl" without a second
  * stylesheet.
  */
@@ -27,7 +27,7 @@ body {
   font-weight: var(--font-weight-regular);
 }
 
-/* Non-Latin scripts need a taller line box — 1.75 against 1.55. This is why
+/* Non-Latin scripts need a taller line box, 1.75 against 1.55. This is why
    leading is set per script rather than once.
    One family per script: Noto Sans does not carry these glyphs, and a silent
    fallback to a system face would render Latin digits where the rendition
@@ -49,7 +49,7 @@ body {
 }
 
 /* Urdu mirrors. Logical properties throughout mean this needs no second
-   stylesheet — the direction attribute is the whole change. */
+   stylesheet, the direction attribute is the whole change. */
 [dir='rtl'] {
   text-align: start;
 }
@@ -99,7 +99,7 @@ summary {
 }
 
 /* The perforation. Marks the tear line between rendition copies and the
-   outbound-to-inbound boundary in a thread — and nothing else. Decorative, so
+   outbound-to-inbound boundary in a thread, and nothing else. Decorative, so
    it is aria-hidden; the boundary it draws is always also stated in text. */
 .perforation {
   border: 0;

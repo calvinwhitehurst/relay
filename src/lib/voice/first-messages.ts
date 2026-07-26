@@ -3,7 +3,7 @@
  *
  * The voice agent identifies itself as automated in its FIRST SENTENCE, in the
  * patient's language, every time. This is implemented as a per-language
- * `first_message` on the agent — never as a system prompt instruction, because
+ * `first_message` on the agent, never as a system prompt instruction, because
  * a prompt instruction can be edited away, ignored under load, or lost when
  * someone tunes the persona. A first message is a fixed string the agent
  * speaks before the model is involved at all.
@@ -24,7 +24,7 @@ export interface FirstMessage {
    * Whether a native speaker has signed this off.
    *
    * All of these are currently FALSE. They are machine-drafted and must not
-   * reach a patient in that state — build-readiness §5 is explicit that voice
+   * reach a patient in that state, build-readiness §5 is explicit that voice
    * quality is verified with a native speaker, not by listening yourself. A
    * poorly worded disclosure is worse than none, because it signals the
    * service did not care enough to check.
@@ -76,7 +76,7 @@ export const FIRST_MESSAGES: readonly FirstMessage[] = [
  *   fi bg hr sk ta vi no hu pt-br fil
  *
  * From the demo set that leaves **English and Polish**. Urdu, Punjabi, Somali,
- * Bengali and Sylheti are all rejected — see docs/decisions.md N7.
+ * Bengali and Sylheti are all rejected, see docs/decisions.md N7.
  */
 export const AGENT_LANGUAGES = ['en', 'pl'] as const
 
@@ -106,7 +106,7 @@ export const AGENT_UNSUPPORTED = ['ur', 'so', 'pa', 'bn', 'syl'] as const
 export const agentCanSpeak = (language: string): boolean =>
   (AGENT_LANGUAGES as readonly string[]).includes(language)
 
-/** @deprecated Use AGENT_LANGUAGES or TTS_LANGUAGES — the distinction matters. */
+/** @deprecated Use AGENT_LANGUAGES or TTS_LANGUAGES, the distinction matters. */
 export const VOICE_LANGUAGES = TTS_LANGUAGES
 
 export const firstMessageFor = (language: string): FirstMessage => {
@@ -115,7 +115,7 @@ export const firstMessageFor = (language: string): FirstMessage => {
     throw new Error(
       `no first_message configured for "${language}". The agent must identify itself as ` +
         'automated in the first sentence, in the patient\'s language, every time. ' +
-        'A language with no disclosure has no agent path — see invariant 5.',
+        'A language with no disclosure has no agent path, see invariant 5.',
     )
   }
   return found
@@ -127,7 +127,7 @@ export const firstMessageFor = (language: string): FirstMessage => {
  * tests.
  */
 export const assertEveryLanguageHasDisclosure = (): void => {
-  // Every language we can speak at all — agent or one-way audio — needs a
+  // Every language we can speak at all, agent or one-way audio, needs a
   // disclosure. An audio rendition delivered by phone is still an automated
   // contact and still has to say so.
   const missing = TTS_LANGUAGES.filter(

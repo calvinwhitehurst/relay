@@ -12,7 +12,7 @@
  *   5. Gate pass 2. Round-trip the generated audio.
  *
  * A blocked rendition stops here and routes to a human. Nothing auto-clears
- * and nothing is retried — the stuck state is the feature.
+ * and nothing is retried, the stuck state is the feature.
  */
 import { gatePreSynthesis, gateRoundTrip, type GateResult } from '../gate/gate'
 import type { Payload } from '../payload/types'
@@ -46,7 +46,7 @@ export interface PipelineOptions {
   target: RenditionTarget
   language: string
   /** Injected so a test can choose a faithful or a drifting rewriter. Defaults
-   *  to faithful — drift is something a test opts into, never a surprise. */
+   *  to faithful, drift is something a test opts into, never a surprise. */
   rewriter?: RewriteAdapter
   stt?: DemoSttOptions
   /** Overrides RELAY_MODE. Real providers spend credits, so a test opts in
@@ -90,7 +90,7 @@ export const runRendition = async (
   //
   // Any other target rewrites only when a caller supplies one explicitly. That
   // is what lets a fault injection put drifted text in front of the gate for
-  // every rendition rather than only the easy read — the fault changes the
+  // every rendition rather than only the easy read, the fault changes the
   // input and the gate reaches its own conclusion, which is the difference
   // between demonstrating the gate and faking it.
   if (target === 'easy_read' || options.rewriter) {
@@ -151,7 +151,7 @@ export const runRendition = async (
  * After a rewrite the text has changed, so the slot offsets recorded at render
  * time are stale. Re-locate each rendered slot in the new text.
  *
- * A slot the rewriter altered will not be found verbatim — and that is the
+ * A slot the rewriter altered will not be found verbatim, and that is the
  * point. Whatever now sits in its place is recovered so the gate compares
  * against reality rather than against what we intended to render.
  *

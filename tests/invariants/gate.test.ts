@@ -1,5 +1,5 @@
 /**
- * Invariant 2 — the safety gate is rule-based and never model-based.
+ * Invariant 2, the safety gate is rule-based and never model-based.
  *
  * The tests that matter most here are the ones proving the planted failure is
  * genuine. A fixture that blocks because someone wrote "2:00pm" into it proves
@@ -109,7 +109,7 @@ describe('the gate never uses a model', () => {
   })
 })
 
-describe('pass 1 — pre-synthesis', () => {
+describe('pass 1, pre-synthesis', () => {
   it('passes a faithful English rendition', async () => {
     const outcome = await runRendition(APPOINTMENT_LETTER, { target: 'plain_language', language: 'en-GB' })
     expect(outcome.gateResults[0]!.outcome).toBe('passed')
@@ -215,7 +215,7 @@ describe('the planted failure is genuine', () => {
   })
 })
 
-describe('pass 2 — round-trip', () => {
+describe('pass 2, round-trip', () => {
   it('passes when the transcript differs in form but not in meaning', async () => {
     const outcome = await runRendition(APPOINTMENT_LETTER, { target: 'audio', language: 'en-GB' })
     const roundTrip = outcome.gateResults.find((r) => r.pass === 'round_trip')!
@@ -272,7 +272,7 @@ describe('pass 2 — round-trip', () => {
   })
 })
 
-describe('invariant 1 — refusals are not gate blocks', () => {
+describe('invariant 1, refusals are not gate blocks', () => {
   it('refuses to render a signed language rather than degrading', async () => {
     const outcome = await runRendition(APPOINTMENT_LETTER, { target: 'plain_language', language: 'sgn-gb' })
     expect(outcome.rendition).toBeNull()
@@ -288,7 +288,7 @@ describe('invariant 1 — refusals are not gate blocks', () => {
 
   it('does not refuse audio for a language with no written form', async () => {
     // Sylheti audio is refused here, but for the glossary rather than for the
-    // script — which is the correct distinction. Written renditions are refused
+    // script, which is the correct distinction. Written renditions are refused
     // outright; audio gets as far as needing approved clinical terms, and there
     // are none for Sylheti.
     const outcome = await runRendition(APPOINTMENT_LETTER, { target: 'audio', language: 'syl' })

@@ -1,7 +1,7 @@
 /**
  * The designer's VideoCall, ported verbatim from `Figma Build V2`.
  *
- * Unchanged. Its content is placeholder rather than live — see the banner the
+ * Unchanged. Its content is placeholder rather than live, see the banner the
  * route renders above it.
  */
 'use client'
@@ -85,7 +85,7 @@ function WaitingState() {
 function ConnectedState() {
   return (
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '10px', gap: '10px' }}>
-      {/* Interpreter tile — largest, top */}
+      {/* Interpreter tile, largest, top */}
       <div
         style={{
           flex: 2,
@@ -100,11 +100,11 @@ function ConnectedState() {
           border: '2px solid rgba(255,255,255,0.12)',
         }}
       >
-        {/* Placeholder — never an avatar/animation */}
+        {/* Placeholder, never an avatar/animation */}
         <div style={{ textAlign: 'center', padding: '24px' }}>
           <div style={{ fontSize: '48px', marginBottom: '8px', filter: 'grayscale(0.3)' }}>🧑‍💼</div>
           <p style={{ margin: 0, fontSize: '13px', color: 'rgba(255,255,255,0.4)', fontFamily: 'var(--font-family-base)', fontStyle: 'italic' }}>
-            Interpreter session — placeholder for demo
+            Interpreter session, placeholder for demo
           </p>
         </div>
         {/* Interpreter badge */}
@@ -427,19 +427,19 @@ export default function VideoCall() {
           {[
             {
               title: 'Interpreter tile is largest',
-              body: 'The interpreter\'s video is shown at least as large as the clinician\'s. Their hands and signing space are never cropped — the interpreter is the channel through which the conversation actually happens.',
+              body: 'The interpreter\'s video is shown at least as large as the clinician\'s. Their hands and signing space are never cropped, the interpreter is the channel through which the conversation actually happens.',
             },
             {
               title: 'Real person, always labelled',
-              body: 'Interpreter is identified by name and professional registration status as visible text. No avatar, no AI signing. If no real video is available, a labelled placeholder states "Interpreter session — placeholder for demo."',
+              body: 'Interpreter is identified by name and professional registration status as visible text. No avatar, no AI signing. If no real video is available, a labelled placeholder states "Interpreter session, placeholder for demo."',
             },
             {
               title: 'Waiting state gives a concrete estimate',
-              body: '"About 3 minutes" — never a vague "Connecting…" spinner. The patient is told who is joining and that the clinician is also waiting.',
+              body: '"About 3 minutes", never a vague "Connecting…" spinner. The patient is told who is joining and that the clinician is also waiting.',
             },
             {
               title: 'Connection lost offers a fallback',
-              body: '"Continue by text with Nadia" keeps the same registered interpreter and saves the session — the call ending is not the end of the appointment.',
+              body: '"Continue by text with Nadia" keeps the same registered interpreter and saves the session, the call ending is not the end of the appointment.',
             },
           ].map((note) => (
             <div

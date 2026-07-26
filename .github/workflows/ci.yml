@@ -18,7 +18,7 @@ jobs:
 
       # The blueprint is read at runtime by every service. A change that breaks
       # the schema, or leaves a dangling reference, is a breaking change to
-      # every consumer — so it fails here rather than in a demo.
+      # every consumer, so it fails here rather than in a demo.
       - run: npm run validate:blueprint
 
       # Types come from the schema and tokens come from the designer's export.
@@ -34,7 +34,7 @@ jobs:
 
       # The fixture pack is deterministic: same seed in, same bytes out. It is
       # regenerated rather than committed, then checked against its own
-      # integrity rules — no NPS anywhere, no risk score holding a value, cold
+      # integrity rules, no NPS anywhere, no risk score holding a value, cold
       # start rendering absent rather than zero, suppression applied before
       # publication.
       - uses: actions/setup-python@v5

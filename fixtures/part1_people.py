@@ -1,5 +1,5 @@
 """
-Relay synthetic fixture pack — people, organisation and the demo clock.
+Relay synthetic fixture pack, people, organisation and the demo clock.
 
 Reconstructed. The original module was lost; this one is rebuilt from the
 interface `build.py` uses and from the pack's own surviving output.
@@ -12,7 +12,7 @@ are loaded as ground truth and this module supplies only what was missing: the
 organisation, pathways, staff, interpreters and the escalation rota.
 
 Everything invented here is constrained by ids the surviving data already
-references — SYN-S1/S3/S4/S5/S6, SYN-I1, and the six PW- pathways.
+references, SYN-S1/S3/S4/S5/S6, SYN-I1, and the six PW- pathways.
 """
 import datetime as dt
 import json
@@ -125,7 +125,7 @@ INTERPRETERS = [
      "is_recorded_human_stub": True},
 ]
 
-# One row per band, and build.py indexes [0] on the match — so exactly one row
+# One row per band, and build.py indexes [0] on the match, so exactly one row
 # per band is required, not merely conventional.
 ROTA = [
     {"band": "band_1", "owner_id": "SYN-S3", "escalate_to": "SYN-S4",
@@ -147,13 +147,13 @@ def _load_cohort():
 
     Falls back to an empty list only if the file is missing, in which case
     build.py will fail loudly rather than silently produce a pack with no
-    patients — which is the right failure, because a regenerated cohort would
+    patients, which is the right failure, because a regenerated cohort would
     not match the hero ids the rest of the pack references.
     """
     path = os.path.join(HERE, "02-patients.json")
     if not os.path.exists(path):
         raise FileNotFoundError(
-            f"{path} is missing. The cohort is ground truth, not regenerated — "
+            f"{path} is missing. The cohort is ground truth, not regenerated, "
             "see docs/decisions.md N6. Restore it before building."
         )
     with open(path, encoding="utf-8") as f:
@@ -167,7 +167,7 @@ _ALL_PATIENTS = _load_cohort()
 # file cannot silently promote a background patient into the console.
 HERO_PATIENTS = [p for p in _ALL_PATIENTS if p["id"].startswith("SYN-P")]
 
-# Tier 2. Exists only to give the aggregate views enough n to be real —
+# Tier 2. Exists only to give the aggregate views enough n to be real,
 # suppression needs something to suppress and clustering needs something to
 # cluster. Deliberately flat names, so a screen that shows one looks wrong
 # immediately.
@@ -178,8 +178,8 @@ def build_background(n: int):
     """The background cohort, capped at n.
 
     Not generated. Returning a slice of the canonical file keeps every
-    downstream reference — instrument responses, the administration matrix,
-    theme observations — pointing at patients that actually exist.
+    downstream reference, instrument responses, the administration matrix,
+    theme observations, pointing at patients that actually exist.
     """
     if n > len(_BACKGROUND):
         raise ValueError(

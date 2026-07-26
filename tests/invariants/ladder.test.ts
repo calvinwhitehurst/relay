@@ -99,7 +99,7 @@ describe('capability', () => {
   })
 
   it('treats a qualified capability as support', () => {
-    // A letter carries ask_structured as reply_by_code_or_qr — narrow, but real.
+    // A letter carries ask_structured as reply_by_code_or_qr, narrow, but real.
     const { excluded } = resolveLadder(
       record({ channelPreference: ['letter'] }),
       { payloadType: 'ask_structured', now: NOON },
@@ -108,7 +108,7 @@ describe('capability', () => {
   })
 })
 
-describe('invariant 1 — signed languages are a channel class change', () => {
+describe('invariant 1, signed languages are a channel class change', () => {
   const bsl = record({
     languageClass: 'signed',
     language: 'sgn-gb',
@@ -133,7 +133,7 @@ describe('invariant 1 — signed languages are a channel class change', () => {
   })
 })
 
-describe('invariant 1 — deafblind blocks video', () => {
+describe('invariant 1, deafblind blocks video', () => {
   const deafblind = record({
     languageClass: 'tactile',
     permittedChannels: ['video', 'letter', 'braille'],
@@ -158,7 +158,7 @@ describe('invariant 1 — deafblind blocks video', () => {
       now: NOON,
     })
     expect(selected!.channelId).toBe('braille')
-    // The class change is still reported — it is what governs a conversation.
+    // The class change is still reported, it is what governs a conversation.
     expect(channelClassChange!.to).toBe('in_person')
   })
 

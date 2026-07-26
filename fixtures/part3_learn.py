@@ -1,11 +1,11 @@
 """
-Relay synthetic fixture pack — themes, domains, suppression and instruments.
+Relay synthetic fixture pack, themes, domains, suppression and instruments.
 
 Reconstructed. Almost all of this survived in the pack's own output:
 `09-themes.json` holds domains, themes and the suppression rule, and
 `11-instruments.json` holds the instruments and the administration matrix.
 
-They are loaded rather than rewritten. The theme set is hand-authored — three
+They are loaded rather than rewritten. The theme set is hand-authored, three
 themes are seeded at exactly n=3, n=4 and n=5 against a threshold of 5 so the
 boundary can be watched holding and crossing, and one of them indicts Relay's
 own large-print output. Retyping that from memory would lose the parts that
@@ -22,7 +22,7 @@ def _load(filename, *keys):
     if not os.path.exists(path):
         raise FileNotFoundError(
             f"{path} is missing. Themes and instruments are hand-authored ground "
-            "truth, not regenerated — see docs/decisions.md N6."
+            "truth, not regenerated, see docs/decisions.md N6."
         )
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
@@ -67,7 +67,7 @@ if SUPPRESSION["threshold"] != 5:
 _domain_ids = {d["id"] for d in DOMAINS}
 
 # Only mapped themes must resolve to a domain. A novel theme carries
-# domain_id: None *by design* — it is one the existing taxonomy has no home
+# domain_id: None *by design*, it is one the existing taxonomy has no home
 # for, which is precisely the kind the survey incumbents structurally cannot
 # find. Forcing every theme into a domain would erase the finding.
 _orphans = sorted(
@@ -89,7 +89,7 @@ if not any(t["taxonomy_status"] != "mapped" for t in THEMES):
 # credible. This theme is a defect in Relay's own large-print output and is
 # meant to stay.
 if "TH-QR-UNUSABLE" not in _theme_ids:
-    raise ValueError("TH-QR-UNUSABLE was removed. Keep it — see the pack README §4.")
+    raise ValueError("TH-QR-UNUSABLE was removed. Keep it, see the pack README §4.")
 
 # No recommend-style or Net Promoter scoring, anywhere.
 for _inst in INSTRUMENTS:

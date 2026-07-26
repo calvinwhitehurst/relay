@@ -84,7 +84,7 @@ export const InterpreterPreBrief = ({
                     hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short',
                   })}
                 </time>{' '}
-                — at routing time
+               , at routing time
               </dd>
             </div>
             <div>
@@ -98,7 +98,7 @@ export const InterpreterPreBrief = ({
         ) : (
           <p style={{ margin: 0, color: 'var(--color-red)', fontWeight: 'var(--font-weight-semibold)' }}>
             No interpreter available. The contact does not resolve, and no channel substitutes for
-            one — changing channel cannot manufacture supply.
+            one, changing channel cannot manufacture supply.
           </p>
         )}
       </div>
@@ -130,7 +130,7 @@ export const InterpreterPreBrief = ({
       <div style={panel}>
         <h3 style={heading}>Terminology likely to arise</h3>
         <p style={{ ...meta, margin: '0 0 var(--space-3)' }}>
-          From the payload glossary — the same protected terms the rendition service refuses to
+          From the payload glossary, the same protected terms the rendition service refuses to
           free-translate. Sign equivalents are agreed with the interpreter, not assumed.
         </p>
         <ul style={{ margin: 0, paddingInlineStart: 'var(--space-4)', display: 'grid', gap: 'var(--space-2)' }}>
@@ -138,7 +138,7 @@ export const InterpreterPreBrief = ({
             <li key={term.id}>
               <strong>{term.term}</strong>
               <span style={{ ...meta, display: 'block' }}>
-                To be confirmed with the interpreter — no agreed sign equivalent is recorded
+                To be confirmed with the interpreter, no agreed sign equivalent is recorded
               </span>
             </li>
           ))}
@@ -148,7 +148,7 @@ export const InterpreterPreBrief = ({
 
     <p style={{ margin: 'var(--space-4) 0 0', ...meta, maxInlineSize: '70ch' }}>
       Minimum necessary only. The pre-brief carries what the interpreter needs to do the job and
-      nothing else — an interpreter does not need the patient&rsquo;s full record to interpret one
+      nothing else, an interpreter does not need the patient&rsquo;s full record to interpret one
       appointment.
     </p>
   </section>

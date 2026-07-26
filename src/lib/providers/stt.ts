@@ -1,7 +1,7 @@
 /**
  * Speech to text. ElevenLabs Scribe is the default.
  *
- * STUBBED — no SDK calls yet. See docs/stubbed.md.
+ * STUBBED, no SDK calls yet. See docs/stubbed.md.
  */
 import {
   AdapterNotImplemented,

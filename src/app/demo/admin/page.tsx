@@ -1,5 +1,5 @@
 /**
- * F1 · Admin demo — reach and fairness dashboard.
+ * F1 · Admin demo, reach and fairness dashboard.
  *
  * The presentation is the designer's `AdminDashboard`, ported verbatim from
  * `Figma Build V2`. This file does the part she cannot: reads the cohort from
@@ -26,7 +26,7 @@ import { ACCESS_CRITERIA, toAsr, toCohorts, toFindings, toLanguages, toReachChai
 import { baselineIsIllustrative, getKpi } from '@/lib/blueprint/loader'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'Communication reach and equity — Relay' }
+export const metadata: Metadata = { title: 'Communication reach and equity, Relay' }
 
 const GENERATED = new Date('2026-08-04T09:14:00Z')
 
@@ -76,7 +76,7 @@ export default async function AdminPage() {
    *
    * This was on my version of the screen and went with it when hers replaced
    * it. Her dashboard shows counts rather than baselines, so the invariant was
-   * technically satisfied by there being nothing to label — but a reach report
+   * technically satisfied by there being nothing to label, but a reach report
    * that never states its baseline leaves a commissioner to assume one, and
    * assuming is what the flag exists to prevent.
    */

@@ -128,7 +128,7 @@ const NAV_SECTIONS: NavSection[] = [
   {
     key: 'engine',
     heading: 'The engine',
-    subheading: 'Screens with no design yet — logic made visible',
+    subheading: 'Screens with no design yet, logic made visible',
     accentColor: '#ffab91',
     accentBg: 'rgba(255,171,145,0.15)',
     dot: '#ffab91',
@@ -155,7 +155,7 @@ export default function Shell({ children }: { children: ReactNode }) {
    * The active screen comes from the pathname.
    *
    * This was passed down from the layout via a header set in middleware, which
-   * silently did not arrive — every route highlighted the admin dashboard and
+   * silently did not arrive, every route highlighted the admin dashboard and
    * nothing failed. The shell is already a client component, so reading the
    * pathname here removes both the middleware and the failure mode.
    */

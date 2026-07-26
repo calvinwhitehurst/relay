@@ -2,7 +2,7 @@
  * The frame-and-slot payload model.
  *
  * A payload is a template. The *frame* is prose and may be translated. The
- * *slots* are typed entity values — dates, times, doses, phone numbers — and
+ * *slots* are typed entity values, dates, times, doses, phone numbers, and
  * are never sent to a translation provider. They are substituted after
  * translation, rendered into the target locale's numeral system.
  *
@@ -18,7 +18,7 @@ import type { EntityKind } from '../entities/normalise'
 
 export interface Slot {
   /** Stable across every rendition of this payload. The gate compares by id,
-   *  and the UI highlights by id — neither can match on text, because an Urdu
+   *  and the UI highlights by id, neither can match on text, because an Urdu
    *  rendition shares no characters with the source. */
   id: string
   kind: EntityKind
@@ -34,7 +34,7 @@ export interface GlossaryTerm {
   /** The source term. */
   term: string
   /** Approved translations, keyed by BCP-47 tag. A term with no approved
-   *  translation for the target language is not free-translated — the
+   *  translation for the target language is not free-translated, the
    *  rendition blocks and routes to a human. */
   approved: Record<string, string>
 }
@@ -70,7 +70,7 @@ export class PayloadDefect extends Error {
 /**
  * Structural validation. A payload whose frame references a slot that does not
  * exist would render a literal `{{appt_time}}` into a patient letter, which is
- * both a defect and — because the gate would find no time to compare — a
+ * both a defect and, because the gate would find no time to compare, a
  * silent one.
  */
 export const validatePayload = (payload: Payload): void => {

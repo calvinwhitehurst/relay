@@ -1,9 +1,9 @@
 /* ============================================================
-   Relay Design System — NHS-aligned design tokens
+   Relay Design System, NHS-aligned design tokens
    Update these variables to change the visual language globally.
    ============================================================ */
 
-/* ── Plus Jakarta Sans — variable font via Figma CDN ── */
+/* ── Plus Jakarta Sans, variable font via Figma CDN ── */
 @font-face {
   font-family: 'Plus Jakarta Sans';
   font-style: normal;
@@ -44,7 +44,7 @@
   --color-purple: #330072;
   --color-purple-light: #ede8f5;
 
-  /* Band urgency colours — always paired with label + icon */
+  /* Band urgency colours, always paired with label + icon */
   --color-band-1: #da291c;   /* respond within 15 min */
   --color-band-1-bg: #fce8e7;
   --color-band-2: #d5821a;   /* respond within 1 hr */
@@ -130,7 +130,7 @@
   --interactive-focus-ring: 3px solid var(--color-yellow);
 
   /* ── Patient-facing letter specific ── */
-  --letter-font-size: 1.25rem;        /* 20px — large print base */
+  --letter-font-size: 1.25rem;        /* 20px, large print base */
   --letter-line-height: var(--line-height-loose);
   --letter-max-width: 680px;
   --letter-body-color: var(--color-grey-900);
@@ -152,7 +152,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ── Focus styles — always visible, never colour-only ── */
+/* ── Focus styles, always visible, never colour-only ── */
 :focus-visible {
   outline: var(--interactive-focus-ring);
   outline-offset: 2px;

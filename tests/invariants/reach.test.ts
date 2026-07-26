@@ -2,8 +2,8 @@
  * The reach report. Phase 5.
  *
  * These run against the generated fixture pack rather than hand-made rows,
- * because the properties that matter — a cold-start cohort rendering absent,
- * suppression holding — only appear at population scale.
+ * because the properties that matter, a cold-start cohort rendering absent,
+ * suppression holding, only appear at population scale.
  */
 import { describe, expect, it } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'

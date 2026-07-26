@@ -75,7 +75,7 @@ class ElevenLabsTts implements TtsAdapter {
           model_id: modelId,
           // Seeded by default. Without one, the same text produces different
           // audio on every call, and "any rendition can be reproduced and
-          // re-gated" stops being true — observed directly: consecutive runs
+          // re-gated" stops being true, observed directly: consecutive runs
           // of this letter transcribed the date three different ways.
           seed: request.seed ?? DEFAULT_SEED,
         }),
@@ -113,7 +113,7 @@ class ScribeStt implements SttAdapter {
 
   async transcribe(request: TranscriptionRequest): Promise<TranscriptionResult> {
     // Invariant 9. Disfluencies and false starts are evidence, so the flag that
-    // strips them is never set — and is rejected here rather than trusted to a
+    // strips them is never set, and is rejected here rather than trusted to a
     // provider default.
     if (request.noVerbatim) {
       throw new Error('stt: no_verbatim is never enabled. Verbatim transcripts are an invariant.')

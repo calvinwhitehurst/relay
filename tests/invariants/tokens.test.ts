@@ -1,5 +1,5 @@
 /**
- * Invariant 6 — no state communicated by colour alone.
+ * Invariant 6, no state communicated by colour alone.
  *
  * These run against the generated token layer, so they fail if the next export
  * drops a required word or lets a pairing slip below AA. That is the point: the
@@ -32,7 +32,7 @@ const hex = (name: string): string => {
   return value
 }
 
-describe('invariant 6 — every state carries a word', () => {
+describe('invariant 6, every state carries a word', () => {
   it('gives every status value a non-empty required word', () => {
     for (const entry of ALL_STATUSES) {
       expect(entry.word.trim(), `${entry.group}/${entry.value}`).not.toBe('')
@@ -80,7 +80,7 @@ describe('invariant 6 — every state carries a word', () => {
 
 describe('the four bands', () => {
   /**
-   * The V2 palette gives each band its own colour — red, amber, blue, grey.
+   * The V2 palette gives each band its own colour, red, amber, blue, grey.
    *
    * The earlier token export ruled the opposite way and said why: "four bands
    * in four colours is a severity ramp, which Principle 03 forbids and which no
@@ -157,7 +157,7 @@ describe('AAA is the target', () => {
 describe('type and space', () => {
   it('ships only the four weights the family carries', () => {
     // A weight the family does not ship synthesises in-browser and degrades
-    // stroke contrast — ACC-F1-16.
+    // stroke contrast, ACC-F1-16.
     const weights = Object.entries(type)
       .map(([, t]) => t.weight)
       .filter(Boolean)

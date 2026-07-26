@@ -1,7 +1,7 @@
 {
   "generated": "2026-07-25T09:00:00Z",
   "window_weeks": 12,
-  "measurement_status": "SYNTHETIC — instrumentation demonstrated, no measured result claimed",
+  "measurement_status": "SYNTHETIC, instrumentation demonstrated, no measured result claimed",
   "baseline_is_illustrative": true,
   "reach_by_cohort": [
     {
@@ -186,7 +186,7 @@
     }
   ],
   "fairness": {
-    "measurement_status": "SYNTHETIC — apparatus only. Claiming a measured fairness result off a synthetic cohort would be the single most damaging thing in this pack.",
+    "measurement_status": "SYNTHETIC, apparatus only. Claiming a measured fairness result off a synthetic cohort would be the single most damaging thing in this pack.",
     "metric": "mean per-utterance ASR confidence (proxy for word error rate in the fixture)",
     "threshold_pp": 5.0,
     "alert_owner_id": "SYN-S3",

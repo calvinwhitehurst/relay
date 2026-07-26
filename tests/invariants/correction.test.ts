@@ -1,5 +1,5 @@
 /**
- * Invariant 4 — two-track language correction. Phase 4, the payoff.
+ * Invariant 4, two-track language correction. Phase 4, the payoff.
  *
  * The test that carries the demo is the clock one: at T+0 the letter recalls,
  * at T+4h it does not, from the same code path.
@@ -58,7 +58,7 @@ describe('the fan-out across in-flight contacts', () => {
   })
 
   it('gives every outcome a word, never a bare code', () => {
-    // Invariant 6 — no state communicated by colour alone.
+    // Invariant 6, no state communicated by colour alone.
     for (const resolved of resolveCorrection(input()).contacts) {
       expect(resolved.word.trim()).not.toBe('')
       expect(resolved.word).not.toBe(resolved.outcome)
@@ -87,7 +87,7 @@ describe('the clock changes the answer', () => {
     const letter = outcomeOf(resolveCorrection(input({ now: at(19) })), 'CT-C')
     expect(letter.arrivalLagDays).toBe(3)
     expect(letter.marginalCost).toBe('high')
-    // guards.budget_guard — a high-cost reissue needs a named approver.
+    // guards.budget_guard, a high-cost reissue needs a named approver.
     expect(letter.approverRequired).toBe(true)
     expect(letter.reason).toMatch(/cannot be pulled back/i)
   })
@@ -131,12 +131,12 @@ describe('the hold policy', () => {
   })
 })
 
-describe('invariant 4 — two tracks', () => {
+describe('invariant 4, two tracks', () => {
   it('writes provisional on a model-assisted detection', () => {
     const result = resolveCorrection(input({ trigger: 'inbound_language_detected' }))
     expect(result.needsRecord.action).toBe('written_provisional')
     expect(result.needsRecord.requiresAssertion).toBe(true)
-    expect(result.needsRecord.word).toBe('Provisional — awaiting confirmation')
+    expect(result.needsRecord.word).toBe('Provisional, awaiting confirmation')
     // Track A still runs. Re-rendering is reversible.
     expect(result.reRendered).toBe(true)
   })

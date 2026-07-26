@@ -19,7 +19,7 @@ const schema = JSON.parse(readFileSync(schemaPath, 'utf8'))
 
 const banner = `/* eslint-disable */
 /**
- * GENERATED FILE — DO NOT EDIT.
+ * GENERATED FILE, DO NOT EDIT.
  *
  * Source:    blueprint/blueprint.schema.json
  * Generator: scripts/generate-blueprint-types.mjs
@@ -35,7 +35,7 @@ const ts = await compile(schema, 'RelayBlueprint', {
 })
 
 // The root interface is named from the schema's `title`, so it changes if the
-// title does. Pin a stable alias for consumers — the loader imports this one.
+// title does. Pin a stable alias for consumers, the loader imports this one.
 const rootName = ts.match(/^export interface (\w+) \{/m)?.[1]
 if (!rootName) {
   throw new Error('could not identify the generated root interface')

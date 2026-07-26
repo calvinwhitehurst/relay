@@ -5,7 +5,7 @@
  * Demo mode is a mode of the real build, not a separate app. Every screen,
  * service and event is the same code in both modes; what swaps is the adapter
  * layer at the edges. So these controls manipulate *session state*, never
- * behaviour — there is no branch anywhere that reads "if demo, do something
+ * behaviour, there is no branch anywhere that reads "if demo, do something
  * different".
  *
  * The clock is a per-session offset and never a global. Two people can poke at
@@ -138,7 +138,7 @@ export const hasFault = (session: DemoSession, fault: Fault): boolean => session
  *
  * Returns a fresh session with the same id, so the scoped delete that clears
  * the session's rows in Postgres has something to key on. The id surviving is
- * the point — reset means "clear my data", not "give me a new identity", and a
+ * the point, reset means "clear my data", not "give me a new identity", and a
  * shared session URL must keep working after someone presses it.
  *
  * The history is kept, because what a visitor did to the sandbox is itself

@@ -19,15 +19,15 @@
  *   and five synthetic patients do not provide it.
  *
  *   ASR confidence and extraction confidence never mix. They are separate
- *   measurements answering different questions — was the audio heard, and was
- *   the answer understood — and averaging them produces a number that means
+ *   measurements answering different questions, was the audio heard, and was
+ *   the answer understood, and averaging them produces a number that means
  *   nothing.
  */
 
 export interface UtteranceSample {
   id: string
   patientId: string
-  /** Cohort labels. See `consentedLabels` — holding these may itself require
+  /** Cohort labels. See `consentedLabels`, holding these may itself require
    *  consent the platform does not have. */
   cohort: Record<string, string | null>
   /** How well the recogniser heard the audio. Never extraction confidence. */
@@ -68,7 +68,7 @@ export interface CohortFairnessRow {
   cohort: string
   dimension: string
   n: number
-  /** Null where suppressed — never a number a reader might quote. */
+  /** Null where suppressed, never a number a reader might quote. */
   meanAsrConfidence: number | null
   wordErrorRate: number | null
   suppressed: boolean
@@ -190,7 +190,7 @@ export const buildFairnessPanel = (
           : Math.round((samples.reduce((sum, s) => sum + s.asrConfidence, 0) / samples.length) * 1000) / 1000,
         wordErrorRate: suppressed || !truth.length ? null : Math.round(wordErrorRate(truth)! * 1000) / 1000,
         suppressed,
-        word: suppressed ? `Suppressed — fewer than ${SUPPRESSION_THRESHOLD} recordings` : cohort,
+        word: suppressed ? `Suppressed, fewer than ${SUPPRESSION_THRESHOLD} recordings` : cohort,
       }
     })
 
@@ -209,7 +209,7 @@ export const buildFairnessPanel = (
     caveat: hasGroundTruth
       ? `Word error rate measured against ${groundTruth.length} human reference transcripts. ` +
         'A real measurement over a small sample, not a population result.'
-      : 'SYNTHETIC — apparatus only. Cohort labels are attached, a metric is computed, a ' +
+      : 'SYNTHETIC, apparatus only. Cohort labels are attached, a metric is computed, a ' +
         'threshold is configured and an owner is named. The numbers are manufactured and ' +
         'must not be presented as a measured fairness result to anyone.',
     metric: hasGroundTruth
@@ -236,7 +236,7 @@ export const buildFairnessPanel = (
         'It is not a model of behaviour and must not be presented as one.',
       'Cohort labels assume consent this platform does not model. Whether per-cohort ' +
         'measurement is achievable without collecting characteristics patients have not ' +
-        'agreed to share is unresolved — see risk Q6.',
+        'agreed to share is unresolved, see risk Q6.',
     ],
     consentedLabels: [dimension],
   }

@@ -14,7 +14,7 @@
  *   attribute an event to the wrong service, deliberately or otherwise.
  *
  *   The in-memory log exposes no delete or update. In Postgres the same
- *   property is a revoked grant — if the application can rewrite its own audit
+ *   property is a revoked grant, if the application can rewrite its own audit
  *   trail it is a log file, not governance infrastructure.
  */
 import { eventNames, getEvent, getFlow } from '../blueprint/loader'
@@ -45,7 +45,7 @@ export interface AuditSink {
 
 /**
  * In-memory sink. Returns defensive copies, and has no removal method by
- * design — appending is the only operation.
+ * design, appending is the only operation.
  */
 export class MemoryAuditSink implements AuditSink {
   #entries: AuditEntry[] = []
@@ -78,7 +78,7 @@ export class UnknownEvent extends Error {
   constructor(name: string, known: readonly string[]) {
     super(
       `"${name}" is not a blueprint event. Known: ${known.join(', ')}. ` +
-        'Events are emitted by name from the blueprint — adding one means adding it there, ' +
+        'Events are emitted by name from the blueprint, adding one means adding it there, ' +
         'not here.',
     )
     this.name = 'UnknownEvent'
