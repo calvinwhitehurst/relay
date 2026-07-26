@@ -54,3 +54,7 @@ npm-debug.log*
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Video, kept out of the repo
+*.mp4
+*.mov
