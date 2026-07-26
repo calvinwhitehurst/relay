@@ -3,20 +3,20 @@
 .page {
   max-inline-size: 80rem;
   margin-inline: auto;
-  padding: var(--space-5) var(--space-4) var(--space-8);
+  padding: var(--space-5) var(--space-4) var(--space-10);
 }
 
 .h1 {
-  font-size: var(--type-3xl);
-  font-weight: var(--weight-bold);
-  line-height: var(--leading-snug);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-snug);
   margin-block: var(--space-4) var(--space-5);
 }
 
 .h2 {
-  font-size: var(--type-xl);
-  font-weight: var(--weight-semibold);
-  margin-block: var(--space-7) var(--space-2);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  margin-block: var(--space-10) var(--space-2);
 }
 
 .lede,
@@ -27,21 +27,21 @@
 }
 
 .note {
-  font-size: var(--type-sm);
+  font-size: var(--font-size-sm);
 }
 
 .synthetic {
   background: var(--color-grey-50);
   border-inline-start: var(--space-1) solid var(--color-nhs-blue);
   padding: var(--space-3);
-  border-radius: var(--radius-surface);
+  border-radius: var(--radius-md);
   max-inline-size: 80ch;
   margin-block: 0;
 }
 
 .detection {
   background: var(--color-grey-50);
-  border-radius: var(--radius-surface);
+  border-radius: var(--radius-md);
   padding: var(--space-4);
   border-inline-start: var(--space-1) solid var(--color-amber);
 }
@@ -58,13 +58,13 @@
 }
 
 .meta dt {
-  font-size: var(--type-xs);
+  font-size: var(--font-size-xs);
   color: var(--color-grey-700);
 }
 
 .meta dd {
   margin: 0;
-  font-weight: var(--weight-medium);
+  font-weight: var(--font-weight-medium);
 }
 
 /* Clock */
@@ -81,11 +81,11 @@
   min-block-size: var(--target-min);
   padding-inline: var(--space-4);
   border: var(--border-width-md, 2px) solid var(--color-grey-300);
-  border-radius: var(--radius-surface);
+  border-radius: var(--radius-md);
   background: var(--color-white);
   color: var(--color-grey-900);
   text-decoration: none;
-  font-weight: var(--weight-semibold);
+  font-weight: var(--font-weight-semibold);
   font-variant-numeric: tabular-nums;
 }
 
@@ -96,8 +96,8 @@
 }
 
 .clockNow {
-  font-family: var(--font-mono);
-  font-size: var(--type-sm);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
   color: var(--color-grey-700);
   margin-block: 0 var(--space-3);
 }
@@ -113,7 +113,7 @@
 .table caption {
   text-align: start;
   color: var(--color-grey-700);
-  font-size: var(--type-sm);
+  font-size: var(--font-size-sm);
   padding-block-end: var(--space-2);
   max-inline-size: 70ch;
 }
@@ -127,13 +127,13 @@
 }
 
 .table thead th {
-  font-size: var(--type-xs);
+  font-size: var(--font-size-xs);
   color: var(--color-grey-700);
   border-block-end: var(--border-width-md, 2px) solid var(--color-grey-300);
 }
 
 .table tbody th {
-  font-weight: var(--weight-semibold);
+  font-weight: var(--font-weight-semibold);
   text-transform: capitalize;
 }
 
@@ -147,9 +147,9 @@
   align-items: center;
   gap: var(--space-1);
   padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-control);
-  font-size: var(--type-sm);
-  font-weight: var(--weight-medium);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
 }
 
 .pill[data-family='confirmed'] { background: var(--color-green-light); color: var(--color-green); }
@@ -162,26 +162,26 @@
 .approver {
   display: block;
   margin-block-start: var(--space-1);
-  font-size: var(--type-xs);
-  font-weight: var(--weight-semibold);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
   color: var(--color-red);
 }
 
 .lag {
   color: var(--color-red);
-  font-weight: var(--weight-medium);
+  font-weight: var(--font-weight-medium);
 }
 
 .why {
   max-inline-size: 34rem;
   color: var(--color-grey-700);
-  font-size: var(--type-sm);
-  line-height: var(--leading-normal);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
 }
 
 .mono {
-  font-family: var(--font-mono);
-  font-size: var(--type-xs);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
 }
 
 /* The record, deliberately beside the contacts rather than elsewhere. */
@@ -189,7 +189,7 @@
   margin-block-start: var(--space-6);
   padding: var(--space-4);
   border: var(--border-width-md, 2px) solid var(--color-amber);
-  border-radius: var(--radius-surface);
+  border-radius: var(--radius-md);
   background: var(--color-white);
 }
 
@@ -207,5 +207,5 @@
 .events li {
   background: var(--color-grey-100);
   padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-sm);
 }

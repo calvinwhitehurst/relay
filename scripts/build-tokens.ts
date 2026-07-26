@@ -18,11 +18,22 @@
  * numbers — "measured from the hex pairs on this page, not quoted" — and a
  * token set that silently drifts below AAA is worse than one that fails loudly.
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+
+const walk = (dir: string): string[] => {
+  try {
+    return readdirSync(dir).flatMap((entry) => {
+      const path = join(dir, entry)
+      return statSync(path).isDirectory() ? walk(path) : [path]
+    })
+  } catch {
+    return []
+  }
+}
 
 /**
  * Two sources, because the design system arrived in two halves.
@@ -281,6 +292,12 @@ const ADDITIONS = `
   --target-min: 44px;
   --target-gap: 8px;
 
+  /* Focus, decomposed. Her file carries --interactive-focus-ring as one
+     shorthand; these are the parts, for rules that need them separately. */
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --focus-colour: var(--color-nhs-blue);
+
   /* Non-Latin scripts need a taller line box than the Latin body. Bengali sets
      at 1.75 against 1.55, which is why leading is per script rather than once. */
   --font-family-script: 'Noto Sans', 'Noto Sans Bengali', 'Noto Sans Arabic', 'Noto Sans Gurmukhi', sans-serif;
@@ -392,6 +409,38 @@ export const statusEntry = (group: string, value: string): StatusEntry => {
 
 export const statusGroups = (): readonly string[] => [...new Set(STATUS_MAP.map((e) => e.group))]
 `
+
+// ---------------------------------------------------------------- consumers
+//
+// Every var() a stylesheet references must resolve. A missing token does not
+// error in CSS — it silently falls back to the browser default, so a screen
+// keeps rendering while quietly losing its type scale, its spacing and its
+// radii. That is exactly how these screens drifted away from the design
+// without anything failing.
+
+const consumerFiles = [
+  ...readdirSync(join(root, 'src/styles')).map((f) => join(root, 'src/styles', f)),
+  ...walk(join(root, 'src/app')).filter((f) => f.endsWith('.module.css')),
+].filter((f) => f.endsWith('.css') && !f.endsWith('tokens.css'))
+
+/** Defined at runtime by next/font on the <html> element, not in this file. */
+const RUNTIME_TOKENS = new Set([
+  'font-ui-loaded', 'font-mono-loaded',
+  'font-arabic-loaded', 'font-bengali-loaded', 'font-gurmukhi-loaded',
+])
+
+const declared = new Set([...cssOut.matchAll(/--([a-z0-9-]+)\s*:/g)].map((m) => m[1]!))
+for (const file of consumerFiles) {
+  const body = readFileSync(file, 'utf8')
+  for (const [, token] of body.matchAll(/var\(--([a-z0-9-]+)/g)) {
+    if (!declared.has(token!) && !RUNTIME_TOKENS.has(token!)) {
+      problems.push(
+        `${file.replace(root + '/', '')} references --${token}, which no token declares. ` +
+          'CSS resolves a missing variable to nothing and keeps rendering, so this fails here instead.',
+      )
+    }
+  }
+}
 
 // ---------------------------------------------------------------- write
 

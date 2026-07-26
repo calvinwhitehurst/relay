@@ -15,16 +15,16 @@
 html {
   /* Never a fixed px root size: it breaks the browser's own text scaling, and
      400% zoom is a hard requirement. */
-  font-family: var(--font-ui-loaded), var(--font-ui);
+  font-family: var(--font-ui-loaded), var(--font-family-base);
   color: var(--color-black);
   background: var(--color-white);
 }
 
 body {
   margin: 0;
-  font-size: var(--type-base);
-  line-height: var(--leading-normal);
-  font-weight: var(--weight-regular);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  font-weight: var(--font-weight-regular);
 }
 
 /* Non-Latin scripts need a taller line box — 1.75 against 1.55. This is why
@@ -33,19 +33,19 @@ body {
    fallback to a system face would render Latin digits where the rendition
    specified Eastern Arabic ones. */
 :lang(bn) {
-  font-family: var(--font-bengali-loaded), var(--font-script);
-  line-height: var(--leading-script);
+  font-family: var(--font-bengali-loaded), var(--font-family-script);
+  line-height: var(--line-height-script);
 }
 
 :lang(ur),
 :lang(ar) {
-  font-family: var(--font-arabic-loaded), var(--font-script);
-  line-height: var(--leading-script);
+  font-family: var(--font-arabic-loaded), var(--font-family-script);
+  line-height: var(--line-height-script);
 }
 
 :lang(pa) {
-  font-family: var(--font-gurmukhi-loaded), var(--font-script);
-  line-height: var(--leading-script);
+  font-family: var(--font-gurmukhi-loaded), var(--font-family-script);
+  line-height: var(--line-height-script);
 }
 
 /* Urdu mirrors. Logical properties throughout mean this needs no second
@@ -58,8 +58,8 @@ code,
 kbd,
 samp,
 .code {
-  font-family: var(--font-mono-loaded), var(--font-mono);
-  font-size: var(--type-sm);
+  font-family: var(--font-mono-loaded), var(--font-family-mono);
+  font-size: var(--font-size-sm);
 }
 
 /* Focus: 2px solid ink at 2px offset. Never suppressed, and never obscured by a
@@ -90,7 +90,7 @@ summary {
   background: var(--color-white);
   color: var(--color-black);
   border: var(--focus-width) solid var(--color-black);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-sm);
   transform: translateY(-200%);
 }
 
