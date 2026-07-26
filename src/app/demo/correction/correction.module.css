@@ -1,0 +1,211 @@
+/* Correction console. Generated tokens only. */
+
+.page {
+  max-inline-size: 80rem;
+  margin-inline: auto;
+  padding: var(--space-5) var(--space-4) var(--space-8);
+}
+
+.h1 {
+  font-size: var(--type-3xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
+  margin-block: var(--space-4) var(--space-5);
+}
+
+.h2 {
+  font-size: var(--type-xl);
+  font-weight: var(--weight-semibold);
+  margin-block: var(--space-7) var(--space-2);
+}
+
+.lede,
+.note {
+  color: var(--color-grey-700);
+  max-inline-size: 70ch;
+  margin-block: 0 var(--space-3);
+}
+
+.note {
+  font-size: var(--type-sm);
+}
+
+.synthetic {
+  background: var(--color-grey-50);
+  border-inline-start: var(--space-1) solid var(--color-nhs-blue);
+  padding: var(--space-3);
+  border-radius: var(--radius-surface);
+  max-inline-size: 80ch;
+  margin-block: 0;
+}
+
+.detection {
+  background: var(--color-grey-50);
+  border-radius: var(--radius-surface);
+  padding: var(--space-4);
+  border-inline-start: var(--space-1) solid var(--color-amber);
+}
+
+.detection .h2 {
+  margin-block-start: 0;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  margin-block: 0 var(--space-3);
+}
+
+.meta dt {
+  font-size: var(--type-xs);
+  color: var(--color-grey-700);
+}
+
+.meta dd {
+  margin: 0;
+  font-weight: var(--weight-medium);
+}
+
+/* Clock */
+.clock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-end: var(--space-2);
+}
+
+.clockStep {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  padding-inline: var(--space-4);
+  border: var(--border-width-md, 2px) solid var(--color-grey-300);
+  border-radius: var(--radius-surface);
+  background: var(--color-white);
+  color: var(--color-grey-900);
+  text-decoration: none;
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.clockStep[data-active='true'] {
+  background: var(--color-nhs-blue);
+  border-color: var(--color-nhs-blue);
+  color: var(--color-white);
+}
+
+.clockNow {
+  font-family: var(--font-mono);
+  font-size: var(--type-sm);
+  color: var(--color-grey-700);
+  margin-block: 0 var(--space-3);
+}
+
+/* Table */
+.tableScroll { overflow-x: auto; }
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.table caption {
+  text-align: start;
+  color: var(--color-grey-700);
+  font-size: var(--type-sm);
+  padding-block-end: var(--space-2);
+  max-inline-size: 70ch;
+}
+
+.table th,
+.table td {
+  text-align: start;
+  padding: var(--space-3) var(--space-2);
+  border-block-end: var(--border-width-sm, 1px) solid var(--color-grey-200);
+  vertical-align: top;
+}
+
+.table thead th {
+  font-size: var(--type-xs);
+  color: var(--color-grey-700);
+  border-block-end: var(--border-width-md, 2px) solid var(--color-grey-300);
+}
+
+.table tbody th {
+  font-weight: var(--weight-semibold);
+  text-transform: capitalize;
+}
+
+.table tr[data-outcome='unrecallable'] {
+  background: var(--color-red-light);
+}
+
+/* Pills carry icon, text and colour together. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+  font-size: var(--type-sm);
+  font-weight: var(--weight-medium);
+}
+
+.pill[data-family='confirmed'] { background: var(--color-green-light); color: var(--color-green); }
+.pill[data-family='provisional'] { background: var(--color-amber-light); color: var(--color-amber); }
+.pill[data-family='attention'] { background: var(--color-purple-light); color: var(--color-purple); }
+.pill[data-family='failed'] { background: var(--color-red-light); color: var(--color-red); }
+
+.pillRow { margin-block: 0 var(--space-3); }
+
+.approver {
+  display: block;
+  margin-block-start: var(--space-1);
+  font-size: var(--type-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-red);
+}
+
+.lag {
+  color: var(--color-red);
+  font-weight: var(--weight-medium);
+}
+
+.why {
+  max-inline-size: 34rem;
+  color: var(--color-grey-700);
+  font-size: var(--type-sm);
+  line-height: var(--leading-normal);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--type-xs);
+}
+
+/* The record, deliberately beside the contacts rather than elsewhere. */
+.record {
+  margin-block-start: var(--space-6);
+  padding: var(--space-4);
+  border: var(--border-width-md, 2px) solid var(--color-amber);
+  border-radius: var(--radius-surface);
+  background: var(--color-white);
+}
+
+.record .h2 { margin-block-start: 0; }
+
+.events {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin-block: 0 var(--space-3);
+}
+
+.events li {
+  background: var(--color-grey-100);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+}
