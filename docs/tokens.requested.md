@@ -76,3 +76,54 @@ Machine-drafted, none verified. Source: `src/lib/thread/thread.ts`.
 No Sylheti statement, deliberately. `supersede()` throws for a language with no
 void statement rather than sending one the patient cannot read, which would be
 a second confusing contact rather than a correction.
+
+---
+
+# V2 build — contrast blockers
+
+Measured from `Figma Build V2/src/styles/global.css`, ink against its own
+`-bg` tint, which is how a status pill renders. Two pairings fall below the
+**AA floor of 4.5:1** — `CLAUDE.md` calls AA a hard requirement, and annotation
+ACC-F1-09 specifies ≥ 4.5:1 for pill text on its background.
+
+`npm run generate:tokens` fails on these rather than emitting them.
+
+| Pairing | Now | Measured | Minimum for AA | For AAA |
+| --- | --- | --- | --- | --- |
+| `band-1` / `red` on its tint | `#DA291C` | **4.13** | `#CF271B` (4.50) | `#991D14` (7.02) |
+| `band-2` / `amber` on its tint | `#D5821A` | **2.72** | `#9E6013` (4.62) | `#75480E` (7.11) |
+| `yellow` on its tint | `#FFB81C` | **1.63** | `#946B10` (4.52) | `#6E4F0C` (7.09) |
+
+Suggested values darken toward black along the same hue, so the palette still
+reads as NHS. They are a starting point, not a prescription.
+
+Passing but worth knowing, since the earlier token export settled A-06 at AAA
+everywhere and V2 does not reach it:
+
+| Pairing | Measured | Verdict |
+| --- | --- | --- |
+| `green` | 4.56 | AA, not AAA |
+| `band-3` | 5.55 | AA, not AAA |
+| `band-4` | 6.56 | AA, not AAA |
+
+## Not usable as text on a page surface
+
+These clear no threshold against white, `surface` or `grey-50`, so they are
+fills and borders only — never type, never an icon carrying meaning alone:
+
+`nhs-light-blue` (2.32), `yellow` (1.73), `amber` (2.98), `grey-500` (3.75).
+
+`grey-500` is the one most likely to be reached for by habit, since a mid-grey
+reads as "secondary text" in most systems. Here it is not.
+
+## The four bands now carry four colours
+
+`band-1` red, `band-2` amber, `band-3` blue, `band-4` grey.
+
+The earlier token export ruled the opposite way, explicitly: *"The four clinical
+bands share one colour. Four bands in four colours is a severity ramp, which
+Principle 03 forbids and which no amount of labelling undoes."*
+
+V2 reintroduces the ramp. This is a genuine reversal rather than a detail, and
+it needs a decision. Note it only affects `NurseQueue`, which decision D5 puts
+outside demo scope — so it may cost nothing to defer.

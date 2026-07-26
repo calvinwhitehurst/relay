@@ -23,9 +23,23 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const SOURCE = join(root, 'design/Relay Tokens.dc.html')
 
-const html = readFileSync(SOURCE, 'utf8')
+/**
+ * Two sources, because the design system arrived in two halves.
+ *
+ * BRANDING — `Figma Build V2/src/styles/global.css`. The live build, on the
+ * official NHS palette with Plus Jakarta Sans. This supersedes the earlier
+ * `Relay Tokens.dc.html` export, which used a different brand entirely.
+ *
+ * STRINGS — the earlier export, which is still the only place the A-01 status
+ * mapping exists: twenty-four states with the exact word each must carry. V2
+ * has the colours and none of the words.
+ */
+const BRAND_SOURCE = join(root, 'Figma Build V2/src/styles/global.css')
+const STRINGS_SOURCE = join(root, 'design/Relay Tokens.dc.html')
+
+const css = readFileSync(BRAND_SOURCE, 'utf8')
+const html = readFileSync(STRINGS_SOURCE, 'utf8')
 
 // ---------------------------------------------------------------- colours
 
@@ -33,33 +47,46 @@ const html = readFileSync(SOURCE, 'utf8')
 const COLOUR_PATTERN = /--([a-z][a-z0-9-]*)\s*(?:<br\s*\/?>|\s*·\s*)\s*(#[0-9A-Fa-f]{6})/g
 
 const colours = new Map<string, string>()
-for (const [, name, hex] of html.matchAll(COLOUR_PATTERN)) {
-  colours.set(name!, hex!.toUpperCase())
+// V2 declares plain custom properties: `--color-nhs-blue: #005eb8;`
+for (const [, name, hex] of css.matchAll(/--(color-[a-z0-9-]+):\s*(#[0-9A-Fa-f]{6})/g)) {
+  colours.set(name!.replace(/^color-/, ''), hex!.toUpperCase())
 }
 
-/** The status inks are declared in script rather than shown as swatches. */
-// Match to the closing `];`, not the first `]` — these are arrays of pairs, so
-// a non-greedy `]` stops after the first pair and silently drops the rest.
-const inksBlock = html.match(/const inks = \[([\s\S]*?)\];/)?.[1] ?? ''
-for (const [, name, hex] of inksBlock.matchAll(/'(--[a-z-]+)',\s*'(#[0-9A-Fa-f]{6})'/g)) {
-  colours.set(name!.replace(/^--/, ''), hex!.toUpperCase())
+/**
+ * Ink/tint pairs. V2 names them by convention: `--color-band-1` is the ink and
+ * `--color-band-1-bg` its tint, so a pill is one against the other.
+ */
+const pairs: { name: string; ink: string; tint: string }[] = []
+for (const [name, hex] of colours) {
+  if (name.endsWith('-bg')) continue
+  const tint = colours.get(`${name}-bg`)
+  if (tint) pairs.push({ name, ink: hex, tint })
 }
 
-/** Surfaces an ink can land on, from the contrast matrix. */
-const tintsBlock = html.match(/const tints = \[([\s\S]*?)\];/)?.[1] ?? ''
-const surfaces: { label: string; hex: string }[] = []
-for (const [, label, hex] of tintsBlock.matchAll(/'([^']+)',\s*'(#[0-9A-Fa-f]{6})'/g)) {
-  surfaces.push({ label: label!, hex: hex!.toUpperCase() })
-}
+/** Page surfaces any ink can land on. */
+const surfaces = ['white', 'surface', 'grey-50']
+  .filter((n) => colours.has(n))
+  .map((n) => ({ label: n, hex: colours.get(n)! }))
 
 // ---------------------------------------------------------------- type
 
-/** `display-xl · 56px / 1.05 · 500` */
-const TYPE_PATTERN = /\b([a-z][a-z-]*)\s*·\s*(\d+)px\s*\/\s*([\d.]+)\s*·\s*(\d{3})\b/g
+/** V2 declares a rem scale: `--font-size-lg: 1.25rem;` */
 const type = new Map<string, { size: number; leading: number; weight: number }>()
-for (const [, name, size, leading, weight] of html.matchAll(TYPE_PATTERN)) {
-  type.set(name!, { size: Number(size), leading: Number(leading), weight: Number(weight) })
+for (const [, name, rem] of css.matchAll(/--font-size-([a-z0-9]+):\s*([\d.]+)rem/g)) {
+  type.set(name!, { size: Math.round(Number(rem) * 16), leading: 1.5, weight: 400 })
 }
+const weights = new Map<string, number>()
+for (const [, name, value] of css.matchAll(/--font-weight-([a-z]+):\s*(\d{3})/g)) {
+  weights.set(name!, Number(value))
+}
+const leadings = new Map<string, number>()
+for (const [, name, value] of css.matchAll(/--line-height-([a-z]+):\s*([\d.]+)/g)) {
+  leadings.set(name!, Number(value))
+}
+const fontFamily =
+  css.match(/--font-family-base:\s*([^;]+)/)?.[1]?.trim() ?? "'Plus Jakarta Sans', sans-serif"
+const monoFamily =
+  css.match(/--font-family-mono:\s*([^;]+)/)?.[1]?.trim() ?? 'monospace'
 
 // ---------------------------------------------------------------- status map
 
@@ -115,33 +142,50 @@ const ratio = (a: string, b: string): number => {
 const problems: string[] = []
 const warnings: string[] = []
 
-const required = [
-  'brand-ground', 'brand-acid', 'brand-sky', 'brand-dynamic', 'brand-olive', 'brand-cream',
-  'copy-print', 'copy-easy', 'copy-spoken', 'copy-tactile', 'copy-interpreted',
-  'ink', 'ink-secondary', 'rule-hair', 'rule-heavy',
-  'state-confirmed', 'state-provisional', 'state-attention', 'state-failed',
-]
+const required = ['nhs-blue', 'black', 'white', 'grey-50', 'grey-500', 'grey-700', 'red', 'green', 'amber']
 for (const name of required) {
-  if (!colours.has(name)) problems.push(`token --${name} is missing from the export`)
+  if (!colours.has(name)) problems.push(`token --color-${name} is missing from the V2 build`)
 }
 
+if (pairs.length < 4) problems.push(`only ${pairs.length} ink/tint pairs found, expected at least 4`)
+if (surfaces.length < 2) problems.push(`only ${surfaces.length} page surfaces found`)
+if (!type.size) problems.push('no type scale parsed from the V2 build')
+
 /**
- * AAA is the contrast target, patient and staff alike — her export settles A-06
- * in favour of one rule instead of two. Inks are checked against every surface
- * they can land on.
+ * Contrast.
  *
- * `brand-olive` is exempt and says so on the page: it fails as a text ground
- * against every ink in the set, and is a graphic fill only.
+ * AA (4.5:1) is a hard floor — `CLAUDE.md` calls it a hard requirement, and
+ * the annotations specify ≥ 4.5:1 for pill text on its own background
+ * (ACC-F1-09). Anything below fails the build.
+ *
+ * AAA (7:1) is reported as a warning rather than a failure. The earlier token
+ * export settled A-06 at AAA everywhere; the V2 NHS palette does not reach it,
+ * and that is a decision for the designer rather than something this script
+ * should overrule.
  */
-const inkTokens = ['ink', 'ink-secondary', 'state-confirmed', 'state-provisional', 'state-attention', 'state-failed']
-for (const ink of inkTokens) {
-  const inkHex = colours.get(ink)
-  if (!inkHex) continue
+for (const pair of pairs) {
+  const measured = ratio(pair.ink, pair.tint)
+  if (measured < 4.5) {
+    problems.push(
+      `--color-${pair.name} (${pair.ink}) on --color-${pair.name}-bg (${pair.tint}) measures ` +
+        `${measured.toFixed(2)}:1, below the AA floor of 4.5:1. ` +
+        `Text at this pairing is unreadable for the people this product exists to reach.`,
+    )
+  } else if (measured < 7) {
+    warnings.push(
+      `--color-${pair.name} on its tint measures ${measured.toFixed(2)}:1 — AA but not AAA`,
+    )
+  }
+}
+
+for (const [name, hex] of colours) {
+  if (name.endsWith('-bg') || name.endsWith('-light')) continue
+  if (['white', 'surface', 'grey-50', 'grey-100', 'grey-200', 'grey-300'].includes(name)) continue
   for (const surface of surfaces) {
-    const r = ratio(inkHex, surface.hex)
-    if (r < 7) {
-      problems.push(
-        `--${ink} on ${surface.label} (${surface.hex}) measures ${r.toFixed(2)}:1, below the AAA target of 7:1`,
+    const measured = ratio(hex, surface.hex)
+    if (measured < 4.5) {
+      warnings.push(
+        `--color-${name} on ${surface.label} measures ${measured.toFixed(2)}:1 — not usable as text there`,
       )
     }
   }
@@ -152,22 +196,7 @@ for (const ink of inkTokens) {
 for (const row of statusRows) {
   if (!row.word.trim()) problems.push(`status ${row.group}/${row.value} has no required word`)
 }
-if (!statusRows.length) problems.push('no status mapping rows parsed from the export')
-
-if (!type.has('body')) warnings.push('no `body` type step parsed — check the export format')
-
-// Guard the parser against itself. The contrast claim is only meaningful if the
-// inks were actually checked against every surface, and a regex that quietly
-// matches one pair instead of six would still report success.
-if (surfaces.length < 5) {
-  problems.push(
-    `only ${surfaces.length} surface(s) parsed from the export, expected at least 5. ` +
-      'The AAA check is not meaningful against a partial surface list.',
-  )
-}
-if (statusRows.length < 20) {
-  problems.push(`only ${statusRows.length} status rows parsed, expected 24`)
-}
+if (statusRows.length < 20) problems.push(`only ${statusRows.length} status rows parsed, expected 24`)
 
 // ---------------------------------------------------------------- emit
 
@@ -183,70 +212,53 @@ const banner = (what: string) => `/*
  * is replaced wholesale on her next one.
  */`
 
-const group = (title: string, names: string[]) =>
-  [`  /* ${title} */`, ...names.filter((n) => colours.has(n)).map((n) => `  --${n}: ${colours.get(n)};`)].join('\n')
+const emit = (title: string, filter: (name: string) => boolean) =>
+  [
+    `  /* ${title} */`,
+    ...[...colours.entries()].filter(([n]) => filter(n)).map(([n, h]) => `  --color-${n}: ${h};`),
+  ].join('\n')
 
-const css = `${banner('The design token layer, as CSS custom properties.')}
+const cssOut = `${banner('The design token layer, generated from the V2 Figma build.')}
 
 :root {
-${group('Brand — identity only. Never carries state, never on a patient rendition surface.', ['brand-ground', 'brand-acid', 'brand-sky', 'brand-dynamic', 'brand-olive', 'brand-cream'])}
+${emit('NHS brand.', (n) => n.startsWith('nhs-'))}
 
-${group('Copy tints — the surface fill per rendition family.', ['copy-print', 'copy-easy', 'copy-spoken', 'copy-tactile', 'copy-interpreted'])}
-  --copy-paper: #FFFFFF;
+${emit('Neutrals.', (n) => n.startsWith('grey') || ['black', 'white', 'surface'].includes(n))}
 
-${group('Ink and rules.', ['ink', 'ink-secondary', 'rule-hair', 'rule-heavy'])}
+${emit('Status inks and their tints. Colour carries the family; the word carries the distinction.', (n) => ['red', 'green', 'amber', 'yellow', 'purple'].some((s2) => n.startsWith(s2)))}
 
-${group('Status — four colours, no more. Colour carries the family; the word carries the distinction.', ['state-confirmed', 'state-provisional', 'state-attention', 'state-failed'])}
+${emit('Clinical bands.', (n) => n.startsWith('band-'))}
 
-  /* Type. Two weights only: 400 and 500. No bold, no light, no italic, no all-caps. */
-  --font-ui: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
-  --font-script: 'Noto Sans', 'Noto Sans Bengali', 'Noto Sans Arabic', 'Noto Sans Gurmukhi', sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-${[...type.entries()]
-  .map(([name, t]) => `  --type-${name}-size: ${t.size}px;\n  --type-${name}-leading: ${t.leading};\n  --type-${name}-weight: ${t.weight};`)
-  .join('\n')}
+  /* Type. Four weights only: Regular, Medium, SemiBold, Bold. */
+  --font-ui: ${fontFamily};
+  --font-mono: ${monoFamily};
+${[...type.entries()].map(([n, t]) => `  --type-${n}: ${t.size}px;`).join('\n')}
+${[...weights.entries()].map(([n, v]) => `  --weight-${n}: ${v};`).join('\n')}
+${[...leadings.entries()].map(([n, v]) => `  --leading-${n}: ${v};`).join('\n')}
 
-  /* Non-Latin scripts need a taller line box. This is why leading is set per
-     script rather than once. */
-  --leading-latin: 1.55;
+  /* Non-Latin scripts need a taller line box than the Latin body. */
+  --font-script: 'Noto Sans', sans-serif;
   --leading-script: 1.75;
 
-  /* Space. The 44px target sets the floor for the interactive scale, rather
-     than the other way round. */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 16px;
-  --space-4: 24px;
-  --space-5: 32px;
-  --space-6: 48px;
-  --space-7: 64px;
-  --space-8: 96px;
+  /* Space. The 44px target sets the floor for the interactive scale. */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 16px; --space-4: 24px;
+  --space-5: 32px; --space-6: 48px; --space-7: 64px; --space-8: 96px;
 
-  /* Radius. Nothing is more rounded than 4px — a form is not a card. */
   --radius-surface: 4px;
   --radius-control: 2px;
 
-  /* Target. 44px rather than the AA 24px, because the escalation card is used
-     one-handed under pressure. 8px minimum between adjacent targets. */
+  /* 44px rather than the AA 24px, because the escalation card is used
+     one-handed under pressure. */
   --target-min: 44px;
   --target-gap: 8px;
 
-  /* Focus. Never suppressed, never obscured by a sticky header, banner or toast. */
   --focus-width: 2px;
   --focus-offset: 2px;
-  --focus-colour: var(--ink);
-
-  /* The perforation. Marks two boundaries and no others: the tear line between
-     rendition copies, and outbound-to-inbound in a thread. Decorative to a
-     screen reader — aria-hidden — because the signature can never be the only
-     carrier of a distinction. */
-  --perforation-dash: 3px;
-  --perforation-pitch: 9px;
-  --perforation-weight: 2px;
+  --focus-colour: var(--color-black);
 }
 
 /* Absence has no colour, deliberately. Absence is a finding, not a state, and
-   colouring it makes it look like an error. There is no --state-absent. */
+   colouring it makes it look like an error. */
 `
 
 const ts = `${banner('Typed token values, for logic that cannot read CSS.')}
@@ -328,12 +340,13 @@ if (problems.length) {
 
 mkdirSync(join(root, 'src/styles'), { recursive: true })
 mkdirSync(join(root, 'src/lib/design'), { recursive: true })
-writeFileSync(join(root, 'src/styles/tokens.css'), css)
+writeFileSync(join(root, 'src/styles/tokens.css'), cssOut)
 writeFileSync(join(root, 'src/lib/design/tokens.ts'), ts)
 writeFileSync(join(root, 'src/lib/design/status-map.ts'), statusTs)
 
 console.log(
   `tokens ok — ${colours.size} colours, ${type.size} type steps, ` +
-    `${statusRows.length} status rows, ${surfaces.length} surfaces` +
-    `\n  every ink measures AAA (>= 7:1) against every surface it can land on`,
+    `${statusRows.length} status rows, ${pairs.length} ink/tint pairs` +
+    `\n  source: Figma Build V2 (branding) + Relay Tokens.dc.html (status strings)` +
+    (warnings.length ? `\n  ${warnings.length} pairing(s) meet AA but not AAA` : ''),
 )

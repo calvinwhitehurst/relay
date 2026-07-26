@@ -380,6 +380,38 @@ hour 10.
 
 ## Noted, not blocking
 
+### N8 — Three design systems now exist; V2 is canonical for branding
+
+**Ruling (26 July 2026):** `Figma Build V2` is the branding source. The token
+pipeline reads it directly.
+
+Three artefacts arrived in sequence and they do not agree:
+
+| Source | Brand | Typeface |
+| --- | --- | --- |
+| `design/Relay Tokens.dc.html` | Olive, acid, sky | Atkinson Hyperlegible Next |
+| `Figma Build` (V1) | NHS-ish, via an iOS kit | Plus Jakarta Sans |
+| `Figma Build V2` | Official NHS palette | Plus Jakarta Sans |
+
+`scripts/build-tokens.ts` now reads **both** V2 and the original export, because
+each holds something the other does not. V2 has the colours and the type scale;
+the original export is still the only place the A-01 status mapping exists —
+twenty-four states with the exact word each must carry. V2 has no strings.
+
+**Three consequences:**
+
+- The typeface changed from Atkinson Hyperlegible Next, which is a
+  legibility-first face designed with the Braille Institute, to Plus Jakarta
+  Sans. For an accessibility product that is a real trade and was probably not
+  a deliberate one — it looks like a side effect of the rebrand.
+- AAA is gone. The original export settled A-06 as "AAA everywhere, patient and
+  staff alike". The NHS palette reaches AA at best, and two pairings fail AA.
+  See `docs/tokens.requested.md`.
+- The annotations describe V1, not V2. They specify an `@theme` block in
+  `src/index.css` and flag `src/styles/global.css` as non-existent — but V2 puts
+  the tokens exactly there. Several annotation "gaps" are resolved in V2 and
+  several new ones are introduced.
+
 ### N1 — `cross_cutting` is used as a stage but is not one
 
 Six correction events and four correction KPIs carry `stage: "cross_cutting"`,
