@@ -86,6 +86,12 @@ export default async function RenditionsPage() {
         <UnverifiedTranslation languages={['Urdu', 'Polish', 'Somali', 'Punjabi']} />
       </div>
 
+      {/* The strip's cards are h3, so it needs its own h2 — a skipped level is
+          a broken outline for anyone navigating by heading. */}
+      <h2 className={styles.h2} id="renditions">
+        Renditions
+      </h2>
+
       <RenditionStrip payload={APPOINTMENT_LETTER} results={results} />
 
       <h2 className={styles.h2} id="gate">

@@ -66,3 +66,29 @@ and queued work to run in Supabase Edge Functions under `supabase/functions/`,
 and none exists yet — the rendition fan-out runs inline, which is fine at
 fixture scale and will not be at real volume. That is the first thing to build
 if this goes past a sandbox.
+
+## Accessibility audit
+
+```
+npm start &
+npm run audit:a11y
+```
+
+Eleven routes, structural checks only: landmarks, one `<h1>`, heading order,
+accessible names on buttons and links, labels on controls, `alt` on images,
+captions and scoped headers on data tables, and a `lang` attribute wherever
+non-Latin script appears.
+
+Not in `npm run check`, because it needs a running server. Run it before a
+demo and before a deploy.
+
+**It is not a substitute for a screen reader or a person**, and the gap is the
+important part. It cannot tell you whether a heading says anything useful,
+whether focus order matches reading order, or whether the Urdu is any good. It
+catches the failures that are cheap to introduce and invisible in a browser.
+
+Two findings came out of the first run. One was real — the rendition screen
+skipped from `h1` to `h3` and then `h2` to `h4`, so the outline was broken for
+anyone navigating by heading, which is how most screen reader users navigate.
+The other was the audit crying wolf on a checkbox correctly wrapped in its own
+`<label>`, which needs no `for`. Both fixed.

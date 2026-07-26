@@ -44,9 +44,9 @@ export const GateResults = ({ results }: { results: Result[] }) => {
 
             {outcome.gateResults.map((result) => (
               <section key={result.pass} className={styles.pass}>
-                <h4 className={styles.passTitle}>
+                <h3 className={styles.passTitle}>
                   {result.pass === 'pre_synthesis' ? 'Pass 1 — before synthesis' : 'Pass 2 — round trip'}
-                </h4>
+                </h3>
 
                 <div className={styles.tableScroll}>
                   <table className={styles.table}>
@@ -118,7 +118,7 @@ export const GateResults = ({ results }: { results: Result[] }) => {
 
             {outcome.exception && (
               <div className={styles.exception}>
-                <h4 className={styles.passTitle}>Exception queue</h4>
+                <h3 className={styles.passTitle}>Exception queue</h3>
                 <dl className={styles.gateMeta}>
                   <div>
                     <dt>Routed to</dt>
