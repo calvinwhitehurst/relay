@@ -10,16 +10,17 @@ Where a screen is hers it is byte-identical and only the data moved to props.
 | `/demo/admin` | Her `AdminDashboard` | Live — Postgres |
 | `/demo/thread` | Her `PatientSMS` | Live — thread engine, correction built by `supersede()` |
 | `/demo/comparison` | Her `ContentComparison` | Live — rendition pipeline per version |
-| `/demo/letter` | Her `AppointmentLetter` | **Placeholder** — labelled on screen |
-| `/demo/video` | Her `VideoCall` | **Placeholder** — labelled on screen |
-| `/demo/queue` | Her `NurseQueue` | **Placeholder** — out of scope per D5 |
-| `/demo/researcher` | Her `ResearcherBuilder` | **Placeholder** — Epic 9, V2-only |
+| `/demo/letter` | Her `AppointmentLetter` | Static — the letter content is the design artefact |
+| `/demo/video` | Her `VideoCall` + pre-brief | Call states are hers; the pre-brief is live — ladder, payload, glossary |
+| `/demo/queue` | Her `NurseQueue` | Static — clinical surface, out of scope per D5 |
+| `/demo/researcher` | Her `ResearcherBuilder` | Static — Epic 9, V2-only, licence unresolved |
 | `/demo/renditions` | Mine — no design exists | Live — pipeline at request time |
 | `/demo/ladder` | Mine — no design exists | Live — ladder resolver |
 | `/demo/correction` | Mine — no design exists | Live — correction orchestrator |
 
-The four placeholder screens carry a banner saying so. A demo that looks
-uniformly real teaches a visitor to trust the parts that are not.
+Three screens are static: the letter is a print artefact where the content is
+the design, and the queue and instrument builder are out of scope rather than
+unfinished. This file is the stub list; the screens do not carry banners.
 
 ## Screens built — earlier note
 
