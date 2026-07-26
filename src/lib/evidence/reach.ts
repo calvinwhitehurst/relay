@@ -62,6 +62,113 @@ export interface ReachCounts {
   reachedInFormat: number | null
 }
 
+/**
+ * The reach chain — four counts, presented as a visible join (ANN-F1-02).
+ *
+ * It starts from the **whole population**, not from the people with a record.
+ * That ordering is the argument: reporting against the smaller denominator
+ * would flatter the service by excluding exactly the people the standard exists
+ * to protect. The drop between step 1 and step 2 is the finding.
+ *
+ * Never collapsed into a single compliance percentage. A percentage conceals
+ * where the population is lost; the join names it.
+ */
+export interface ReachChainStep {
+  step: 1 | 2 | 3 | 4
+  label: string
+  count: number
+  /** The full sentence a screen reader gets, not the digit alone. */
+  accessibleName: string
+  /** Set where this step loses people, naming how many and why. */
+  loss: { count: number; reason: string } | null
+}
+
+export const reachChain = (
+  patients: readonly PatientRow[],
+  deliveries: readonly DeliveryRow[],
+): readonly ReachChainStep[] => {
+  const total = patients.length
+  const withRecord = patients.filter((p) => p.hasNeedsRecord).length
+
+  const byPatient = new Map<string, DeliveryRow[]>()
+  for (const d of deliveries) {
+    byPatient.set(d.patientId, [...(byPatient.get(d.patientId) ?? []), d])
+  }
+
+  /**
+   * Steps 3 and 4 count a patient only where **every** contact met their need.
+   *
+   * "At least once" is the wrong bar and produces a flattering chain. A patient
+   * who received four usable letters and one they could not read was failed
+   * that fifth time, and the fifth might have been the one about fasting before
+   * surgery. The standard is per contact; this chain is per patient, so the
+   * honest join is the one that counts a patient as reached only when the
+   * service did not miss them at all.
+   */
+  const everyContactMatched = (p: PatientRow) => {
+    const sends = byPatient.get(p.id) ?? []
+    return (
+      sends.length > 0 &&
+      sends.every((d) => matchFlag(d.formatMatched, 'formatMatched', d.id) === true)
+    )
+  }
+
+  const everyContactConfirmed = (p: PatientRow) => {
+    const sends = byPatient.get(p.id) ?? []
+    return (
+      sends.length > 0 &&
+      sends.every((d) => matchFlag(d.reachedInFormat, 'reachedInFormat', d.id) === true)
+    )
+  }
+
+  const sentInFormat = patients.filter((p) => p.hasNeedsRecord && everyContactMatched(p)).length
+  const confirmed = patients.filter((p) => p.hasNeedsRecord && everyContactConfirmed(p)).length
+
+  const sentence = (n: number, what: string) => `${n.toLocaleString('en-GB')} patients ${what}`
+
+  return [
+    {
+      step: 1,
+      label: 'In the cohort',
+      count: total,
+      accessibleName: `Step 1 of 4. ${sentence(total, 'in the cohort.')}`,
+      loss: null,
+    },
+    {
+      step: 2,
+      label: 'Have a communication need recorded',
+      count: withRecord,
+      accessibleName: `Step 2 of 4. ${sentence(withRecord, 'have a communication need recorded.')}`,
+      loss: {
+        count: total - withRecord,
+        reason: `${(total - withRecord).toLocaleString('en-GB')} patients have no communication need recorded`,
+      },
+    },
+    {
+      step: 3,
+      label: 'Sent in their recorded format',
+      count: sentInFormat,
+      accessibleName: `Step 3 of 4. ${sentence(sentInFormat, 'were sent something in their recorded format.')}`,
+      loss: {
+        count: withRecord - sentInFormat,
+        reason: `${(withRecord - sentInFormat).toLocaleString('en-GB')} were sent something that did not match their record`,
+      },
+    },
+    {
+      step: 4,
+      label: 'Confirmed received in that format',
+      count: confirmed,
+      accessibleName: `Step 4 of 4. ${sentence(confirmed, 'confirmed receipt in that format.')}`,
+      loss: {
+        count: sentInFormat - confirmed,
+        // Sent is an act by the service. Confirmed is a fact about the patient.
+        // Collapsing the two overstates reach.
+        reason: `${(sentInFormat - confirmed).toLocaleString('en-GB')} sent but not confirmed received`,
+      },
+    },
+  ]
+}
+
 export interface CohortRow {
   cohort: string
   dimension: 'language' | 'format' | 'no_need_recorded'

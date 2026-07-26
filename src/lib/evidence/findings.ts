@@ -185,10 +185,20 @@ const statementFor = (
     return `Suppressed — fewer than ${SUPPRESSION_THRESHOLD} patients.`
   }
   if (nRecent >= SUPPRESSION_THRESHOLD) {
-    return `${nRecent} patients this week: ${theme.label.toLowerCase()}.`
+    return `${nRecent} patients this week: ${lowerFirst(theme.label)}.`
   }
-  return `${n} patients in the last ${windowWeeks} weeks: ${theme.label.toLowerCase()}.`
+  return `${n} patients in the last ${windowWeeks} weeks: ${lowerFirst(theme.label)}.`
 }
+
+/**
+ * Lowercase the first letter only.
+ *
+ * A blanket toLowerCase turns "Letter arrived in a language I do not read" into
+ * "...a language i do not read", and a report that cannot spell the first
+ * person is not one anybody will trust with a finding.
+ */
+const lowerFirst = (label: string): string =>
+  label.charAt(0).toLowerCase() + label.slice(1)
 
 /**
  * Reject anything score-shaped before it reaches a screen or an export.

@@ -215,3 +215,15 @@ describe.runIf(hasPack)('against the generated pack', () => {
     expect(data.themes.some((t: any) => t.id === 'TH-QR-UNUSABLE')).toBe(true)
   })
 })
+
+describe('statement casing', () => {
+  it('lowercases only the first letter, not the whole label', () => {
+    // A blanket toLowerCase turns "a language I do not read" into "i do not
+    // read", and a report that cannot spell the first person is not one anyone
+    // will trust with a finding.
+    const themes = [theme({ id: 'TH-L', label: 'Letter arrived in a language I do not read' })]
+    const report = buildFindings(themes, spread('TH-L', 8), { now: NOW })
+    expect(report.findings[0]!.statement).toContain('a language I do not read')
+    expect(report.findings[0]!.statement).toMatch(/^8 patients .*: letter arrived/)
+  })
+})

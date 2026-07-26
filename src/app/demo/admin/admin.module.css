@@ -1,0 +1,418 @@
+/*
+ * F1 admin dashboard.
+ *
+ * Consumes generated tokens only — no hex values, no rgb(), no arbitrary
+ * spacing. Logical properties throughout so the layout mirrors under dir="rtl"
+ * without a second stylesheet.
+ */
+
+.page {
+  max-inline-size: 76rem;
+  margin-inline: auto;
+  padding: var(--space-5) var(--space-4) var(--space-8);
+}
+
+.h1 {
+  font-size: var(--type-3xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
+  margin-block: var(--space-4) var(--space-3);
+}
+
+.h2 {
+  font-size: var(--type-xl);
+  font-weight: var(--weight-semibold);
+  margin-block: 0 var(--space-2);
+}
+
+.h3 {
+  font-size: var(--type-md);
+  font-weight: var(--weight-semibold);
+  margin-block: var(--space-6) var(--space-2);
+}
+
+.lede {
+  color: var(--color-grey-700);
+  max-inline-size: 60ch;
+  margin-block: 0 var(--space-4);
+}
+
+.note {
+  color: var(--color-grey-700);
+  font-size: var(--type-sm);
+  max-inline-size: 70ch;
+  margin-block-start: var(--space-4);
+}
+
+/* Synthetic-data and measurement-status banners. */
+.synthetic {
+  background: var(--color-grey-50);
+  border-inline-start: var(--space-1) solid var(--color-nhs-blue);
+  padding: var(--space-3);
+  margin-block: 0 var(--space-4);
+  border-radius: var(--radius-surface);
+  max-inline-size: 80ch;
+}
+
+.warning {
+  background: var(--color-amber-light);
+  border-inline-start: var(--space-1) solid var(--color-amber);
+  padding: var(--space-3);
+  margin-block: 0 var(--space-4);
+  border-radius: var(--radius-surface);
+  max-inline-size: 80ch;
+}
+
+.illustrative {
+  background: var(--color-grey-50);
+  border: var(--border-width-sm, 1px) dashed var(--color-grey-300);
+  padding: var(--space-3);
+  margin-block-start: var(--space-5);
+  border-radius: var(--radius-surface);
+  max-inline-size: 80ch;
+}
+
+/* Scope strip. A <dl>, so each field is programmatically labelled. */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  margin-block: 0 var(--space-5);
+  padding-block: var(--space-3);
+  border-block: var(--border-width-sm, 1px) solid var(--color-grey-200);
+}
+
+.meta dt {
+  font-size: var(--type-xs);
+  text-transform: none;
+  color: var(--color-grey-700);
+}
+
+.meta dd {
+  margin: 0;
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tabs */
+.tablist {
+  display: flex;
+  gap: var(--space-1);
+  border-block-end: var(--border-width-md, 2px) solid var(--color-grey-200);
+  margin-block-end: var(--space-5);
+  overflow-x: auto;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  padding-inline: var(--space-3);
+  color: var(--color-grey-700);
+  text-decoration: none;
+  border-block-end: var(--border-width-lg, 4px) solid transparent;
+  margin-block-end: calc(-1 * var(--border-width-md, 2px));
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+.tab[data-selected='true'] {
+  color: var(--color-nhs-blue);
+  border-block-end-color: var(--color-nhs-blue);
+  font-weight: var(--weight-semibold);
+}
+
+.panel:focus-visible {
+  outline: var(--focus-width) solid var(--focus-colour);
+  outline-offset: var(--focus-offset);
+}
+
+/* Reach chain */
+.chain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+  margin-block: 0 var(--space-4);
+  counter-reset: step;
+}
+
+.chainStep {
+  flex: 1 1 12rem;
+  min-inline-size: 12rem;
+}
+
+.chainButton {
+  inline-size: 100%;
+  min-block-size: var(--target-min);
+  text-align: start;
+  background: var(--color-white);
+  border: var(--border-width-sm, 1px) solid var(--color-grey-200);
+  border-block-start: var(--border-width-lg, 4px) solid var(--color-nhs-blue);
+  border-radius: var(--radius-surface);
+  padding: var(--space-3);
+  cursor: pointer;
+  display: block;
+}
+
+.chainCount {
+  display: block;
+  font-size: var(--type-3xl);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--leading-snug);
+}
+
+.chainLabel {
+  display: block;
+  color: var(--color-grey-700);
+  font-size: var(--type-sm);
+}
+
+.chainLoss {
+  margin-block: var(--space-2) 0;
+  padding-inline-start: var(--space-3);
+  border-inline-start: var(--border-width-md, 2px) solid var(--color-amber);
+  color: var(--color-grey-900);
+  font-size: var(--type-sm);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  padding-inline: var(--space-4);
+  background: var(--color-nhs-blue);
+  color: var(--color-white);
+  border-radius: var(--radius-surface);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+
+.cta:hover {
+  background: var(--color-nhs-dark-blue);
+}
+
+/* Tables */
+.tableScroll {
+  overflow-x: auto;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table caption {
+  text-align: start;
+  color: var(--color-grey-700);
+  font-size: var(--type-sm);
+  padding-block-end: var(--space-2);
+  max-inline-size: 70ch;
+}
+
+.table th,
+.table td {
+  text-align: start;
+  padding: var(--space-2) var(--space-3);
+  border-block-end: var(--border-width-sm, 1px) solid var(--color-grey-200);
+  vertical-align: baseline;
+}
+
+.table thead th {
+  font-size: var(--type-xs);
+  color: var(--color-grey-700);
+  font-weight: var(--weight-semibold);
+  border-block-end: var(--border-width-md, 2px) solid var(--color-grey-300);
+}
+
+.table tbody th {
+  font-weight: var(--weight-medium);
+}
+
+/* A row with nothing to measure is styled as absent, never as a low value. */
+.table tr[data-render='absent'] {
+  background: var(--color-grey-50);
+}
+
+/* Bars are decorative; the adjacent text carries the value. */
+.bar {
+  display: inline-block;
+  block-size: 0.75rem;
+  max-inline-size: 100%;
+  background: var(--color-nhs-blue);
+  border-radius: var(--radius-control);
+  margin-inline-end: var(--space-2);
+  vertical-align: middle;
+}
+
+.barValue {
+  font-weight: var(--weight-medium);
+}
+
+/* A hatched fill is visually a bar and must never read as a value. It carries
+   none, and the adjacent text says why. */
+.hatched {
+  display: inline-block;
+  inline-size: 4rem;
+  block-size: 0.75rem;
+  margin-inline-end: var(--space-2);
+  vertical-align: middle;
+  border: var(--border-width-sm, 1px) solid var(--color-grey-300);
+  border-radius: var(--radius-control);
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--color-grey-300) 0 4px,
+    transparent 4px 8px
+  );
+}
+
+.absent,
+.suppressed {
+  color: var(--color-grey-700);
+  font-style: normal;
+}
+
+.limits {
+  max-inline-size: 70ch;
+  color: var(--color-grey-700);
+  padding-inline-start: var(--space-4);
+}
+
+.limits li {
+  margin-block-end: var(--space-2);
+}
+
+/* Findings */
+.findings {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.finding {
+  border: var(--border-width-sm, 1px) solid var(--color-grey-200);
+  border-inline-start: var(--space-1) solid var(--color-nhs-blue);
+  border-radius: var(--radius-surface);
+  padding: var(--space-4);
+  background: var(--color-white);
+}
+
+.finding[data-unowned='true'] {
+  border-inline-start-color: var(--color-amber);
+}
+
+.findingTitle {
+  font-size: var(--type-md);
+  font-weight: var(--weight-semibold);
+  margin-block: 0 var(--space-2);
+}
+
+.findingId {
+  font-family: var(--font-mono);
+  font-size: var(--type-sm);
+  background: none;
+  border: 0;
+  padding: var(--space-1) var(--space-2);
+  margin-inline-end: var(--space-1);
+  color: var(--color-nhs-blue);
+  cursor: pointer;
+  text-decoration: underline;
+  min-block-size: var(--target-min);
+}
+
+.findingStatement {
+  margin-block: 0 var(--space-3);
+  max-inline-size: 70ch;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block: 0 var(--space-3);
+}
+
+/* Icon, text and colour together on every pill. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+  font-size: var(--type-sm);
+  font-weight: var(--weight-medium);
+}
+
+.pill[data-family='confirmed'] {
+  background: var(--color-green-light);
+  color: var(--color-green);
+}
+
+.pill[data-family='provisional'] {
+  background: var(--color-amber-light);
+  color: var(--color-amber);
+}
+
+.pill[data-family='attention'] {
+  background: var(--color-red-light);
+  color: var(--color-red);
+}
+
+.pill[data-family='none'] {
+  background: var(--color-grey-100);
+  color: var(--color-grey-700);
+}
+
+.findingMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-block: 0 var(--space-3);
+}
+
+.findingMeta dt {
+  font-size: var(--type-xs);
+  color: var(--color-grey-700);
+}
+
+.findingMeta dd {
+  margin: 0;
+  font-weight: var(--weight-medium);
+}
+
+.assign {
+  min-block-size: var(--target-min);
+  padding-inline: var(--space-3);
+  background: var(--color-white);
+  border: var(--border-width-md, 2px) solid var(--color-nhs-blue);
+  border-radius: var(--radius-control);
+  color: var(--color-nhs-blue);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.trail {
+  font-family: var(--font-mono);
+  font-size: var(--type-xs);
+  color: var(--color-grey-700);
+  margin: 0;
+}
+
+.empty {
+  color: var(--color-grey-700);
+}
+
+@media (max-width: 40rem) {
+  .chain {
+    display: block;
+  }
+
+  .chainStep {
+    margin-block-end: var(--space-3);
+  }
+}
