@@ -437,11 +437,19 @@ working, and a sceptic who suspected that would be right. So:
 | `interpreter_unavailable` | Interpreter supply is exhausted, so the ladder filters those rungs and may resolve to nothing |
 | `low_asr_confidence` | The inbound reply arrives below threshold, so extraction re-asks rather than guessing |
 | `language_mismatch` | The reply arrives in an unexpected language, so detection fires for real |
-| `delivery_bounce` | Reserved — no screen currently models a delivery attempt |
+| `delivery_bounce` | The SMS fails, so the ladder descends and the letter carries the same payload with an explanation |
 
-Verified: `gate_block` takes the rendition screen from 2 blocked to 10, and
+Verified: `gate_block` takes the rendition screen from 2 blocked to 10,
 `interpreter_unavailable` takes the BSL ladder from *video selected* to
-*nothing resolves*.
+*nothing resolves*, and `delivery_bounce` puts a letter in the thread that says
+why it arrived by a route the patient did not expect.
+
+**Descent has three causes and three strings**, which is the point of splitting
+them. Format-unavailable is the service failing to produce something. Consent is
+the service doing as it was asked, and is coloured *confirmed* rather than
+provisional because it is not a shortfall. A bounce is neither — the contact was
+right and the channel did not carry it, and it is the only one of the three
+where retrying the same channel would be reasonable.
 
 That last one is the honest answer rather than a fallback to a channel the
 patient cannot use. Risk Q8 asks whether better interpreter routing improves

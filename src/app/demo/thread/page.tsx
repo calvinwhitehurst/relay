@@ -10,6 +10,7 @@ import PatientSMS, { type Message } from './PatientSMS'
 import { UnverifiedTranslation } from '@/components/UnverifiedTranslation'
 import { openThread, receive, resetIds, send, supersede } from '@/lib/thread/thread'
 import { readSession } from '@/lib/demo/store'
+import { statusWord } from '@/lib/design/status'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'SMS conversation — Relay' }
@@ -27,10 +28,31 @@ const APPOINTMENT =
   '\n\nReply YES to confirm or CALL to speak to someone.'
 
 /** The happy path: right first time, confirmed. */
-const normalThread = (lowConfidence: boolean, mismatch: boolean): Message[] => {
+const normalThread = (lowConfidence: boolean, mismatch: boolean, bounce: boolean): Message[] => {
   resetIds()
   let thread = openThread('SYN-P1', 'TH-N')
-  thread = send(thread, { channel: 'sms', language: 'en-GB', body: APPOINTMENT, sentAt: T0 })
+  thread = send(thread, {
+    channel: 'sms',
+    language: 'en-GB',
+    body: APPOINTMENT,
+    sentAt: T0,
+    state: bounce ? 'failed' : 'sent',
+  })
+
+  /**
+   * A bounce descends the ladder. The next rung carries the same payload and
+   * says why it arrived by a different route — a patient who receives a letter
+   * they did not expect, with no explanation, has been given a second puzzle
+   * rather than a delivery.
+   */
+  if (bounce) {
+    thread = send(thread, {
+      channel: 'letter',
+      language: 'en-GB',
+      body: `${statusWord('Delivery', 'descended-bounce')}.\n\n${APPOINTMENT}`,
+      sentAt: at(94),
+    })
+  }
   // Both faults change what arrives, not what the system concludes about it.
   thread = receive(thread, {
     channel: 'sms',
@@ -110,6 +132,7 @@ export default async function ThreadPage() {
   const session = await readSession()
   const lowConfidence = session.faults.includes('low_asr_confidence')
   const mismatch = session.faults.includes('language_mismatch')
+  const bounce = session.faults.includes('delivery_bounce')
 
   return (
     <>
@@ -117,7 +140,7 @@ export default async function ThreadPage() {
         <UnverifiedTranslation languages={['English void statement']} />
       </div>
       <PatientSMS
-        THREAD_NORMAL={normalThread(lowConfidence, mismatch)}
+        THREAD_NORMAL={normalThread(lowConfidence, mismatch, bounce)}
         THREAD_CORRECTION={correctionThread()}
       />
     </>

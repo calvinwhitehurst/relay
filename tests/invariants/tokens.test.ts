@@ -11,7 +11,7 @@
  */
 import { describe, expect, it } from 'vitest'
 import { colour, space, targetMin, type } from '@/lib/design/tokens'
-import { STATUS_MAP, statusEntry, statusWord } from '@/lib/design/status-map'
+import { ALL_STATUSES, statusEntry, statusWord } from '@/lib/design/status'
 
 const luminance = (hex: string) => {
   const channel = (v: number) => {
@@ -34,13 +34,13 @@ const hex = (name: string): string => {
 
 describe('invariant 6 — every state carries a word', () => {
   it('gives every status value a non-empty required word', () => {
-    for (const entry of STATUS_MAP) {
+    for (const entry of ALL_STATUSES) {
       expect(entry.word.trim(), `${entry.group}/${entry.value}`).not.toBe('')
     }
   })
 
   it('gives a word even to states with no colour at all', () => {
-    const colourless = STATUS_MAP.filter((e) => e.token === null)
+    const colourless = ALL_STATUSES.filter((e) => e.token === null)
     expect(colourless.length).toBeGreaterThan(0)
     for (const entry of colourless) expect(entry.word.trim()).not.toBe('')
   })
@@ -174,5 +174,27 @@ describe('type and space', () => {
     // under pressure.
     expect(targetMin).toBe(44)
     expect(space).toContain(8)
+  })
+})
+
+describe('the merged status vocabulary', () => {
+  it('resolves strings from both the generated map and the additions', () => {
+    // Two sources exist for structural reasons; a caller should not have to
+    // know which holds what, and a lookup that only saw one would silently
+    // miss the other.
+    expect(statusWord('Gate', 'blocked')).toMatch(/Blocked/)
+    expect(statusWord('Delivery', 'descended-bounce')).toMatch(/did not arrive/)
+  })
+
+  it('distinguishes the three causes of descent', () => {
+    // Format-unavailable is the service failing to produce something. Consent
+    // is the service doing as it was asked. A bounce is neither. Rendering all
+    // three with one string would make a respected boundary read as a defect.
+    const words = ['descended-format', 'descended-consent', 'descended-bounce'].map((v) =>
+      statusWord('Delivery', v),
+    )
+    expect(new Set(words).size).toBe(3)
+    expect(statusEntry('Delivery', 'descended-consent').family).toBe('confirmed')
+    expect(statusEntry('Delivery', 'descended-format').family).toBe('provisional')
   })
 })

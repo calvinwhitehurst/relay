@@ -31,6 +31,22 @@ export const STATUS_ADDITIONS: readonly StatusEntry[] = [
     word: 'Sent by SMS — you asked us not to call',
     family: 'confirmed',
   },
+
+  /**
+   * A bounce is a third cause of descent, distinct from the two above.
+   *
+   * Format-unavailable is the service failing to produce something. Consent is
+   * the service doing as it was asked. A bounce is neither — the contact was
+   * right and the channel did not carry it, which is the only one of the three
+   * where trying again on the same channel would be reasonable.
+   */
+  {
+    group: 'Delivery',
+    value: 'descended-bounce',
+    token: '--state-provisional',
+    word: 'Sent by post instead — your text message did not arrive',
+    family: 'provisional',
+  },
 ]
 
 /**
