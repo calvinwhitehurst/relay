@@ -322,8 +322,4 @@ used as delivered, with only their hardcoded sample data replaced by props. The
 stylesheet it exports is the token source, passed through whole rather than
 reconstructed, so nothing added to it needs to be manually copied across.
 
-The design package was tested with a healthcare administrator, a nurse
-practitioner, and NHS and GDS designers: the person who actually sends the
-letter and carries the consequence of a wrong date, the clinical line between
-routing and assessment, and whether an accessibility product's own interface
-survives scrutiny. To view testing feedback please view [User-Feedback.pdf](User-Feedback.pdf)
+The design package was tested with an American Medicaid Insurance Researcher. To view testing feedback please view [User-Feedback.pdf](User-Feedback.pdf)
