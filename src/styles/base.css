@@ -16,15 +16,15 @@ html {
   /* Never a fixed px root size: it breaks the browser's own text scaling, and
      400% zoom is a hard requirement. */
   font-family: var(--font-ui-loaded), var(--font-ui);
-  color: var(--ink);
-  background: var(--copy-paper);
+  color: var(--color-black);
+  background: var(--color-white);
 }
 
 body {
   margin: 0;
-  font-size: var(--type-body-size);
-  line-height: var(--leading-latin);
-  font-weight: 400;
+  font-size: var(--type-base);
+  line-height: var(--leading-normal);
+  font-weight: var(--weight-regular);
 }
 
 /* Non-Latin scripts need a taller line box — 1.75 against 1.55. This is why
@@ -59,7 +59,7 @@ kbd,
 samp,
 .code {
   font-family: var(--font-mono-loaded), var(--font-mono);
-  font-size: var(--type-code-size);
+  font-size: var(--type-sm);
 }
 
 /* Focus: 2px solid ink at 2px offset. Never suppressed, and never obscured by a
@@ -87,9 +87,9 @@ summary {
   inset-block-start: var(--space-2);
   inset-inline-start: var(--space-2);
   padding: var(--space-2) var(--space-3);
-  background: var(--copy-paper);
-  color: var(--ink);
-  border: var(--focus-width) solid var(--ink);
+  background: var(--color-white);
+  color: var(--color-black);
+  border: var(--focus-width) solid var(--color-black);
   border-radius: var(--radius-control);
   transform: translateY(-200%);
 }
@@ -103,15 +103,14 @@ summary {
    it is aria-hidden; the boundary it draws is always also stated in text. */
 .perforation {
   border: 0;
-  border-block-start: var(--perforation-weight) dashed var(--rule-hair);
+  border-block-start: 0;
+  block-size: 2px;
   /* 3px dash on a 9px pitch */
   background-image: repeating-linear-gradient(
     to right,
-    var(--ink) 0 var(--perforation-dash),
-    transparent var(--perforation-dash) var(--perforation-pitch)
+    var(--color-grey-300) 0 3px,
+    transparent 3px 9px
   );
-  block-size: var(--perforation-weight);
-  border-block-start: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

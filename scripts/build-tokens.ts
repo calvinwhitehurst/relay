@@ -53,6 +53,41 @@ for (const [, name, hex] of css.matchAll(/--(color-[a-z0-9-]+):\s*(#[0-9A-Fa-f]{
 }
 
 /**
+ * Provisional AA corrections. The designer's file is never edited; these are an
+ * overlay, exactly like `status-additions.ts`, and every one is logged in
+ * `docs/tokens.requested.md` for her to adopt or overrule.
+ *
+ * Three inks in the V2 palette are unreadable on their own tint — band-1 red at
+ * 4.13:1, band-2 amber at 2.72:1, yellow at 1.63:1 — against an AA floor of
+ * 4.5:1 that `CLAUDE.md` calls a hard requirement and annotation ACC-F1-09
+ * states directly.
+ *
+ * Each replacement is the original darkened along its own hue until it clears
+ * AA, so the palette still reads as NHS. They are the minimum change that makes
+ * the pairing legible, not a redesign.
+ *
+ * Removing an entry here is the correct move the moment the source is fixed —
+ * the run reports which are still in force.
+ */
+const AA_CORRECTIONS: Record<string, { from: string; to: string; measured: number }> = {
+  'band-1': { from: '#DA291C', to: '#CF271B', measured: 4.13 },
+  red: { from: '#DA291C', to: '#CF271B', measured: 4.13 },
+  'band-2': { from: '#D5821A', to: '#9E6013', measured: 2.72 },
+  amber: { from: '#D5821A', to: '#9E6013', measured: 2.72 },
+  yellow: { from: '#FFB81C', to: '#946B10', measured: 1.63 },
+}
+
+const applied: string[] = []
+for (const [name, correction] of Object.entries(AA_CORRECTIONS)) {
+  // Only applied where the source still carries the failing value. Once she
+  // changes it, this becomes a no-op rather than silently overriding her fix.
+  if (colours.get(name) === correction.from) {
+    colours.set(name, correction.to)
+    applied.push(`--color-${name} ${correction.from} → ${correction.to} (was ${correction.measured}:1)`)
+  }
+}
+
+/**
  * Ink/tint pairs. V2 names them by convention: `--color-band-1` is the ink and
  * `--color-band-1-bg` its tint, so a pill is one against the other.
  */
@@ -343,6 +378,12 @@ mkdirSync(join(root, 'src/lib/design'), { recursive: true })
 writeFileSync(join(root, 'src/styles/tokens.css'), cssOut)
 writeFileSync(join(root, 'src/lib/design/tokens.ts'), ts)
 writeFileSync(join(root, 'src/lib/design/status-map.ts'), statusTs)
+
+if (applied.length) {
+  console.log(`\n  ${applied.length} provisional AA correction(s) in force — see docs/tokens.requested.md:`)
+  for (const line of applied) console.log(`    ${line}`)
+  console.log('  These override the designer\'s file and should be removed once she fixes it.\n')
+}
 
 console.log(
   `tokens ok — ${colours.size} colours, ${type.size} type steps, ` +
