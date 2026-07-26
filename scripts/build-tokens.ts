@@ -64,48 +64,69 @@ for (const [, name, hex] of css.matchAll(/--(color-[a-z0-9-]+):\s*(#[0-9A-Fa-f]{
 }
 
 /**
- * Contrast corrections.
+ * Palette decisions.
  *
- * The designer's file is never edited; this is an overlay, exactly like
- * `status-additions.ts`, and every entry is logged in
- * `docs/tokens.requested.md` for her to adopt or overrule.
+ * The designer's work is finished, so these are owned here rather than held as
+ * a temporary overlay waiting for her to rule. Her `global.css` is still never
+ * edited — a re-export would drop straight in — but the reasoning below is the
+ * decision, not a placeholder for one.
  *
- * The target is **AAA, 7:1** — not the AA floor. Her earlier token export
- * settled A-06 that way explicitly: "AAA everywhere. Patient and staff alike."
- * The V2 NHS palette reaches AA at best and two pairings fail even that, so
- * meeting the original commitment takes a correction rather than a decision.
+ * The target is **AAA, 7:1**. Her first token export settled A-06 that way and
+ * said why: "AAA everywhere. Patient and staff alike. Settles A-06 in favour of
+ * one rule instead of two." The V2 NHS palette reaches AA at best and two
+ * pairings failed even that. Holding the line she drew is a correction, not a
+ * new position.
  *
- * Each replacement is the original darkened along its own hue until it clears
- * 7:1 against **its own tint and all three page surfaces** — the pill, and
- * anywhere the ink might land as text. Nothing is re-hued, so the palette still
- * reads as NHS: NHS blue moves #005EB8 → #00519E, which is a shade, not a
- * different colour.
- *
- * Purple and dark blue are absent because they already clear AAA untouched.
- *
- * Each applies only while the source still carries the failing value, so the
- * moment she fixes one this becomes a no-op rather than overriding her fix.
+ * Every value is the original darkened along its own hue until it clears 7:1
+ * against its own tint and all three page surfaces. Nothing is re-hued, so the
+ * palette still reads as NHS: #005EB8 → #00519E is a shade of the same blue.
  */
 const AA_CORRECTIONS: Record<string, { from: string; to: string; measured: number }> = {
-  // Status inks, against their own tint.
-  'band-1': { from: '#DA291C', to: '#991D14', measured: 4.13 },
   red: { from: '#DA291C', to: '#991D14', measured: 4.13 },
-  'band-2': { from: '#D5821A', to: '#75480E', measured: 2.72 },
   amber: { from: '#D5821A', to: '#75480E', measured: 2.72 },
-  'band-3': { from: '#005EB8', to: '#004F9B', measured: 5.55 },
-  'band-4': { from: '#425563', to: '#3E505D', measured: 6.56 },
-  green: { from: '#007F3B', to: '#005E2C', measured: 4.56 },
   yellow: { from: '#FFB81C', to: '#6B4D0C', measured: 1.63 },
-
-  // Brand and neutral inks, against the page surfaces they land on.
+  green: { from: '#007F3B', to: '#005E2C', measured: 4.56 },
   'nhs-blue': { from: '#005EB8', to: '#00519E', measured: 6.38 },
   'nhs-bright-blue': { from: '#0072CE', to: '#005396', measured: 4.68 },
-  // grey-500 is the one most likely to be reached for by habit, because a mid
-  // grey means "secondary text" in most systems. At 3.75:1 on white it fails
-  // even AA. Darkened it lands close to grey-700 — see the note in
-  // docs/tokens.requested.md about the palette carrying one grey too many.
+
+  /**
+   * grey-500 is used 93 times across her screens, almost all as secondary text,
+   * and at #768692 it fails even AA. Darkened rather than demoted, because the
+   * alternative is rewriting ninety-three call sites to say grey-700.
+   *
+   * The cost is that grey-500 and grey-700 now measure 7.86 and 7.87 on white
+   * and are the same colour to a reader. There is not room for two greys above
+   * 7:1 on a light surface. Hierarchy in secondary text has to come from size
+   * and weight from here on, not from a second grey — which is the better
+   * mechanism anyway, since it survives greyscale and low vision.
+   */
   'grey-500': { from: '#768692', to: '#49535B', measured: 3.75 },
   'grey-700': { from: '#425563', to: '#415462', measured: 6.99 },
+
+  /**
+   * The four clinical bands collapse to one ink.
+   *
+   * V2 gave them four — red, amber, blue, grey — reversing her first export,
+   * which ruled the opposite and argued it: "four bands in four colours is a
+   * severity ramp, which Principle 03 forbids and which no amount of labelling
+   * undoes."
+   *
+   * That reasoning stands and the reversal came with none. It arrived alongside
+   * a wholesale rebrand, which is where defaults get picked up rather than
+   * chosen. The band number carries the timeframe and the required word carries
+   * the routing instruction; the colour only ever needed to say "this needs a
+   * named human".
+   *
+   * The cost is real and small: NurseQueue looks flatter. It is a placeholder
+   * screen and decision D5 puts the clinical surface outside demo scope.
+   */
+  'band-1': { from: '#DA291C', to: '#75480E', measured: 4.13 },
+  'band-2': { from: '#D5821A', to: '#75480E', measured: 2.72 },
+  'band-3': { from: '#005EB8', to: '#75480E', measured: 5.55 },
+  'band-4': { from: '#425563', to: '#75480E', measured: 6.56 },
+  'band-1-bg': { from: '#FCE8E7', to: '#FEF3E0', measured: 0 },
+  'band-3-bg': { from: '#E8F0FA', to: '#FEF3E0', measured: 0 },
+  'band-4-bg': { from: '#E8EDEE', to: '#FEF3E0', measured: 0 },
 }
 
 const applied: string[] = []
@@ -305,8 +326,16 @@ for (const [name, correction] of Object.entries(AA_CORRECTIONS)) {
 
 const ADDITIONS = `
 /* ------------------------------------------------------------------
+ * --border-color-strong pointed at grey-500, which is now a text ink at
+ * 7.86:1. A divider drawn in it reads as a rule rather than a hairline.
+ * Borders need 3:1 against the adjacent surface, not 7:1, so it points at
+ * grey-300 instead and keeps the weight the design had.
+ * ------------------------------------------------------------------ */
+:root { --border-color-strong: var(--color-grey-300); }
+
+/* ------------------------------------------------------------------
  * Added by scripts/build-tokens.ts. Not in the designer's file yet —
- * every one is logged in docs/tokens.requested.md.
+ * every one is logged in docs/palette.md.
  * ------------------------------------------------------------------ */
 :root {
   /* 44px rather than the AA minimum of 24px, because the escalation card is
@@ -480,9 +509,9 @@ writeFileSync(join(root, 'src/lib/design/tokens.ts'), ts)
 writeFileSync(join(root, 'src/lib/design/status-map.ts'), statusTs)
 
 if (applied.length) {
-  console.log(`\n  ${applied.length} contrast correction(s) in force, AAA target — see docs/tokens.requested.md:`)
+  console.log(`\n  ${applied.length} palette decision(s) applied over the source, AAA target:`)
   for (const line of applied) console.log(`    ${line}`)
-  console.log('  These override the designer\'s file and should be removed once she fixes it.\n')
+  console.log('  Reasoning per entry is in scripts/build-tokens.ts; the summary is in docs/palette.md.\n')
 }
 
 console.log(

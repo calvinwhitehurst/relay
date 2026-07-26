@@ -1,83 +1,89 @@
-# Token and string requests
+# Palette
 
-The designer's inbox. Things the build needed before her export had them.
-She adopts, reworks or overrules each one; nothing here is permanent.
+**Owned here.** The designer's work finished on 26 July 2026, so the decisions
+below are settled rather than proposed. Her `global.css` is still never edited
+— a re-export would drop straight in — but nothing here is waiting on a ruling.
 
-Source of the additions: `src/lib/design/status-additions.ts`.
-
-## Status strings
-
-### Delivery — split `descended` into two
-
-Her export flags this as open, and it is: descent has two causes that read
-identically under one string, and only one of them is a failure.
-
-| Value | Proposed word | Colour |
-| --- | --- | --- |
-| `descended-format` | Sent by SMS instead — easy read was not ready | `--state-provisional` |
-| `descended-consent` | Sent by SMS — you asked us not to call | `--state-confirmed` |
-
-The second is deliberately **confirmed**, not provisional. A channel filtered by
-consent is the service doing as it was asked. Colouring it as a near-miss
-teaches staff to read a consent boundary as a defect to clear.
-
-### Tactile — `held` stays one string
-
-No addition requested. "Held — blocked before dispatch" is accurate as both a
-delivery state and a correction outcome, and a second phrase for the same fact
-is how a product ends up with six words for one thing.
-
-## Not yet needed
-
-Nothing else. Anything the ladder or correction console turns out to need will
-be added here rather than invented in a component.
-
-## Ladder exclusion reasons
-
-New strings — the export's status map covers delivery, gate, record, confidence,
-band, correction, suppression and illustrative, but not the reasons a channel
-ladder rules a rung out. These are shown next to a greyed rung on screen 6.
-
-| Reason | Proposed word |
-| --- | --- |
-| `not_permitted` | Not permitted on this record |
-| `consent_withdrawn` | You asked us not to use this |
-| `consent_expired` | Consent has expired |
-| `quiet_hours` | Outside the hours you agreed |
-| `capability_missing` | This channel cannot carry this message |
-| `blocked_by_language_class` | Blocked — video cannot be used for hands-on interpreting |
-| `requires_sight` | Blocked — this cannot be read without sight |
-| `requires_hearing` | Blocked — this cannot be heard |
-| `requires_channel_class_change` | Re-rendering cannot fix this |
-
-The last three matter most. They are the difference between "we did not send
-this" and "this could never have worked", and a patient-facing surface should
-never make a sensory boundary read like a service failure.
-
-## Void statements — superseding contacts
-
-`guards.reconciliation_required` says a superseding contact must state, in the
-corrected language, that it replaces a previous one and which. These are the
-strings that do it, and they are prepended before any new content — a patient
-who stops reading after the first line must still learn the earlier message is
-void.
-
-Machine-drafted, none verified. Source: `src/lib/thread/thread.ts`.
-
-| Language | Status |
-| --- | --- |
-| `en` | unverified |
-| `ur` | unverified — native speaker |
-| `pl` | unverified — native speaker |
-| `so` | unverified — native speaker |
-| `pa` | unverified — native speaker, Gurmukhi |
-| `bn` | unverified — native speaker |
-
-No Sylheti statement, deliberately. `supersede()` throws for a language with no
-void statement rather than sending one the patient cannot read, which would be
-a second confusing contact rather than a correction.
+Applied by `scripts/build-tokens.ts`, which carries the reasoning per entry and
+prints what is in force on every run.
 
 ---
+
+## D12 — AAA is the contrast target
+
+Her first token export settled A-06 explicitly: *"AAA everywhere. Patient and
+staff alike. Settles A-06 in favour of one rule instead of two."*
+
+The V2 NHS palette reaches AA at best and two pairings failed even that. Every
+ink is darkened along its own hue until it clears **7:1 against its own tint and
+all three page surfaces**. Nothing is re-hued — `#005EB8` → `#00519E` is a shade
+of the same blue.
+
+| Token | Source | Now | Was | Now |
+| --- | --- | --- | --- | --- |
+| `red` | `#DA291C` | `#991D14` | 4.13 ✗ | 8.27 on white |
+| `amber` | `#D5821A` | `#75480E` | 2.72 ✗ | 7.81 |
+| `yellow` | `#FFB81C` | `#6B4D0C` | 1.63 ✗ | 7.80 |
+| `green` | `#007F3B` | `#005E2C` | 4.56 | 7.96 |
+| `nhs-blue` | `#005EB8` | `#00519E` | 6.38 | 7.86 |
+| `nhs-bright-blue` | `#0072CE` | `#005396` | 4.68 | 7.84 |
+| `grey-500` | `#768692` | `#49535B` | 3.75 ✗ | 7.86 |
+| `grey-700` | `#425563` | `#415462` | 6.99 | 7.87 |
+
+Unchanged, already clearing AAA: `purple`, `nhs-dark-blue`, `black`, `grey-900`.
+
+**Verified:** 16 inks against their tint and three surfaces, zero failures,
+asserted in `tests/invariants/tokens.test.ts`.
+
+## D13 — Two greys become one, and hierarchy moves to size and weight
+
+`grey-500` is used 93 times across her screens, almost all as secondary text,
+and at `#768692` it failed even AA. Darkened rather than demoted, because the
+alternative was rewriting ninety-three call sites.
+
+The cost: `grey-500` and `grey-700` now measure 7.86 and 7.87 on white. They are
+the same colour to a reader, because there is no room for two greys above 7:1 on
+a light surface.
+
+**So secondary-text hierarchy comes from size and weight, not from a second
+grey.** That is the better mechanism regardless — it survives greyscale, low
+vision and a printed page, none of which a 0.01 contrast difference does.
+
+`--border-color-strong` pointed at `grey-500` and now points at `grey-300`. A
+divider drawn in a 7.86:1 ink reads as a rule rather than a hairline, and
+borders need 3:1 against the adjacent surface rather than 7:1.
+
+## D14 — The four clinical bands share one ink
+
+V2 gave them four — red, amber, blue, grey. Her first export ruled the opposite
+and argued it: *"four bands in four colours is a severity ramp, which Principle
+03 forbids and which no amount of labelling undoes."*
+
+That reasoning stands and the reversal came with none. It arrived alongside a
+wholesale rebrand, which is where defaults get picked up rather than chosen.
+
+All four now use `#75480E` on `#FEF3E0` — the attention pairing. The band number
+carries the timeframe, the required word carries the routing instruction
+("Band 1 — route to on-call within 15 minutes"), and the colour says only *this
+needs a named human*.
+
+The cost is real and small: `NurseQueue` looks flatter. It is a placeholder
+screen and decision D5 puts the clinical surface outside demo scope. If a
+clinical surface ever ships, this is the entry to revisit — with evidence, not
+with a palette refresh.
+
+## Not a text colour
+
+`nhs-light-blue` measures 2.32:1 on white. It is the nav accent and the section
+dots, which is what it is for. It must never be reached for as type, or as an
+icon carrying meaning on its own. Pinned below 4.5 by a test so nobody promotes
+it by accident.
+
+---
+
+# Earlier proposals, superseded
+
+Kept for the reasoning, not as instructions.
 
 # V2 palette — AAA corrections
 

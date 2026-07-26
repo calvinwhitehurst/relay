@@ -1,13 +1,9 @@
 /**
- * Status strings not yet in the designer's export.
+ * Status strings the designer's export does not carry.
  *
- * The generated status map is regenerated from her HTML on every re-export, so
- * it cannot be edited. Anything the build needs before it reaches her export
- * lands here, and gets folded back on the next one. Same role as
- * docs/tokens.requested.md — this is her inbox, not a fork.
- *
- * Every entry here must be logged in docs/tokens.requested.md so she can adopt
- * or overrule it. Nothing stays in this file permanently.
+ * The generated status map comes from her HTML and cannot be edited, so
+ * anything beyond it lands here. Her work is finished, so these are settled
+ * rather than pending — the reasoning is below and in docs/palette.md.
  */
 import type { StatusEntry } from './status-map'
 

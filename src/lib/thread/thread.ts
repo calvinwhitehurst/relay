@@ -53,9 +53,10 @@ export interface Thread {
 /**
  * Void statements, per language.
  *
- * Same shape and same caveat as the voice disclosures: machine-drafted, none
- * verified, logged in docs/tokens.requested.md. A void statement a patient
- * cannot read is not a reconciliation, it is a second confusing message.
+ * Machine-drafted and unverified by a native speaker, which is the one thing
+ * here that a designer could never have settled — see docs/first-messages.requested.md.
+ * A void statement a patient cannot read is not a reconciliation, it is a
+ * second confusing message.
  */
 const VOID_STATEMENT: Record<string, (reference: string) => string> = {
   en: (ref) => `This message replaces the one we sent you on ${ref}. Please ignore that message.`,

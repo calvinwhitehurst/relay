@@ -147,7 +147,7 @@ is what `08` §3 recommends anyway.
 
 A-01 — the contrast-compliant pairings for band, delivery state, gate result,
 record state, confidence, suppression and illustrative — gets derived from the
-NHS palette and every derived pairing is logged in `docs/tokens.requested.md`
+NHS palette and every derived pairing is logged in `docs/palette.md`
 for review. The file stays the inbox it was always meant to be; it just has no
 designer on the other end yet.
 
@@ -345,7 +345,7 @@ This collides directly with `CLAUDE.md`'s design system section, which says the
 designer's `design/design-tokens.json` export is the source of truth and must
 never be edited. **That export does not exist yet.** Until it does, Phase 1 runs
 on placeholder tokens, and every missing semantic role goes in
-`docs/tokens.requested.md` — which is exactly what that file is for. A-01 is its
+`docs/palette.md` — which is exactly what that file is for. A-01 is its
 first eight entries.
 
 ### Q7 — D1/D2, dual-surface and staff component library
@@ -378,6 +378,23 @@ hour 10.
 
 ---
 
+### D12–D14 — Palette decisions are now owned here
+
+**26 July 2026.** The designer's work is finished. The palette questions that
+were held open for her ruling are settled in [`palette.md`](./palette.md):
+
+- **D12** — AAA is the contrast target, holding the line her first export drew.
+  Twelve inks corrected along their own hue; zero failures across 16 inks by
+  four surfaces.
+- **D13** — `grey-500` and `grey-700` collapse into one usable step, so
+  secondary-text hierarchy comes from size and weight rather than a second grey.
+  `--border-color-strong` repointed to `grey-300`.
+- **D14** — the four clinical bands share one ink, reverting V2's severity ramp
+  to the position her first export argued for.
+
+The overlay pattern stays, because it means a re-export still drops straight in
+without a merge. What has gone is the framing that these are provisional.
+
 ## Noted, not blocking
 
 ### N8 — Three design systems now exist; V2 is canonical for branding
@@ -406,7 +423,7 @@ twenty-four states with the exact word each must carry. V2 has no strings.
   a deliberate one — it looks like a side effect of the rebrand.
 - AAA is gone. The original export settled A-06 as "AAA everywhere, patient and
   staff alike". The NHS palette reaches AA at best, and two pairings fail AA.
-  See `docs/tokens.requested.md`.
+  See `docs/palette.md`.
 - The annotations describe V1, not V2. They specify an `@theme` block in
   `src/index.css` and flag `src/styles/global.css` as non-existent — but V2 puts
   the tokens exactly there. Several annotation "gaps" are resolved in V2 and
