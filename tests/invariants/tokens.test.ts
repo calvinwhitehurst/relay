@@ -106,7 +106,7 @@ describe('the four bands', () => {
   })
 })
 
-describe('AA is the floor', () => {
+describe('AAA is the target', () => {
   const pairs = Object.keys(colour)
     .filter((n) => !n.endsWith('-bg') && `${n}-bg` in colour)
     .map((n) => [n, hex(n), hex(`${n}-bg`)] as const)
@@ -115,27 +115,42 @@ describe('AA is the floor', () => {
     expect(pairs.length).toBeGreaterThanOrEqual(4)
   })
 
-  it('clears 4.5:1 for every pill ink on its own tint', () => {
-    // CLAUDE.md calls AA a hard requirement, and annotation ACC-F1-09 specifies
-    // >= 4.5:1 for pill text on its background.
+  it('clears 7:1 for every pill ink on its own tint', () => {
+    // Her earlier export settled A-06 at AAA everywhere, patient and staff
+    // alike. The generator's corrections exist to hold that line.
     for (const [name, ink, tint] of pairs) {
-      expect(ratio(ink, tint), `--color-${name} on its tint`).toBeGreaterThanOrEqual(4.5)
+      expect(ratio(ink, tint), `--color-${name} on its tint`).toBeGreaterThanOrEqual(7)
     }
   })
 
-  it('clears 4.5:1 for body ink on every page surface', () => {
-    for (const surface of ['white', 'surface', 'grey-50']) {
-      expect(ratio(hex('black'), hex(surface)), `black on ${surface}`).toBeGreaterThanOrEqual(4.5)
-      expect(ratio(hex('grey-700'), hex(surface)), `grey-700 on ${surface}`).toBeGreaterThanOrEqual(4.5)
+  it('clears 7:1 for every text ink on every page surface', () => {
+    const inks = [
+      'black', 'grey-900', 'grey-700', 'grey-500',
+      'nhs-blue', 'nhs-dark-blue', 'nhs-bright-blue',
+      'red', 'amber', 'green', 'yellow', 'purple',
+      'band-1', 'band-2', 'band-3', 'band-4',
+    ]
+    for (const ink of inks) {
+      for (const surface of ['white', 'surface', 'grey-50']) {
+        expect(ratio(hex(ink), hex(surface)), `--color-${ink} on ${surface}`).toBeGreaterThanOrEqual(7)
+      }
     }
   })
 
-  it('keeps the light blue and the mid grey out of text roles', () => {
-    // Both read as usable and are not. grey-500 is the one most likely to be
-    // reached for by habit, because a mid grey means "secondary text" in most
-    // systems. Here it does not.
+  it('keeps the light blue out of text roles', () => {
+    // 2.32:1 on white. It is the nav accent and the section dots, which is what
+    // it is for. It must never be reached for as type, or as an icon carrying
+    // meaning on its own.
     expect(ratio(hex('nhs-light-blue'), hex('white'))).toBeLessThan(4.5)
-    expect(ratio(hex('grey-500'), hex('white'))).toBeLessThan(4.5)
+  })
+
+  it('has one grey too many, and says so', () => {
+    // grey-500 corrected to AAA lands within a hair of grey-700, because at
+    // 7:1 on a light surface there is little room between them. Recorded as a
+    // test rather than a comment so it cannot be forgotten: they are not two
+    // usable steps, and treating them as a hierarchy will not read.
+    const gap = Math.abs(ratio(hex('grey-500'), hex('white')) - ratio(hex('grey-700'), hex('white')))
+    expect(gap).toBeLessThan(0.2)
   })
 })
 
