@@ -1,5 +1,24 @@
 # Stubbed
 
+## Screens built
+
+| Route | Walkthrough screen | Backed by |
+| --- | --- | --- |
+| `/demo` | Console | Blueprint loader |
+| `/demo/renditions` | 4 and 5 — renditions, safety gate, exception queue | `rendition/pipeline`, `gate/gate` |
+| `/demo/ladder` | 6 — channel ladder | `ladder/resolve` |
+| `/demo/thread` | 7 — phone simulator | `thread/thread` |
+| `/demo/correction` | 11 — correction console | `correction/orchestrate` |
+| `/demo/admin` | 14 — reach, fairness, findings | `evidence/*` |
+
+Every figure on every screen is computed at request time from the synthetic
+pack or by running the real pipeline. Nothing on a screen is a literal.
+
+**Not built:** screens 1, 2, 3, 8, 9, 10, 12, 13. Screen 9 (voice capture) is
+blocked by N7 rather than deprioritised — the agent platform does not support
+four of the five demo languages.
+
+
 Every stub in the build, so the demo slide is accurate rather than optimistic.
 Keep this current as things are wired — an out-of-date stub list is worse than
 none, because it gets read aloud.
