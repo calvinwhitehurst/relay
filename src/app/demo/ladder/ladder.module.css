@@ -1,0 +1,83 @@
+/* Channel ladder. Generated tokens only. */
+
+.page { max-inline-size: 72rem; margin-inline: auto; padding: var(--space-5) var(--space-4) var(--space-8); }
+
+.h1 { font-size: var(--type-3xl); font-weight: var(--weight-bold); line-height: var(--leading-snug); margin-block: var(--space-4) var(--space-3); }
+
+.lede, .note { color: var(--color-grey-700); max-inline-size: 70ch; margin-block: 0 var(--space-5); }
+.note { font-size: var(--type-sm); margin-block-start: var(--space-6); }
+
+.synthetic {
+  background: var(--color-grey-50);
+  border-inline-start: var(--space-1) solid var(--color-nhs-blue);
+  padding: var(--space-3); border-radius: var(--radius-surface);
+  max-inline-size: 80ch; margin-block: 0;
+}
+
+.switcher { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block-end: var(--space-4); }
+
+.switch {
+  display: block; padding: var(--space-3);
+  border: var(--border-width-md, 2px) solid var(--color-grey-200);
+  border-radius: var(--radius-surface);
+  background: var(--color-white); text-decoration: none; color: inherit;
+  min-block-size: var(--target-min); flex: 1 1 14rem;
+}
+
+.switch[data-active='true'] { border-color: var(--color-nhs-blue); background: var(--color-grey-50); }
+.switchName { display: block; font-weight: var(--weight-semibold); }
+.switchSummary { display: block; font-size: var(--type-sm); color: var(--color-grey-700); }
+
+.clock { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block-end: var(--space-5); }
+
+.clockStep {
+  display: inline-flex; align-items: center; min-block-size: var(--target-min);
+  padding-inline: var(--space-4);
+  border: var(--border-width-md, 2px) solid var(--color-grey-300);
+  border-radius: var(--radius-surface); background: var(--color-white);
+  color: var(--color-grey-900); text-decoration: none;
+  font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums;
+}
+
+.clockStep[data-active='true'] { background: var(--color-nhs-blue); border-color: var(--color-nhs-blue); color: var(--color-white); }
+
+.classChange {
+  padding: var(--space-3); background: var(--color-purple-light); color: var(--color-purple);
+  border-inline-start: var(--space-1) solid var(--color-purple);
+  border-radius: var(--radius-surface); max-inline-size: 80ch; margin-block: 0 var(--space-4);
+}
+
+.ladder { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
+
+.rung {
+  border: var(--border-width-sm, 1px) solid var(--color-grey-200);
+  border-inline-start: var(--space-1) solid var(--color-green);
+  border-radius: var(--radius-surface); padding: var(--space-4); background: var(--color-white);
+}
+
+/* A filtered rung stays visible and legible. Hiding it loses the argument. */
+.rung[data-permitted='false'] { border-inline-start-color: var(--color-grey-300); background: var(--color-grey-50); }
+
+.rungTitle {
+  font-size: var(--type-md); font-weight: var(--weight-semibold);
+  margin-block: 0 var(--space-2); display: flex; align-items: center;
+  gap: var(--space-2); flex-wrap: wrap;
+}
+
+.reason { margin-block: 0 var(--space-3); color: var(--color-grey-900); font-weight: var(--weight-medium); }
+
+.rungMeta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0; }
+.rungMeta dt { font-size: var(--type-xs); color: var(--color-grey-700); }
+.rungMeta dd { margin: 0; font-size: var(--type-sm); font-weight: var(--weight-medium); }
+
+.pill {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  padding: var(--space-1) var(--space-2); border-radius: var(--radius-control);
+  font-size: var(--type-sm); font-weight: var(--weight-medium);
+}
+
+.pill[data-family='confirmed'] { background: var(--color-green-light); color: var(--color-green); }
+.pill[data-family='failed'] { background: var(--color-red-light); color: var(--color-red); }
+.pill[data-family='none'] { background: var(--color-grey-100); color: var(--color-grey-700); }
+
+.mono { font-family: var(--font-mono); font-size: var(--type-xs); }
