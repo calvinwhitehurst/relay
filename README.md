@@ -6,32 +6,22 @@ Delivered down the channel their record says to use. Correctable while it is
 still in flight. And at the end of it, evidence of who was actually reached.
 
 > **Start here:** [READ-THIS-FIRST-Relay-introduction.pdf](READ-THIS-FIRST-Relay-introduction.pdf)
->
-> That file is the full introduction: the problem across three markets, the
-> broken joins, what the system claims and what it deliberately does not. Read
-> or download it before this README. What follows is the shorter version, plus
-> how to run the thing.
-
-All data in this repository is synthetic. Every patient, letter, figure and
-organisation is fabricated, and the fixture generator enforces it. No
-NHS-number-shaped string, no real organisation name, no licensed instrument.
+> **User Feedback:** [User-Feedback.pdf](User-Feedback.pdf)
 
 ---
 
-## Three health systems. Three laws. The same missing wiring.
+## Three health systems. Three laws. The same missing infrastructure.
 
 The UK, the United States and Australia arrived at the same obligation through
 completely different legal instruments. None of them can tell you who they
 actually reached.
 
-A patient who cannot read the letter is not a minority provision. Three in five
-working-age adults cannot reliably act on the health information currently sent
-to them, and every health system we looked at has written the obligation into
-law without building the mechanism.
+Three out of five working-age adults cannot reliably act on the health information currently sent
+to them, and every health system we looked at has the legal obligation to do so but has not built the mechanism.
 
 | Market | Instrument | Headline |
 | --- | --- | --- |
-| United Kingdom | Accessible Information Standard (DAPB1605) | **77%** of people with recorded accessible-information needs rarely or never receive information in a format they can use |
+| United Kingdom | Accessible Information Standard (DAPB1605) | **77%** of people with recorded accessible-information needs rarely or never receive information in a format they can use or understand |
 | United States | ACA Section 1557 and HCAHPS | **68m** people speak a language other than English at home, cited by HHS OCR in restating the language-access obligation |
 | Australia | NSQHS Standards and the Aged Care Act 2024 | **21%** speak a language other than English at home; around 30% of the population was born overseas |
 
@@ -352,4 +342,4 @@ The design package was tested with a healthcare administrator, a nurse
 practitioner, and NHS and GDS designers: the person who actually sends the
 letter and carries the consequence of a wrong date, the clinical line between
 routing and assessment, and whether an accessibility product's own interface
-survives scrutiny.
+survives scrutiny. To view testing feedback please view [User-Feedback.pdf](User-Feedback.pdf)
