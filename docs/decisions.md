@@ -395,6 +395,33 @@ were held open for her ruling are settled in [`palette.md`](./palette.md):
 The overlay pattern stays, because it means a re-export still drops straight in
 without a merge. What has gone is the framing that these are provisional.
 
+### D15 — Translations ship unverified, and say so
+
+**Ruling (26 July 2026).** The void statements and the per-language automated
+disclosures stay machine-drafted. No native speaker will review them before the
+demo.
+
+This is defensible only because of what surrounds it. Everything in the sandbox
+is synthetic, no real patient receives any of it, and the strings are labelled
+as unverified on the screens where they appear. Under those three conditions an
+unverified translation is a stub like any other.
+
+It stops being defensible the moment any of the three fails. Specifically:
+
+- **Not for a pilot.** `relay-build-readiness.md` §1 is clear that the moment
+  one real patient's data touches this, the full governance column applies.
+  An unverified disclosure reaching a real patient is the failure mode persona
+  P1 describes — *neutral if declared, actively hostile if discovered* — and
+  being misled once ends the channel permanently.
+- **Not unlabelled.** A demo that shows an Urdu disclosure without marking it
+  machine-drafted is doing the thing this product exists to criticise: treating
+  a plausible-looking rendition as a served need.
+- **Not quotable.** These strings must not be lifted into a deck, a pitch or a
+  screenshot as evidence that Relay speaks these languages. It does not yet.
+
+The list and its status stay in `docs/first-messages.requested.md`, which is now
+a record rather than a request.
+
 ## Noted, not blocking
 
 ### N8 — Three design systems now exist; V2 is canonical for branding

@@ -7,6 +7,7 @@
  */
 import type { Metadata } from 'next'
 import ContentComparison from './ContentComparison'
+import { UnverifiedTranslation } from '@/components/UnverifiedTranslation'
 import { runRendition } from '@/lib/rendition/pipeline'
 import { APPOINTMENT_LETTER } from '@/lib/fixtures/appointment-letter'
 import type { RenditionTarget } from '@/lib/rendition/render'
@@ -43,5 +44,12 @@ export default async function ComparisonPage() {
     })
   }
 
-  return <ContentComparison MESSAGE_VERSIONS={versions} />
+  return (
+    <>
+      <div style={{ padding: 'var(--space-4) var(--space-8) 0' }}>
+        <UnverifiedTranslation languages={['Urdu']} />
+      </div>
+      <ContentComparison MESSAGE_VERSIONS={versions} />
+    </>
+  )
 }

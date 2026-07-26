@@ -1,4 +1,16 @@
-# First messages — awaiting native-speaker sign-off
+# First messages — machine-drafted, shipping unverified
+
+**Decision D15, 26 July 2026.** No native speaker will review these before the
+demo. They ship unverified and are labelled as such on every screen where they
+appear.
+
+Defensible only while all three hold: the cohort is synthetic, no real patient
+receives any of it, and the label is on screen. Read D15 in `decisions.md`
+before relaxing any of them.
+
+Below is the record of what is unverified and what each would need.
+
+## Original note
 
 The designer's inbox equivalent for voice. Every automated-service disclosure
 below is machine-drafted and **must not reach a patient in that state**.

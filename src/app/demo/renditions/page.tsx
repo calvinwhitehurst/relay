@@ -10,6 +10,7 @@ import { runRendition, type PipelineOutcome } from '@/lib/rendition/pipeline'
 import { APPOINTMENT_LETTER } from '@/lib/fixtures/appointment-letter'
 import { demoRewrite } from '@/lib/providers/demo'
 import type { RenditionTarget } from '@/lib/rendition/render'
+import { UnverifiedTranslation } from '@/components/UnverifiedTranslation'
 import { RenditionStrip } from './strip'
 import { GateResults } from './gate-results'
 import styles from './renditions.module.css'
@@ -67,6 +68,10 @@ export default async function RenditionsPage() {
         is. Hover or focus any highlighted value to see it in every rendition at once — the match is
         by entity id, not by text, because an Urdu rendition and its English source share no digits.
       </p>
+
+      <div style={{ marginBlockEnd: 'var(--space-4)' }}>
+        <UnverifiedTranslation languages={['Urdu', 'Polish', 'Somali', 'Punjabi']} />
+      </div>
 
       <RenditionStrip payload={APPOINTMENT_LETTER} results={results} />
 

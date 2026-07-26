@@ -7,6 +7,7 @@
  */
 import type { Metadata } from 'next'
 import PatientSMS, { type Message } from './PatientSMS'
+import { UnverifiedTranslation } from '@/components/UnverifiedTranslation'
 import { openThread, receive, resetIds, send, supersede } from '@/lib/thread/thread'
 
 export const dynamic = 'force-dynamic'
@@ -91,5 +92,12 @@ const correctionThread = (): Message[] => {
 }
 
 export default function ThreadPage() {
-  return <PatientSMS THREAD_NORMAL={normalThread()} THREAD_CORRECTION={correctionThread()} />
+  return (
+    <>
+      <div style={{ padding: 'var(--space-4) var(--space-8) 0' }}>
+        <UnverifiedTranslation languages={['English void statement']} />
+      </div>
+      <PatientSMS THREAD_NORMAL={normalThread()} THREAD_CORRECTION={correctionThread()} />
+    </>
+  )
 }
