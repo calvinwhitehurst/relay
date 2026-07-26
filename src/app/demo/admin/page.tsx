@@ -23,6 +23,7 @@ import { buildFindings } from '@/lib/evidence/findings'
 import { assertReportHasNoScores } from '@/lib/evidence/findings'
 import AdminDashboard from './AdminDashboard'
 import { ACCESS_CRITERIA, toAsr, toCohorts, toFindings, toLanguages, toReachChain } from './adapt'
+import { baselineIsIllustrative, getKpi } from '@/lib/blueprint/loader'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Communication reach and equity — Relay' }
@@ -69,7 +70,39 @@ export default async function AdminPage() {
   // incumbent category, so it throws rather than renders.
   assertReportHasNoScores(findings)
 
+  /**
+   * Invariant 7. The UI reads `baseline_is_illustrative` from the blueprint
+   * rather than relying on anyone remembering which figures are estimates.
+   *
+   * This was on my version of the screen and went with it when hers replaced
+   * it. Her dashboard shows counts rather than baselines, so the invariant was
+   * technically satisfied by there being nothing to label — but a reach report
+   * that never states its baseline leaves a commissioner to assume one, and
+   * assuming is what the flag exists to prevent.
+   */
+  const kpi = getKpi('format_match_rate')
+
   return (
+    <>
+      {baselineIsIllustrative('format_match_rate') && kpi.baseline && (
+        <p
+          role="note"
+          style={{
+            margin: 0,
+            padding: 'var(--space-3) var(--space-8)',
+            background: 'var(--color-grey-100)',
+            borderBottom: 'var(--border-width-sm) solid var(--border-color-default)',
+            fontFamily: 'var(--font-family-base)',
+            fontSize: 'var(--font-size-sm)',
+            color: 'var(--color-grey-900)',
+          }}
+        >
+          <strong>Illustrative baseline.</strong> The {kpi.baseline} format-match baseline this
+          cohort is read against is a PRD estimate, not a measurement. It must not be presented as
+          measured to a commissioner, an auditor or a funder, and this label survives export.
+        </p>
+      )}
+
     <AdminDashboard
       REACH_CHAIN={toReachChain(reachChain(patients, deliveries))}
       COHORT_GROUPS={toCohorts(report)}
@@ -78,5 +111,6 @@ export default async function AdminPage() {
       ASR_ACCURACY={toAsr(fairness)}
       FINDINGS={toFindings(findings)}
     />
+    </>
   )
 }

@@ -92,3 +92,27 @@ skipped from `h1` to `h3` and then `h2` to `h4`, so the outline was broken for
 anyone navigating by heading, which is how most screen reader users navigate.
 The other was the audit crying wolf on a checkbox correctly wrapped in its own
 `<label>`, which needs no `for`. Both fixed.
+
+## Before a demo
+
+```
+npm run verify
+```
+
+Starts its own server, checks every route renders, checks the seeded data is
+actually reaching the screens, exercises all five fault injections, runs the
+accessibility audit, and restores the session it borrowed.
+
+That last part matters more than it sounds. A verification run that leaves a
+fault injected is a verification run that breaks the next demo.
+
+It covers what `npm run check` cannot: `check` runs without a server and
+without the database, so it can prove the engines are right and nothing about
+whether the screens show it.
+
+Two findings came out of the first run. One was real — the illustrative
+baseline label had been on my version of the admin screen and went with it when
+the designer's replaced it, which quietly dropped invariant 7 from the evidence
+view. The other was the verification's own assertion being wrong: it expected
+`gate_block` to introduce the first block, when the planted easy-read failure
+means a block is always present and the fault changes how many.

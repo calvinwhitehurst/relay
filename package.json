@@ -26,7 +26,8 @@
     "demo:roundtrip": "tsx scripts/real-roundtrip.ts",
     "db:migrate": "tsx scripts/db-migrate.ts",
     "db:seed": "tsx scripts/db-seed.ts",
-    "audit:a11y": "tsx scripts/a11y-audit.mts"
+    "audit:a11y": "tsx scripts/a11y-audit.mts",
+    "verify": "tsx scripts/verify.mts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.3",
