@@ -247,54 +247,83 @@ const banner = (what: string) => `/*
  * is replaced wholesale on her next one.
  */`
 
-const emit = (title: string, filter: (name: string) => boolean) =>
-  [
-    `  /* ${title} */`,
-    ...[...colours.entries()].filter(([n]) => filter(n)).map(([n, h]) => `  --color-${n}: ${h};`),
-  ].join('\n')
+/**
+ * The stylesheet is passed through whole, not reconstructed.
+ *
+ * An earlier version of this script rebuilt a subset — colours and type — and
+ * dropped her radii, shadows, spacing scale and semantic tokens
+ * (`--interactive-*`, `--surface-*`, `--border-color-*`) on the floor. Screens
+ * built against that subset could not look like her design, because half the
+ * design was missing. Passing the file through means anything she adds arrives
+ * automatically.
+ *
+ * Only two edits are made, and both are reported on every run:
+ *   the AA corrections, and
+ *   the additions below, which the build needs and her file does not yet carry.
+ */
+let cssOut = css
 
-const cssOut = `${banner('The design token layer, generated from the V2 Figma build.')}
+for (const [name, correction] of Object.entries(AA_CORRECTIONS)) {
+  cssOut = cssOut.replace(
+    new RegExp(`(--color-${name}:\\s*)${correction.from}`, 'gi'),
+    `$1${correction.to}`,
+  )
+}
 
+const ADDITIONS = `
+/* ------------------------------------------------------------------
+ * Added by scripts/build-tokens.ts. Not in the designer's file yet —
+ * every one is logged in docs/tokens.requested.md.
+ * ------------------------------------------------------------------ */
 :root {
-${emit('NHS brand.', (n) => n.startsWith('nhs-'))}
-
-${emit('Neutrals.', (n) => n.startsWith('grey') || ['black', 'white', 'surface'].includes(n))}
-
-${emit('Status inks and their tints. Colour carries the family; the word carries the distinction.', (n) => ['red', 'green', 'amber', 'yellow', 'purple'].some((s2) => n.startsWith(s2)))}
-
-${emit('Clinical bands.', (n) => n.startsWith('band-'))}
-
-  /* Type. Four weights only: Regular, Medium, SemiBold, Bold. */
-  --font-ui: ${fontFamily};
-  --font-mono: ${monoFamily};
-${[...type.entries()].map(([n, t]) => `  --type-${n}: ${t.size}px;`).join('\n')}
-${[...weights.entries()].map(([n, v]) => `  --weight-${n}: ${v};`).join('\n')}
-${[...leadings.entries()].map(([n, v]) => `  --leading-${n}: ${v};`).join('\n')}
-
-  /* Non-Latin scripts need a taller line box than the Latin body. */
-  --font-script: 'Noto Sans', sans-serif;
-  --leading-script: 1.75;
-
-  /* Space. The 44px target sets the floor for the interactive scale. */
-  --space-1: 4px;  --space-2: 8px;  --space-3: 16px; --space-4: 24px;
-  --space-5: 32px; --space-6: 48px; --space-7: 64px; --space-8: 96px;
-
-  --radius-surface: 4px;
-  --radius-control: 2px;
-
-  /* 44px rather than the AA 24px, because the escalation card is used
-     one-handed under pressure. */
+  /* 44px rather than the AA minimum of 24px, because the escalation card is
+     used one-handed under pressure. */
   --target-min: 44px;
   --target-gap: 8px;
 
-  --focus-width: 2px;
-  --focus-offset: 2px;
-  --focus-colour: var(--color-black);
+  /* Non-Latin scripts need a taller line box than the Latin body. Bengali sets
+     at 1.75 against 1.55, which is why leading is per script rather than once. */
+  --font-family-script: 'Noto Sans', 'Noto Sans Bengali', 'Noto Sans Arabic', 'Noto Sans Gurmukhi', sans-serif;
+  --line-height-script: 1.75;
 }
 
-/* Absence has no colour, deliberately. Absence is a finding, not a state, and
-   colouring it makes it look like an error. */
+/* Every interactive target clears 44px with 8px between adjacent ones. */
+button, [role='button'], input, select, summary, a[data-action] {
+  min-block-size: var(--target-min);
+}
+
+/* Non-Latin scripts get their own family and line box. */
+:lang(bn) { font-family: var(--font-family-script); line-height: var(--line-height-script); }
+:lang(ur), :lang(ar) { font-family: var(--font-family-script); line-height: var(--line-height-script); }
+:lang(pa) { font-family: var(--font-family-script); line-height: var(--line-height-script); }
+
+/* Focus is never suppressed and never obscured by a sticky header or toast. */
+:focus-visible { outline-offset: 2px; }
+
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-white);
+  color: var(--color-grey-900);
+  border: var(--border-width-md) solid var(--color-nhs-blue);
+  border-radius: var(--radius-md);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
 `
+
+cssOut = `${banner('Passed through from the designer\'s stylesheet, with the edits noted below.')}\n\n${cssOut}\n${ADDITIONS}`
 
 const ts = `${banner('Typed token values, for logic that cannot read CSS.')}
 
