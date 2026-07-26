@@ -5,18 +5,19 @@
  * are cited inline where the markup exists because of one, so a reviewer can
  * check the claim rather than take it on trust.
  *
- * Every number on this page is computed from the synthetic pack at request
- * time. Nothing is a literal.
+ * Every number on this page is read from Postgres and computed at request
+ * time. Nothing is a literal, and nothing is read off disk — the fixture pack
+ * is the source, seeded once; the database is where it lives.
  */
 import type { Metadata } from 'next'
 import {
-  loadDeliveries,
-  loadLanguageResponse,
-  loadPatients,
-  loadThemes,
-  loadUtterances,
-  packExists,
-} from '@/lib/evidence/load'
+  dbDeliveries,
+  dbLanguageResponse,
+  dbPatients,
+  dbThemes,
+  dbUtterances,
+  sessionSeeded,
+} from '@/lib/evidence/db'
 import { buildReachReport, reachChain } from '@/lib/evidence/reach'
 import { buildFairnessPanel } from '@/lib/evidence/fairness'
 import { buildFindings } from '@/lib/evidence/findings'
@@ -42,29 +43,33 @@ export default async function AdminDashboard({
 }) {
   const { tab } = await searchParams
 
-  if (!packExists()) {
+  if (!(await sessionSeeded())) {
     return (
       <div className={styles.page}>
         <h1>Reach and fairness</h1>
         <p className={styles.empty}>
-          The synthetic pack has not been generated. Run <code>npm run fixtures</code>.
+          No data for this demo session. Run <code>npm run fixtures</code> then{' '}
+          <code>npm run db:seed</code>.
         </p>
       </div>
     )
   }
 
-  const patients = loadPatients()
-  const deliveries = loadDeliveries()
-  const { themes, observations } = loadThemes()
+  const [patients, deliveries, { themes, observations }, utterances, languages] = await Promise.all([
+    dbPatients(),
+    dbDeliveries(),
+    dbThemes(),
+    dbUtterances(),
+    dbLanguageResponse(),
+  ])
 
   const chain = reachChain(patients, deliveries)
   const report = buildReachReport(patients, deliveries)
-  const fairness = buildFairnessPanel(loadUtterances(), {
+  const fairness = buildFairnessPanel(utterances, {
     dimension: 'accent_group',
     thresholdPp: 5,
     alertOwner: 'Dr Yemi Adesanya',
   })
-  const languages = loadLanguageResponse()
   const findings = buildFindings(themes, observations, {
     now: GENERATED,
     owners: { 'TH-ANTICOAG-RESTART': 'Sam Okafor', 'TH-LETTER-LATE': 'Claire Hutton' },

@@ -24,7 +24,8 @@
     "demo:correction": "tsx scripts/correction-demo.ts",
     "demo:reach": "tsx scripts/reach-demo.ts",
     "demo:roundtrip": "tsx scripts/real-roundtrip.ts",
-    "db:migrate": "tsx scripts/db-migrate.ts"
+    "db:migrate": "tsx scripts/db-migrate.ts",
+    "db:seed": "tsx scripts/db-seed.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.3",
