@@ -426,7 +426,37 @@ Everything currently planned assumes sandbox with a synthetic cohort. Do not
 describe it as a pilot to anyone, because the first informed question is "under
 what information governance?" and there is no good answer.
 
-### N7 — The voice agent cannot speak four of the five demo languages
+### D11 — An Urdu speaker gets a live interpreter, not a Hindi agent
+
+**Ruling (26 July 2026), resolving the question left open in N7.**
+
+Hindi is supported by the agent platform and Urdu is not, and the two are
+mutually intelligible in casual speech. Using a Hindi agent for Urdu speakers
+would work, in the sense that the patient would broadly understand it.
+
+It is still the wrong answer, for a reason specific to this product rather
+than a general principle.
+
+Hindi and Urdu diverge most sharply exactly where this product operates. In
+everyday register they are one spoken language; in **clinical and formal
+register** Hindi draws its vocabulary from Sanskrit and Urdu from Perso-Arabic,
+and they stop being interchangeable. "Anticoagulant", "fasting from midnight",
+"day unit", "consent" — the words in an appointment letter are the words that
+differ. A patient would understand the greeting and lose the instruction.
+
+And the product's entire argument is against this substitution. Relay exists
+because services record Bengali for a Sylheti speaker and send Hindi to an Urdu
+speaker and count both as reached. Doing it ourselves, in the demo, to save an
+interpreter booking, would be indefensible the first time anyone asked.
+
+So Urdu, Punjabi, Somali and Bengali resolve to a **live interpreter** — a
+channel class change, structurally identical to BSL. The ladder already
+implements this and needs no change.
+
+The demo is stronger for it. A system that says "I cannot hold this
+conversation, here is a human who can" is making a claim it can support.
+
+### ~~N7~~ — The voice agent cannot speak four of the five demo languages
 
 **Discovered 26 July 2026, from the live API rather than the docs.**
 
