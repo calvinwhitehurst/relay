@@ -14,6 +14,7 @@
  * injected — the only inputs are two strings and a slot table.
  */
 import { hasMixedNumerals } from '../entities/digits'
+import { normaliseSpokenText } from '../entities/spoken'
 import {
   describe,
   equal,
@@ -160,8 +161,14 @@ export const gatePreSynthesis = (payload: Payload, rendition: Rendition): GateRe
 export const gateRoundTrip = (
   payload: Payload,
   rendition: Rendition,
-  transcript: string,
+  rawTranscript: string,
 ): GateResult => {
+  // A recogniser transcribes what was said, and nobody says "colon". Real
+  // Scribe output for "12 August 2026 at 2:30pm" is "twelfth August twenty
+  // twenty-six at two thirty PM" — so spoken numerals are recovered to digits
+  // before any entity pattern is applied. Without this every entity reads as
+  // missing and every audio rendition blocks.
+  const transcript = normaliseSpokenText(rawTranscript)
   const comparisons: EntityComparison[] = []
   let firstFailure: { ruleId: string; reasonCode: ReasonCode } | null = null
   const fail = (ruleId: string, reasonCode: ReasonCode) => {
@@ -217,9 +224,17 @@ export const gateRoundTrip = (
  */
 const CANDIDATE_PATTERNS: Record<string, RegExp> = {
   time: /\b\d{1,2}\s*[:.]\s*\d{2}\s*(?:am|pm|a\.m\.|p\.m\.)?/gi,
-  date: /\b(?:\d{4}-\d{2}-\d{2}|\d{1,2}\s+[a-z]+\.?\s+\d{2,4}|\d{1,2}[/\-.]\d{1,2}[/\-.]\d{2,4})/gi,
-  dose: /\b\d+(?:\.\d+)?\s*(?:mg|mcg|µg|g|ml|units?|tablets?|capsules?|puffs?|drops?)\b/gi,
-  quantity: /\b\d+(?:\.\d+)?\s*(?:tablets?|capsules?|puffs?|drops?|units?)\b/gi,
+  // A spoken date arrives with its ordinal suffix intact — Scribe writes
+  // "12th August 2026", not "12 August 2026".
+  date: /\b(?:\d{4}-\d{2}-\d{2}|\d{1,2}(?:st|nd|rd|th)?\s+[a-z]+\.?,?\s+\d{2,4}|\d{1,2}[/\-.]\d{1,2}[/\-.]\d{2,4})/gi,
+  // Dose and quantity units are kept DISJOINT. Sharing them let the dose
+  // candidate search match "14 tablets" and report a confident mismatch
+  // against a 75mg source — the gate comparing the right rule to the wrong
+  // value, which is worse than finding nothing.
+  //
+  // Spoken units are spelled out: a recogniser writes "75 milligrams".
+  dose: /\b\d+(?:\.\d+)?\s*(?:mg|mcg|µg|g|ml|milligrams?|micrograms?|grams?|millilitres?|milliliters?|units?)\b/gi,
+  quantity: /\b\d+(?:\.\d+)?\s*(?:tablets?|capsules?|puffs?|drops?)\b/gi,
   phone: /(?:\+?\d[\d\s().-]{8,}\d)/g,
 }
 

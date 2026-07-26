@@ -16,6 +16,7 @@
  */
 import { gatePreSynthesis, gateRoundTrip, type GateResult } from '../gate/gate'
 import type { Payload } from '../payload/types'
+import { elevenLabsTts, scribeStt, useRealProviders } from '../providers/elevenlabs'
 import { demoRewrite, demoStt, demoTranslate, demoTts, type DemoSttOptions, type RewriteAdapter } from '../providers/demo'
 import { render, RenditionRefused, type Rendition, type RenditionTarget } from './render'
 
@@ -48,6 +49,9 @@ export interface PipelineOptions {
    *  to faithful — drift is something a test opts into, never a surprise. */
   rewriter?: RewriteAdapter
   stt?: DemoSttOptions
+  /** Overrides RELAY_MODE. Real providers spend credits, so a test opts in
+   *  explicitly rather than inheriting an environment. */
+  useRealProviders?: boolean
 }
 
 export const runRendition = async (
@@ -95,7 +99,11 @@ export const runRendition = async (
 
   // ---- 4. synthesise, audio only
   if (target === 'audio') {
-    const speech = await demoTts.synthesise({ text: rendition.text, language })
+    // The adapter swap happens here and nowhere else. Same pipeline, same gate,
+    // same events in both modes.
+    const real = options.useRealProviders ?? useRealProviders()
+    const tts = real ? elevenLabsTts : demoTts
+    const speech = await tts.synthesise({ text: rendition.text, language })
     rendition = {
       ...rendition,
       audio: {
@@ -109,7 +117,8 @@ export const runRendition = async (
     }
 
     // ---- 5. gate, pass 2
-    const transcription = await demoStt(options.stt).transcribe({
+    const stt = real ? scribeStt : demoStt(options.stt)
+    const transcription = await stt.transcribe({
       audio: speech.audio,
       language,
       noVerbatim: false,

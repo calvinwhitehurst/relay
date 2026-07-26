@@ -104,7 +104,7 @@ const parseDate = (raw: string): Normalised => {
   if (iso) return { kind: 'date', iso: `${iso[1]}-${iso[2]}-${iso[3]}` }
 
   // "12 August 2026" / "August 12 2026" / "12 aug 26"
-  const named = text.match(/(\d{1,2})\s+([a-z]+)\.?\s+(\d{2,4})/)
+  const named = text.match(/(\d{1,2})(?:st|nd|rd|th)?\s+([a-z]+)\.?,?\s+(\d{2,4})/)
   if (named && MONTHS[named[2]!] !== undefined) {
     return {
       kind: 'date',

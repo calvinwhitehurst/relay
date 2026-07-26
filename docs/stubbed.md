@@ -32,6 +32,21 @@ All five throw `AdapterNotImplemented` with a reason. None makes an SDK call.
 The synthetic fixture pack is incomplete: ten of its sixteen files are absent
 and its generator cannot rebuild them. See `docs/decisions.md` N6.
 
+## Phase 1 — real providers now wired
+
+`src/lib/providers/elevenlabs.ts` talks to the real API. `RELAY_MODE=live`, or
+`useRealProviders: true` per call, swaps them in. Demo remains the default so a
+missing env var never spends credits by accident.
+
+| Adapter | Real | Note |
+| --- | --- | --- |
+| Text to speech | `eleven_v3` | The only model covering the demo language set. Seeded, so a rendition can be reproduced |
+| Speech to text | `scribe_v2` | Verified round-trip: all eight entities recovered from real synthesised speech |
+
+**Still not verified:** whether the Urdu, Punjabi and Somali voices are any
+good. That needs a native speaker, not a listen. And Scribe's own published
+accuracy puts Urdu and Somali in the 25–50% word-error band — see decisions D4.
+
 ## Phase 1 — demo adapters
 
 `src/lib/providers/demo.ts` stands in for providers so the pipeline runs
