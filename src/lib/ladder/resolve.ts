@@ -52,6 +52,16 @@ export interface ResolveOptions {
   /** Session-relative clock. Advancing this is what closes recall windows. */
   now: Date
   quietHours?: QuietHours
+  /**
+   * Interpreter supply.
+   *
+   * Modelled as a real constraint rather than a simulated one: when supply is
+   * exhausted the interpreter channels are filtered with a reason, exactly as
+   * they would be by a booking system returning nothing. A demo where an
+   * interpreter is always instantly available misrepresents the constraint that
+   * actually governs this market.
+   */
+  interpreterAvailable?: boolean
 }
 
 export type ExclusionReason =
@@ -64,6 +74,7 @@ export type ExclusionReason =
   | 'requires_sight'
   | 'requires_hearing'
   | 'requires_channel_class_change'
+  | 'interpreter_unavailable'
 
 export interface Rung {
   channelId: string
@@ -107,6 +118,7 @@ const REASON_WORDS: Record<ExclusionReason, string> = {
   requires_sight: 'Blocked — this cannot be read without sight',
   requires_hearing: 'Blocked — this cannot be heard',
   requires_channel_class_change: 'Re-rendering cannot fix this',
+  interpreter_unavailable: 'No interpreter available — supply, not preference',
 }
 
 /** Consent scope required per channel. Voice and video are calls; the rest are
@@ -227,7 +239,16 @@ export const resolveLadder = (record: NeedsRecord, options: ResolveOptions): Res
     const needsHearing = new Set(['voice'])
     const needsSight = record.deafblind ? new Set(['letter']) : new Set<string>()
 
+    const interpreterChannels = new Set(['video', 'in_person'])
+
     const exclusionFor = (id: string): ExclusionReason | null => {
+      // Supply first. An interpreter channel with no interpreter is unavailable
+      // whatever the language class resolves to, and saying so is the honest
+      // answer — Q8 in the risk register asks whether better routing improves
+      // access or merely redistributes a shortage.
+      if (options.interpreterAvailable === false && interpreterChannels.has(id)) {
+        return 'interpreter_unavailable'
+      }
       if (id === resolvedChannel) return null
       if (blocked.has(id) || (record.deafblind && id === 'video')) return 'blocked_by_language_class'
       if (isSigned) return 'requires_channel_class_change'
@@ -255,9 +276,20 @@ export const resolveLadder = (record: NeedsRecord, options: ResolveOptions): Res
      * in the system.
      */
     const conversational = payloadType !== 'inform'
+    /**
+     * A one-way contact prefers a permitted channel the patient can use
+     * unaided — braille for a deafblind reader — and falls back to the
+     * interpreter channel where none exists, which is the BSL case: no text
+     * rendition is valid at any reading level, so even a letter goes by video.
+     *
+     * Null only when nothing resolves at all, which is what happens when
+     * interpreter supply is exhausted. The screen must say so rather than
+     * silently dropping to a channel the patient cannot use.
+     */
+    const unaided = all.find((r) => r.permitted && r.channelId !== resolvedChannel)
     const selected = conversational
-      ? resolved
-      : (all.find((r) => r.permitted && r.channelId !== resolvedChannel) ?? resolved)
+      ? (resolved.permitted ? resolved : null)
+      : (unaided ?? (resolved.permitted ? resolved : null))
 
     return {
       rungs: all,

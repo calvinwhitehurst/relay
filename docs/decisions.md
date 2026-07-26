@@ -422,6 +422,32 @@ It stops being defensible the moment any of the three fails. Specifically:
 The list and its status stay in `docs/first-messages.requested.md`, which is now
 a record rather than a request.
 
+### D16 — A fault changes an input, never an outcome
+
+**Ruling (26 July 2026).** Fault injection modifies what the system is given,
+and the system then reaches its own conclusion. No fault stamps a result.
+
+This is the difference between demonstrating the gate and faking it. A fault
+that wrote "blocked" onto a gate result would be indistinguishable from the gate
+working, and a sceptic who suspected that would be right. So:
+
+| Fault | What it changes |
+| --- | --- |
+| `gate_block` | Every rendition goes through the drifting rewriter, so the gate blocks on genuinely wrong text |
+| `interpreter_unavailable` | Interpreter supply is exhausted, so the ladder filters those rungs and may resolve to nothing |
+| `low_asr_confidence` | The inbound reply arrives below threshold, so extraction re-asks rather than guessing |
+| `language_mismatch` | The reply arrives in an unexpected language, so detection fires for real |
+| `delivery_bounce` | Reserved — no screen currently models a delivery attempt |
+
+Verified: `gate_block` takes the rendition screen from 2 blocked to 10, and
+`interpreter_unavailable` takes the BSL ladder from *video selected* to
+*nothing resolves*.
+
+That last one is the honest answer rather than a fallback to a channel the
+patient cannot use. Risk Q8 asks whether better interpreter routing improves
+access or merely redistributes a shortage; silently downgrading a BSL user to
+SMS would answer it dishonestly.
+
 ## Noted, not blocking
 
 ### N8 — Three design systems now exist; V2 is canonical for branding

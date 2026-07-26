@@ -82,8 +82,18 @@ export const runRendition = async (
     throw error
   }
 
-  // ---- 2. rewrite (easy read only)
-  if (target === 'easy_read') {
+  // ---- 2. rewrite
+  //
+  // Easy read always goes through a rewriter, because reading-level adjustment
+  // is a rewrite by definition and is the one genuinely model-based step in
+  // this pipeline.
+  //
+  // Any other target rewrites only when a caller supplies one explicitly. That
+  // is what lets a fault injection put drifted text in front of the gate for
+  // every rendition rather than only the easy read — the fault changes the
+  // input and the gate reaches its own conclusion, which is the difference
+  // between demonstrating the gate and faking it.
+  if (target === 'easy_read' || options.rewriter) {
     const rewriter = options.rewriter ?? demoRewrite.faithful
     const rewritten = await rewriter.rewrite(rendition.text)
     rendition = reconcileAfterRewrite(rendition, rewritten)

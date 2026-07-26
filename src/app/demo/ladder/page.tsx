@@ -8,6 +8,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { isRecallable, resolveLadder, type NeedsRecord, type PayloadType } from '@/lib/ladder/resolve'
+import { readSession } from '@/lib/demo/store'
 import styles from './ladder.module.css'
 
 export const dynamic = 'force-dynamic'
@@ -104,10 +105,15 @@ export default async function LadderPage({
   const offset = Number.isFinite(Number(t)) ? Math.max(0, Number(t)) : 0
   const now = new Date(T0.getTime() + offset * 3_600_000)
 
+  const session = await readSession()
+
   const { rungs, selected, channelClassChange } = resolveLadder(persona.record, {
     payloadType: persona.payloadType,
     now,
     quietHours: persona.quietHours,
+    // The fault changes the input — supply — rather than the outcome. The
+    // ladder then does its ordinary job and reaches an honest conclusion.
+    interpreterAvailable: !session.faults.includes('interpreter_unavailable'),
   })
 
   return (
@@ -153,6 +159,15 @@ export default async function LadderPage({
           </Link>
         ))}
       </nav>
+
+      {!selected && (
+        <p className={styles.classChange} role="status">
+          <strong>Nothing resolves.</strong> No permitted channel can carry this contact for this
+          patient. That is the honest answer rather than a fallback to something they cannot use —
+          risk Q8 asks whether better routing improves access or merely redistributes a shortage,
+          and a silent downgrade would answer it dishonestly.
+        </p>
+      )}
 
       {channelClassChange && (
         /* Not a ranking problem. Re-rendering cannot fix this, and the screen

@@ -9,6 +9,7 @@ import type { Metadata } from 'next'
 import PatientSMS, { type Message } from './PatientSMS'
 import { UnverifiedTranslation } from '@/components/UnverifiedTranslation'
 import { openThread, receive, resetIds, send, supersede } from '@/lib/thread/thread'
+import { readSession } from '@/lib/demo/store'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'SMS conversation — Relay' }
@@ -26,15 +27,29 @@ const APPOINTMENT =
   '\n\nReply YES to confirm or CALL to speak to someone.'
 
 /** The happy path: right first time, confirmed. */
-const normalThread = (): Message[] => {
+const normalThread = (lowConfidence: boolean, mismatch: boolean): Message[] => {
   resetIds()
   let thread = openThread('SYN-P1', 'TH-N')
   thread = send(thread, { channel: 'sms', language: 'en-GB', body: APPOINTMENT, sentAt: T0 })
-  thread = receive(thread, { channel: 'sms', body: 'YES', receivedAt: at(27) })
+  // Both faults change what arrives, not what the system concludes about it.
+  thread = receive(thread, {
+    channel: 'sms',
+    body: mismatch ? 'میں یہ نہیں پڑھ سکتی' : 'YES',
+    receivedAt: at(27),
+    detectedLanguage: mismatch ? 'ur' : undefined,
+    asrConfidence: lowConfidence ? 0.41 : undefined,
+  })
+
   thread = send(thread, {
     channel: 'sms',
     language: 'en-GB',
-    body: 'Thank you. Your appointment is confirmed.\n\nIf anything changes, reply CALL or phone 020 7188 7188.',
+    body: lowConfidence
+      ? // Below threshold the field stays empty and the service asks again. It
+        // never writes a low-confidence guess.
+        'Sorry, we did not catch that. Please reply YES to confirm, or CALL to speak to someone.'
+      : mismatch
+        ? 'Sorry — we will call you. Your record says Bengali and this reply looks like Urdu, so we are checking rather than guessing.'
+        : 'Thank you. Your appointment is confirmed.\n\nIf anything changes, reply CALL or phone 020 7188 7188.',
     sentAt: at(27),
   })
 
@@ -91,13 +106,20 @@ const correctionThread = (): Message[] => {
   }))
 }
 
-export default function ThreadPage() {
+export default async function ThreadPage() {
+  const session = await readSession()
+  const lowConfidence = session.faults.includes('low_asr_confidence')
+  const mismatch = session.faults.includes('language_mismatch')
+
   return (
     <>
       <div style={{ padding: 'var(--space-4) var(--space-8) 0' }}>
         <UnverifiedTranslation languages={['English void statement']} />
       </div>
-      <PatientSMS THREAD_NORMAL={normalThread()} THREAD_CORRECTION={correctionThread()} />
+      <PatientSMS
+        THREAD_NORMAL={normalThread(lowConfidence, mismatch)}
+        THREAD_CORRECTION={correctionThread()}
+      />
     </>
   )
 }

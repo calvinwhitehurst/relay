@@ -220,3 +220,47 @@ describe('the clock closes recall windows', () => {
     expect(isRecallable(voice, new Date(NOON.getTime() + 99 * 3600_000))).toBe(true)
   })
 })
+
+describe('interpreter supply is a constraint, not a preference', () => {
+  const bsl = record({
+    languageClass: 'signed',
+    language: 'sgn-gb',
+    permittedChannels: ['video', 'sms', 'email'],
+    channelPreference: ['video', 'sms'],
+  })
+
+  it('filters the interpreter channels when supply is exhausted', () => {
+    // A demo where an interpreter is always instantly available misrepresents
+    // the constraint that actually governs this market.
+    const { rungs } = resolveLadder(bsl, {
+      payloadType: 'inform',
+      now: NOON,
+      interpreterAvailable: false,
+    })
+    const video = rungs.find((r) => r.channelId === 'video')!
+    expect(video.permitted).toBe(false)
+    expect(video.reason).toBe('interpreter_unavailable')
+    expect(video.reasonWord).toMatch(/supply, not preference/)
+  })
+
+  it('resolves to nothing rather than to a channel the patient cannot use', () => {
+    // Risk Q8 asks whether better routing improves access or merely
+    // redistributes a shortage. Falling back to SMS for a BSL user would answer
+    // it dishonestly.
+    const { selected } = resolveLadder(bsl, {
+      payloadType: 'inform',
+      now: NOON,
+      interpreterAvailable: false,
+    })
+    expect(selected).toBeNull()
+  })
+
+  it('still resolves normally when supply exists', () => {
+    const { selected } = resolveLadder(bsl, {
+      payloadType: 'inform',
+      now: NOON,
+      interpreterAvailable: true,
+    })
+    expect(selected!.channelId).toBe('video')
+  })
+})

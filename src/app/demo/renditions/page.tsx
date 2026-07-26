@@ -9,6 +9,7 @@ import type { Metadata } from 'next'
 import { runRendition, type PipelineOutcome } from '@/lib/rendition/pipeline'
 import { APPOINTMENT_LETTER } from '@/lib/fixtures/appointment-letter'
 import { demoRewrite } from '@/lib/providers/demo'
+import { readSession } from '@/lib/demo/store'
 import type { RenditionTarget } from '@/lib/rendition/render'
 import { UnverifiedTranslation } from '@/components/UnverifiedTranslation'
 import { RenditionStrip } from './strip'
@@ -40,6 +41,18 @@ const JOBS: Job[] = [
 ]
 
 export default async function RenditionsPage() {
+  const session = await readSession()
+
+  /**
+   * The gate_block fault drifts the *input* rather than forcing the outcome.
+   *
+   * A fault that stamped "blocked" on a result would be indistinguishable from
+   * the gate working, which would make the demo prove nothing. Instead it sends
+   * every rendition through the drifting rewriter, and the gate reaches its own
+   * conclusion on genuinely wrong text.
+   */
+  const forceDrift = session.faults.includes('gate_block')
+
   const results: { job: Job; outcome: PipelineOutcome }[] = []
   for (const job of JOBS) {
     results.push({
@@ -47,7 +60,7 @@ export default async function RenditionsPage() {
       outcome: await runRendition(APPOINTMENT_LETTER, {
         target: job.target,
         language: job.language,
-        rewriter: job.drift ? demoRewrite.drifting() : undefined,
+        rewriter: job.drift || forceDrift ? demoRewrite.drifting() : undefined,
       }),
     })
   }
