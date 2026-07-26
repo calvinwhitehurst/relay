@@ -17,6 +17,7 @@
 import type { ReactNode } from 'react'
 import { useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import RelayLogo from '@/components/RelayLogo'
 import { ChevronLeft, Menu } from 'lucide-react'
 
@@ -147,8 +148,22 @@ function sectionForScreen(id: Screen): NavSection {
 
 // ── App ───────────────────────────────────────────────────────────────────────
 
-export default function Shell({ active, children }: { active: Screen; children: ReactNode }) {
+export default function Shell({ children }: { children: ReactNode }) {
   const [navOpen, setNavOpen] = useState(true)
+
+  /**
+   * The active screen comes from the pathname.
+   *
+   * This was passed down from the layout via a header set in middleware, which
+   * silently did not arrive — every route highlighted the admin dashboard and
+   * nothing failed. The shell is already a client component, so reading the
+   * pathname here removes both the middleware and the failure mode.
+   */
+  const pathname = usePathname()
+  const active: Screen =
+    (Object.entries(ROUTES).find(([, route]) => route === pathname)?.[0] as Screen) ??
+    'admin-dashboard'
+
 
   const currentItem = ALL_ITEMS.find((i) => i.id === active) ?? ALL_ITEMS[0]!
   const currentSection = sectionForScreen(active)

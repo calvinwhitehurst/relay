@@ -1,21 +1,23 @@
 /**
- * Demo layout — the designer's shell around every sandbox screen.
- *
- * The active nav item is derived from the URL rather than held in state, so a
- * shared link opens on the right screen with the right section highlighted.
+ * Demo layout — the designer's shell and the four demo controls around every
+ * sandbox screen.
  */
 import type { ReactNode } from 'react'
-import { headers } from 'next/headers'
-import Shell, { ROUTES, type Screen } from '@/components/Shell'
+import Shell from '@/components/Shell'
+import { ControlBar } from './ControlBar'
+import { readSession } from '@/lib/demo/store'
 
 export const dynamic = 'force-dynamic'
 
-const screenFor = (pathname: string): Screen => {
-  const entry = Object.entries(ROUTES).find(([, route]) => route === pathname)
-  return (entry?.[0] as Screen) ?? 'admin-dashboard'
-}
-
 export default async function DemoLayout({ children }: { children: ReactNode }) {
-  const pathname = (await headers()).get('x-pathname') ?? ''
-  return <Shell active={screenFor(pathname)}>{children}</Shell>
+  const session = await readSession()
+
+  return (
+    <Shell>
+      {/* Persistent, above every screen. Four controls are what make the
+          sandbox playable rather than watchable. */}
+      <ControlBar session={session} />
+      {children}
+    </Shell>
+  )
 }

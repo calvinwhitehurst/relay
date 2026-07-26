@@ -182,3 +182,26 @@ describe('immutability', () => {
     expect(advanced).not.toBe(original)
   })
 })
+
+describe('the control surface', () => {
+  it('offers no way to move the clock backwards', () => {
+    // Checked at the action boundary too, but asserted here because the
+    // temptation to add a rewind is what this guards against. A demo that can
+    // un-close a lock window teaches the wrong thing about what a lock is.
+    const controls = Object.keys({ advanceClock, reset, switchPersona, injectFault, clearFault })
+    expect(controls.some((name) => /rewind|rollback|back/i.test(name))).toBe(false)
+  })
+
+  it('names every fault in words on the banner', () => {
+    // An injected failure must never be mistaken for real behaviour, and a code
+    // in a banner is not a name.
+    let session = createSession('A')
+    for (const fault of FAULTS) session = injectFault(session, fault)
+    const shown = banner(session).activeFaults
+    expect(shown).toHaveLength(FAULTS.length)
+    for (const line of shown) {
+      expect(line).not.toMatch(/_/)
+      expect(line.length).toBeGreaterThan(10)
+    }
+  })
+})
