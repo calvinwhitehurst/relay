@@ -158,26 +158,10 @@ the loop works.
 
 ---
 
-## What it claims, and what it does not
+## Constraints enforced in code
 
-**Claimed.** The loop works: author once, render six ways, gate every rendition
-against the source, deliver down a channel ladder. The correction works: a
-contact already in flight can be recalled, replaced or superseded, and where it
-cannot, that is recorded as a failure rather than hidden. The reach join
-produces a figure that does not exist today, because no supplier in any of the
-three markets reports format-match and reach rate by cohort.
-
-**Not claimed.** No compliance claim, because compliance belongs to the
-provider, in every jurisdiction. No measured performance: every number is
-illustrative or synthetic and labelled on screen from the data flag. No causal
-effect on missed appointments, readmissions or outcomes. No fairness result: you
-see the measurement apparatus, but with five synthetic patients there is no
-result, and claiming one would undermine the exact thing the product rests on.
-No individual risk score, anywhere. No signing avatar, because signed languages
-have their own grammar and are not formats.
-
-Those are enforced rather than documented. Five of the nine invariants live in
-the database, where no code path can route around them:
+Nine invariants are enforced rather than documented. Five live in the database,
+where no code path can route around them:
 
 | Invariant | Enforcement |
 | --- | --- |
